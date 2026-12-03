@@ -58,7 +58,7 @@
 
     function wordEl(i, state, dir) {
       var w = look(list[i]);
-      return el('<div class="w-w' + (state === 'out' ? ' wash-leave' : '') + '" style="color:' + esc(w.ink) + '">'
+      return el('<div class="w-w' + (state === 'out' ? ' wash-leave' : '') + '" data-slug="' + list[i].slug + '" style="color:' + esc(w.ink) + '">'
         + Array.from(w.word).map(function (ch, k) {
           var anim = state ? 'animation:wash-' + (state === 'out' ? 'down' : 'up') + ' ' + DURATION + 'ms ' + EASE + ' ' + (k * 45 + (state === 'out' ? 0 : 120)) + 'ms both' : '';
           return '<span style="--dir:' + dir + ';' + anim + '">' + (ch === ' ' ? '&nbsp;' : esc(ch)) + '</span>';
@@ -73,7 +73,7 @@
           + '<span class="w-tags">' + (p.items ? p.items.map(function (s) { return '<u>' + esc(s.name) + '</u>'; }).join('') : '<u>' + (prod(p) ? 'Live' : 'Coming soon') + '</u>') + '</span>';
       var style = '--card:' + esc(w.card) + ';--cardInk:' + esc(w.cardInk) + ';--accent:' + esc(accent) + ';--dir:' + dir
         + (state ? ';animation:wash-card-' + state + ' ' + DURATION + 'ms ' + EASE + ' ' + (state === 'out' ? 0 : 60) + 'ms both' : '');
-      return el('<a class="w-card' + (state === 'out' ? ' wash-leave' : '') + '" href="#/p/' + p.slug + '" draggable="false" style="' + style + '"'
+      return el('<a class="w-card' + (state === 'out' ? ' wash-leave' : '') + '" data-slug="' + p.slug + '" href="#/p/' + p.slug + '" draggable="false" style="' + style + '"'
         + (state === 'out' ? ' aria-hidden="true" tabindex="-1"' : ' aria-label="Open ' + esc(p.name) + '"') + '>' + face + '</a>');
     }
     function textEl(value, state, dir, delay) {
@@ -174,7 +174,9 @@
       e.preventDefault();
       if (opening) return;
       hold('opening', true);
-      openProduct(list[index], $('.w-card:not(.wash-leave)', cards));
+      /* open what was pressed: during a change that can still be the slide on its way out */
+      var pick = bySlug(hit.getAttribute('data-slug')) || list[index];
+      openProduct(pick, hit.classList.contains('w-card') ? hit : $('.w-card:not(.wash-leave)', cards));
     });
 
     /* the card leans softly toward the pointer */
