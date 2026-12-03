@@ -32,7 +32,7 @@ window.SANDBOX_PRODUCTS = [
     theme: { bg: '#031b29', panel: '#082b3f', line: '#17485f', accent: '#ffc629', accentDark: '#e8ae0e', on: '#05141d' },
     live: { production: 'https://sl-automotive-positioning-map.vercel.app/' } },
   { slug: 'career-exploration-map', name: 'Career Exploration Map', icon: 'compass', wash: { word: 'Career', colour: '#ffd403', ink: '#14130b', card: '#121212', cardInk: '#ffffff' },
-    line: '', logo: { word: 'Career Exploration Map' }, live: {} },
+    line: 'From a CV and a PersonaMap personality report to career areas to explore. A research prototype.', logo: { word: 'Career Exploration Map' }, live: {} },
   { slug: 'market-intel', name: 'Market Intel', icon: 'chart', wash: { word: 'Market', colour: '#121212', ink: '#ffd403', card: '#ffd403', cardInk: '#14130b' },
     line: '', logo: { word: 'Market Intel' }, live: {} },
   { slug: 'pldp', name: 'PLDP LMS', group: 'Learning', icon: 'cap', wash: { word: 'PLDP', colour: '#f1dc98', ink: '#3a2e05', card: '#17150f', cardInk: '#ffffff' },
