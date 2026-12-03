@@ -232,7 +232,7 @@
   function members(f) {
     return '<h2>Inside ' + esc(f.name) + '</h2><div class="fam">' + f.items.map(function (s, i) {
       var n = docsOf(s.slug).length;
-      return '<a class="member" style="--i:' + i + '" href="#/p/' + s.slug + '">' + icon(s.icon) + '<b>' + esc(s.name) + '</b>' + text(s.line) + '<span>' + (prod(s) ? (dev(s) ? 'Live · Development' : 'Live') : 'Coming soon') + (n ? ' · ' + n + ' documents' : '') + svg('arrow') + '</span></a>';
+      return '<a class="member" style="--i:' + i + '" href="#/p/' + s.slug + '">' + icon(s.icon) + '<b>' + esc(s.name) + '</b>' + text(s.line) + '<span>' + (prod(s) ? (dev(s) ? 'Live · Development' : 'Live') : 'Coming soon') + (n ? ' · ' + n + ' document' + (n > 1 ? 's' : '') : '') + svg('arrow') + '</span></a>';
     }).join('') + '</div>';
   }
   function documents(p, docId) {
