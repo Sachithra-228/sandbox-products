@@ -7,7 +7,7 @@ a{color:inherit}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-
 
 /* loading screen (brand intro): only exists while <html> has .boot, so it can never block the page without JavaScript */
 .loader{display:none}
-.boot{overflow:hidden}
+.boot:not(.ready){overflow:hidden}
 .boot .loader{--expo:cubic-bezier(.16,1,.3,1);display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#0a0a0a;font-family:Outfit,'Segoe UI',sans-serif;cursor:pointer;transition:transform .85s cubic-bezier(.76,0,.24,1);will-change:transform;animation:ld-failsafe 0s linear 8s forwards}
 .boot.leaving .loader{transform:translateY(-100%);pointer-events:none}
 @keyframes ld-failsafe{to{visibility:hidden;pointer-events:none}}
