@@ -40,13 +40,29 @@
     c.style.setProperty('--y', (e.clientY - r.top) + 'px');
   });
 
-  /* loading screen */
+  /* loading screen: the brand intro, once per visit. A click or tap skips it. */
   var root = document.documentElement, loader = document.getElementById('loader');
-  function done() {
-    if (!root.classList.contains('boot')) { root.classList.add('ready'); return; }
-    root.classList.add('leaving'); root.classList.add('ready');
-    setTimeout(function () { root.classList.remove('boot', 'leaving'); }, 550);
+  var DURATION = 2900, frame = 0, hold = 0, backup = 0, closed = false;
+  function finish() {
+    if (closed) return;
+    closed = true;
+    cancelAnimationFrame(frame); clearTimeout(hold); clearTimeout(backup);
+    root.classList.add('leaving', 'ready');
+    setTimeout(function () { root.classList.remove('boot', 'leaving'); }, 900);
     try { sessionStorage.setItem('sbp-seen', '1'); } catch (e) { /* private window */ }
   }
-  if (root.classList.contains('boot')) { var t = setTimeout(done, 1900); loader.addEventListener('click', function () { clearTimeout(t); done(); }); } else done();
+  function play() {
+    var pct = document.getElementById('ld-pct'), bar = document.getElementById('ld-fill'), stage = document.getElementById('ld-stage'), start = null;
+    function step(now) {
+      if (start === null) start = now;
+      var t = Math.min((now - start) / DURATION, 1), v = Math.round((1 - Math.pow(1 - t, 3)) * 100);
+      pct.textContent = v + '%'; bar.style.width = v + '%';
+      stage.textContent = t < 0.34 ? 'People' : t < 0.68 ? 'Power' : 'Performance';
+      if (t < 1) frame = requestAnimationFrame(step); else hold = setTimeout(finish, 260);
+    }
+    frame = requestAnimationFrame(step);
+    backup = setTimeout(finish, DURATION + 2500); /* in case animation frames are paused */
+    loader.addEventListener('click', finish);
+  }
+  if (root.classList.contains('boot')) play(); else root.classList.add('ready');
 })();

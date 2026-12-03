@@ -1,6 +1,6 @@
 # Sandbox Products
 
-One place to open every Sandbox product: a short loading screen, then a landing page with a card for each product.
+One place to open every Sandbox product: the animated Sandbox brand intro (once per visit, click to skip), then a landing page with a card for each product.
 
 ## Add or change a product
 
