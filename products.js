@@ -30,11 +30,11 @@ window.SANDBOX_PRODUCTS = [
   { slug: 'career-exploration-map', name: 'Career Exploration Map', icon: 'compass', line: '', logo: { word: 'Career Exploration Map' }, live: {} },
   { slug: 'market-intel', name: 'Market Intel', icon: 'chart', line: '', logo: { word: 'Market Intel' }, live: {} },
   { slug: 'pldp', name: 'PLDP LMS', group: 'Learning', icon: 'cap', line: 'Learning management for the People Leaders Development Program: batches, modules, resources and assignments.',
-    logo: { img: 'assets/logos/sandbox-tile.png', word: 'PLDP', small: 'Learning Management' },
+    logo: { word: 'PLDP', small: 'Learning Management' },
     theme: { bg: '#17150f', panel: '#232016', line: '#3d3825', accent: '#eeca44', accentDark: '#d4ae28', on: '#17150f' },
     live: { production: 'https://pldp.sandbox.lk/' } },
   { slug: 'hris', name: 'Sandbox HRIS', group: 'Internal', icon: 'people', line: 'Internal people and client service workspace for Sandbox.',
-    logo: { img: 'assets/logos/sandbox-tile.png', word: 'HRIS', small: 'People & Projects' },
+    logo: { word: 'HRIS', small: 'People & Projects' },
     theme: { bg: '#0d0d0b', panel: '#181712', line: '#2f2d22', accent: '#f6df69', accentDark: '#e2c94a', on: '#12110b' },
     live: { production: 'https://sandbox-hris.vercel.app/' } }
 ];
