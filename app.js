@@ -84,11 +84,11 @@
     /* the word is as large as the screen allows, however long it is */
     function fit() {
       if (!active) return;
-      var stage = words.parentNode, tall = window.matchMedia && matchMedia('(max-width:640px)').matches ? 0.36 : 0.78; /* on a phone the word sits above the card */
+      var stage = words.parentNode, tall = window.matchMedia && matchMedia('(max-width:760px),(orientation:portrait)').matches ? 0.24 : 0.72; /* stacked: the word has its own row above the card */
       $$('.w-w', words).forEach(function (w) {
         w.style.fontSize = '100px';
         var wide = w.offsetWidth; if (!wide) return;
-        w.style.fontSize = Math.floor(Math.min(100 * host.clientWidth * 0.94 / wide, stage.clientHeight * tall, 400)) + 'px';
+        w.style.fontSize = Math.floor(Math.min(100 * words.clientWidth * 0.97 / wide, stage.clientHeight * tall, 400)) + 'px';
       });
     }
 
@@ -125,7 +125,7 @@
     function hold(key, on) { holds[key] = on; if (!timer) return; if (held()) timer.pause(); else timer.play(); }
 
     function turn(step) {
-      if (!active || busy || n < 2) return;
+      if (!active || busy || opening || n < 2) return;
       var from = index, k = timer ? Math.min(1, Number(timer.currentTime || 0) / INTERVAL) : 0;
       stop();
       if (k > 0) fill.animate({ transform: ['scaleX(' + k + ')', 'scaleX(0)'], transformOrigin: ['right', 'right'] }, { duration: 600, easing: EASE });
@@ -165,17 +165,16 @@
     });
     window.addEventListener('pointercancel', function () { start = null; hold('press', false); });
 
-    /* the card, the word and the button open the product in a flash of its colour */
+    /* the card, the word and the button open the product with its logo animation */
     host.addEventListener('click', function (e) {
       var hit = e.target.closest('.w-card, .w-open, .w-w');
       if (!hit) return;
       if (swiped && e.detail) { e.preventDefault(); swiped = false; return; } /* detail is 0 for a keyboard press */
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      var p = list[index], h = '#/p/' + p.slug;
-      if (reduce) { go(h); return; }
-      burst($('.w-card:not(.wash-leave)', cards), (p.theme && p.theme.accent) || '#ffd403');
-      setTimeout(function () { go(h); }, 260);
+      if (opening) return;
+      hold('opening', true);
+      openProduct(list[index], $('.w-card:not(.wash-leave)', cards));
     });
 
     /* the card leans softly toward the pointer */
@@ -251,11 +250,12 @@
       + '<div class="side-go">' + (prod(p) ? '<a class="btn-y"' + ext(prod(p)) + '>Live ' + svg('out') + '</a>' : '<span class="btn-off">Live link coming soon</span>') + (dev(p) ? '<a class="btn-line"' + ext(dev(p)) + '>Development ' + svg('out') + '</a>' : '') + '</div>';
     return h + '</aside>';
   }
+  function headLogo(p) { return p.logo && p.logo.img ? logoHtml(p, 'logo head') : '<span class="logo head tile"><span class="ic">' + svg(p.icon) + '</span></span>'; }
   function renderProduct(slug, tab, docId) {
     var p = bySlug(slug); if (!p) { go('#/products'); return; }
     var t = tab === 'docs' && !p.items ? 'docs' : 'overview', n = docsOf(p.slug).length;
     var body = p.items ? members(p) : t === 'docs' ? documents(p, docId) : overview(p) + (n ? '<a class="more" href="#/p/' + p.slug + '/docs">' + n + ' document' + (n > 1 ? 's' : '') + ' to preview ' + svg('arrow') + '</a>' : '');
-    page.innerHTML = '<div class="pv">' + sidebar(p, t) + '<div class="pmain"><header>' + logoHtml(top_(p), 'logo head') + '<div><p class="kick">' + esc(p.family ? p.family.name : p.group || 'Sandbox product') + '</p><h1>' + esc(p.full || p.name) + '</h1>' + text(p.line) + '</div></header>' + body + '</div></div>';
+    page.innerHTML = '<div class="pv">' + sidebar(p, t) + '<div class="pmain"><header>' + headLogo(top_(p)) + '<div><p class="kick">' + esc(p.family ? p.family.name : p.group || 'Sandbox product') + '</p><h1>' + esc(p.full || p.name) + '</h1>' + text(p.line) + '</div></header>' + body + '</div></div>';
     if (t === 'docs' && docId) { var d = docsOf(p.slug).filter(function (x) { return x.id === docId; })[0]; if (d) openDoc(p, d); }
   }
 
@@ -276,6 +276,69 @@
     } catch (e) { if (v.isConnected) fail(); return; }
     if (!v.isConnected) return;
     body.innerHTML = ''; body.appendChild(f);
+  }
+
+  /* ---------------- opening a product from the slider: its colour grows out of the card, the logo is built
+     up like a blueprint, then flies into its place at the top of the product page. A click skips it. ---------------- */
+  var opening = null;
+  function openProduct(p, card) {
+    if (opening) return;
+    var h = '#/p/' + p.slug;
+    if (reduce || !document.body.animate) { go(h); return; }
+    var t = p.theme || {}, l = p.logo || {}, name = l.word || p.name, sub = l.small || (p.items ? 'Product family' : p.group || 'Sandbox product');
+    var r = card.getBoundingClientRect(), o = document.createElement('div'), timers = [], state = 'drawing', k = 0;
+    var later = function (f, ms) { timers.push(setTimeout(f, ms)); };
+    var step = Math.min(45, 420 / name.length);
+    var letters = name.split(' ').map(function (word) {
+      return '<span>' + Array.from(word).map(function (ch) { return '<i style="animation-delay:' + Math.round(760 + step * k++) + 'ms">' + esc(ch) + '</i>'; }).join('') + '</span>';
+    }).join(' ');
+    var line = function (x1, y1, x2, y2) { return '<line pathLength="1" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>'; };
+    o.className = 'enter';
+    o.setAttribute('role', 'status');
+    o.setAttribute('aria-label', 'Opening ' + p.name);
+    o.style.cssText = '--ebg:' + (t.bg || '#0b0b0b') + ';--ea:' + (t.accent || '#ffd403') + ';--eon:' + (t.on || '#0b0b0b')
+      + ';--t:' + Math.max(0, r.top) + 'px;--r:' + Math.max(0, window.innerWidth - r.right) + 'px;--b:' + Math.max(0, window.innerHeight - r.bottom) + 'px;--l:' + Math.max(0, r.left) + 'px';
+    o.innerHTML = '<div class="en-bg"></div><div class="en-stage"><div class="en-box">'
+      + '<svg class="en-guides" viewBox="-200 -200 400 400" aria-hidden="true">' + line(-190, -78, 190, -78) + line(-190, 78, 190, 78) + line(-78, -190, -78, 190) + line(78, -190, 78, 190)
+      + '<circle pathLength="1" r="110"/><circle pathLength="1" r="138"/></svg>'
+      + '<div class="en-fly' + (l.wide ? ' wide' : '') + '">' + (l.img ? '<img class="en-img" src="' + esc(l.img) + '" alt=""><i class="en-scan"></i>' : '<span class="en-tile">' + svg(p.icon) + '</span>') + '</div></div>'
+      + '<div class="en-name" aria-hidden="true">' + letters + '</div><p class="en-sub" aria-hidden="true">' + esc(sub) + '</p></div>';
+    $$('.en-tile svg *', o).forEach(function (x) { x.setAttribute('pathLength', '1'); });
+    document.body.appendChild(o);
+
+    var hidden = null;
+    function done() {
+      if (!opening) return;
+      opening = null;
+      timers.forEach(clearTimeout);
+      window.removeEventListener('hashchange', arrived);
+      if (hidden) hidden.style.visibility = '';
+      o.remove();
+    }
+    /* the product page is now underneath: fly the logo to the same logo in its header */
+    function land() {
+      state = 'landing';
+      $$('.pmain,.side', page).forEach(function (x) { x.style.animation = 'none'; }); /* the page must hold still while we measure */
+      var target = $('.logo.head img', page) || $('.logo.head .ic', page);
+      if (!target) { done(); return; }
+      hidden = target; target.style.visibility = 'hidden';
+      var started = false;
+      function fly() {
+        if (started || !opening) return;
+        started = true;
+        var mover = $('.en-fly', o), a = mover.getBoundingClientRect(), b = target.getBoundingClientRect();
+        var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+        o.classList.add('landing');
+        mover.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + (a.width ? b.width / a.width : 1) + ')' }], { duration: 640, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+        later(done, 680);
+      }
+      if (target.decode) { target.decode().then(fly, fly); later(fly, 300); } else fly();
+    }
+    function arrived() { if (location.hash !== h) done(); else if (state === 'going') land(); } /* any other page change drops the animation */
+    window.addEventListener('hashchange', arrived);
+    later(function () { state = 'going'; go(h); }, 1700);
+    o.addEventListener('click', function () { var waiting = state === 'drawing'; done(); if (waiting) go(h); });
+    opening = { done: done };
   }
 
   /* ---------------- views: landing, products, one product ---------------- */
