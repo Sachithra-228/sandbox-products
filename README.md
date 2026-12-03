@@ -1,10 +1,10 @@
 # Sandbox Products
 
-One place to open every Sandbox product: the animated Sandbox brand intro (once per visit, click to skip), then a full-screen landing page with shapes you can drag, throw and knock into each other. "See the products" opens a moving row of product logos. Each product opens in its own colours, with its own sidebar: Live and Development links, and documents.
+One place to open every Sandbox product: the animated Sandbox brand intro (on every load, click to skip), then a full-screen landing page with shapes you can drag, throw and knock into each other. "See the products" opens a full-screen slider with one slide per product: the colour washes across, a giant word rolls over and the product card swings in (arrows, arrow keys or swipe; hover holds it). Each product opens in its own colours, with its own sidebar: Live and Development links, and documents.
 
 ## Add or change a product
 
-Edit `products.js`. Each product has a `slug`, a `line` (short sentence) and `live` addresses (`production`, `development`). A card with `items` (like Calybrate) holds several products.
+Edit `products.js`. Each product has a `slug`, a `line` (short sentence) and `live` addresses (`production`, `development`). A product with `items` (like Calybrate) holds several products. `wash` sets its slide: giant word, colours and, if wanted, a `photo` for the card.
 
 ## Documents
 

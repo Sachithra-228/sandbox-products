@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@600&family=Outfit:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@600&family=Outfit:wght@700&family=Inter+Tight:wght@600&display=swap">
 <link rel="stylesheet" href="styles.css?v=7">
 <script>
 /* The brand intro plays on every load. Without JavaScript it never appears, so it can never block the page. */
@@ -70,9 +70,25 @@
     <a class="go" id="see" href="#products">See the products <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </section>
 
-  <section class="products" id="products" aria-labelledby="p-h">
-    <div class="p-head"><p class="kick">Sandbox products</p><h2 id="p-h">Choose a product</h2><p class="hint">Hover to pause. Click a logo to open it.</p></div>
-    <div class="marquee" id="marquee"><div class="track" id="track"></div></div>
+  <section class="products wash" id="products" aria-roledescription="carousel" aria-labelledby="p-h">
+    <div class="w-bg" id="w-old" aria-hidden="true"></div><div id="w-new" aria-hidden="true"></div>
+    <h2 class="w-kick" id="p-h">Choose a product</h2>
+    <div class="w-stage">
+      <div class="w-word" id="w-word" aria-hidden="true"></div>
+      <div class="w-persp"><div class="w-lean" id="w-card"></div></div>
+    </div>
+    <div class="w-foot">
+      <div class="w-row">
+        <div class="w-text"><div class="w-swap w-title" id="w-title"></div><div class="w-swap w-cap" id="w-cap"></div></div>
+        <div class="w-ctrl">
+          <a class="w-open" id="w-open" href="#/products">Open product <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+          <button type="button" data-step="-1" aria-label="Previous product"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next product"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button>
+        </div>
+      </div>
+      <div class="w-line"><div class="w-swap" id="w-num"></div><div class="w-bar" aria-hidden="true"><div id="w-fill"></div></div><span id="w-total"></span></div>
+    </div>
+    <p class="sr" id="w-live" aria-live="polite"></p>
     <noscript><p class="plain">Turn on JavaScript to see the products.</p></noscript>
   </section>
 

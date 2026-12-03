@@ -39,17 +39,177 @@
   var dev = function (p) { return safe(p.live && p.live.development); };
   var top_ = function (p) { return p.family || p; };
 
-  /* ---------------- the moving row of logos ---------------- */
+  /* ---------------- logos ---------------- */
   function logoHtml(p, cls) {
     var l = p.logo || { word: p.name };
     return '<span class="' + cls + (l.img ? '' : ' words') + (l.wide ? ' wide' : '') + '">' + (l.img ? '<img src="' + esc(l.img) + '" alt="" draggable="false">' : '')
       + '<span class="word"><b>' + esc(l.word || p.name) + '</b>' + (l.small ? '<small>' + esc(l.small) + '</small>' : '') + '</span></span>';
   }
-  function slide(p, copy) {
-    return '<a class="slide' + (copy ? ' copy' : '') + '" href="#/p/' + p.slug + '" data-slug="' + p.slug + '" style="--c:' + esc((p.theme && p.theme.accent) || '#ffd403') + '"' + (copy ? ' aria-hidden="true" tabindex="-1"' : ' aria-label="' + esc(p.name) + '"') + '>' + logoHtml(p, 'logo') + '</a>';
-  }
-  /* four rounds of the list: the row moves left by half its width and starts again without a jump */
-  $('#track').innerHTML = [0, 1, 2, 3].map(function (n) { return list.map(function (p) { return slide(p, n > 0); }).join(''); }).join('');
+
+  /* ---------------- the products: one full-screen slide each. The colour washes across, the giant word rolls
+     out as the next rolls in, and the card swings out one side while the next swings in from the other. ---------------- */
+  var wash = (function () {
+    var INTERVAL = 5000, DURATION = 1100, EASE = 'cubic-bezier(.76,0,.24,1)';
+    var host = $('#products'), words = $('#w-word'), cards = $('#w-card'), fill = $('#w-fill'), n = list.length;
+    var index = 0, busy = false, active = false, timer = null, settle = 0, holds = {};
+    var look = function (p) { return p.wash || { word: p.name, colour: '#121212', ink: '#ffd403', card: '#ffd403', cardInk: '#14130b' }; };
+    var two = function (i) { return String(i).padStart(2, '0'); };
+    function el(html) { var t = document.createElement('template'); t.innerHTML = html; return t.content.firstChild; }
+
+    function wordEl(i, state, dir) {
+      var w = look(list[i]);
+      return el('<div class="w-w' + (state === 'out' ? ' wash-leave' : '') + '" style="color:' + esc(w.ink) + '">'
+        + Array.from(w.word).map(function (ch, k) {
+          var anim = state ? 'animation:wash-' + (state === 'out' ? 'down' : 'up') + ' ' + DURATION + 'ms ' + EASE + ' ' + (k * 45 + (state === 'out' ? 0 : 120)) + 'ms both' : '';
+          return '<span style="--dir:' + dir + ';' + anim + '">' + (ch === ' ' ? '&nbsp;' : esc(ch)) + '</span>';
+        }).join('') + '</div>');
+    }
+    function cardEl(i, state, dir) {
+      var p = list[i], w = look(p), l = p.logo || {}, accent = (p.theme && p.theme.accent) || '#ffd403';
+      var face = w.photo ? '<img class="w-photo" src="' + esc(w.photo) + '" alt="" draggable="false">'
+        : '<small>' + esc(p.group || (p.items ? 'Product family' : 'Sandbox product')) + '</small>'
+          + '<span class="w-mid">' + (l.img ? '<img class="w-logo' + (l.wide ? ' wide' : '') + '" src="' + esc(l.img) + '" alt="" draggable="false">' : '<i>' + svg(p.icon) + '</i>')
+          + '<b>' + esc(l.word || p.name) + '</b>' + (l.small ? '<em>' + esc(l.small) + '</em>' : '') + '</span>'
+          + '<span class="w-tags">' + (p.items ? p.items.map(function (s) { return '<u>' + esc(s.name) + '</u>'; }).join('') : '<u>' + (prod(p) ? 'Live' : 'Coming soon') + '</u>') + '</span>';
+      var style = '--card:' + esc(w.card) + ';--cardInk:' + esc(w.cardInk) + ';--accent:' + esc(accent) + ';--dir:' + dir
+        + (state ? ';animation:wash-card-' + state + ' ' + DURATION + 'ms ' + EASE + ' ' + (state === 'out' ? 0 : 60) + 'ms both' : '');
+      return el('<a class="w-card' + (state === 'out' ? ' wash-leave' : '') + '" href="#/p/' + p.slug + '" draggable="false" style="' + style + '"'
+        + (state === 'out' ? ' aria-hidden="true" tabindex="-1"' : ' aria-label="Open ' + esc(p.name) + '"') + '>' + face + '</a>');
+    }
+    function textEl(value, state, dir, delay) {
+      var anim = state ? 'animation:wash-' + (state === 'out' ? 'down' : 'up') + ' 1s ' + EASE + ' ' + (delay + (state === 'out' ? 0 : 120)) + 'ms both' : '';
+      return el('<div' + (state === 'out' ? ' class="wash-leave" aria-hidden="true"' : '') + '><span><span style="--dir:' + dir + ';' + anim + '">' + esc(value) + '</span></span></div>');
+    }
+
+    /* the word is as large as the screen allows, however long it is */
+    function fit() {
+      if (!active) return;
+      var stage = words.parentNode, tall = window.matchMedia && matchMedia('(max-width:640px)').matches ? 0.36 : 0.78; /* on a phone the word sits above the card */
+      $$('.w-w', words).forEach(function (w) {
+        w.style.fontSize = '100px';
+        var wide = w.offsetWidth; if (!wide) return;
+        w.style.fontSize = Math.floor(Math.min(100 * host.clientWidth * 0.94 / wide, stage.clientHeight * tall, 400)) + 'px';
+      });
+    }
+
+    function draw(from, dir) {
+      var p = list[index], w = look(p), moving = from !== null && !reduce;
+      var state = function (s) { return moving ? s : ''; };
+      $('#w-old').style.background = look(list[moving ? from : index]).colour;
+      var layer = el('<div class="w-bg" style="background:' + esc(w.colour) + (moving ? ';animation:wash-from-' + (dir > 0 ? 'right' : 'left') + ' ' + DURATION + 'ms ' + EASE + ' both' : '') + '"></div>');
+      $('#w-new').replaceChildren(layer);
+      host.style.color = w.ink;
+      host.style.setProperty('--wash', w.colour);
+      function both(box, make) { box.replaceChildren.apply(box, (moving ? [make(from, 'out')] : []).concat([make(index, state('in'))])); }
+      both(words, function (i, s) { return wordEl(i, s, dir); });
+      both(cards, function (i, s) { return cardEl(i, s, dir); });
+      both($('#w-title'), function (i, s) { return textEl(list[i].name, s, dir, 0); });
+      both($('#w-cap'), function (i, s) { return textEl(list[i].line || 'Details coming soon.', s, dir, 90); });
+      both($('#w-num'), function (i, s) { return textEl(two(i + 1), s, dir, 0); });
+      $('#w-open').href = '#/p/' + p.slug;
+      $('#w-total').textContent = two(n);
+      if (from !== null) $('#w-live').textContent = 'Product ' + (index + 1) + ' of ' + n + ': ' + p.name;
+      fit();
+    }
+
+    /* the countdown: the line fills from the left, then the next product comes. Anything in "holds" keeps it still. */
+    var held = function () { return Object.keys(holds).some(function (k) { return holds[k]; }); };
+    function stop() { if (timer) { timer.onfinish = null; timer.cancel(); timer = null; } }
+    function countdown() {
+      stop();
+      if (!active || reduce || n < 2 || !fill.animate) return;
+      timer = fill.animate({ transform: ['scaleX(0)', 'scaleX(1)'], transformOrigin: ['left', 'left'] }, { duration: INTERVAL, easing: 'linear', fill: 'forwards' });
+      timer.onfinish = function () { turn(1); };
+      if (held()) timer.pause();
+    }
+    function hold(key, on) { holds[key] = on; if (!timer) return; if (held()) timer.pause(); else timer.play(); }
+
+    function turn(step) {
+      if (!active || busy || n < 2) return;
+      var from = index, k = timer ? Math.min(1, Number(timer.currentTime || 0) / INTERVAL) : 0;
+      stop();
+      if (k > 0) fill.animate({ transform: ['scaleX(' + k + ')', 'scaleX(0)'], transformOrigin: ['right', 'right'] }, { duration: 600, easing: EASE });
+      index = ((index + step) % n + n) % n;
+      draw(from, step > 0 ? 1 : -1);
+      if (reduce) return;
+      busy = true;
+      settle = setTimeout(function () { busy = false; $$('.wash-leave', host).forEach(function (x) { x.remove(); }); countdown(); }, DURATION + 450);
+    }
+
+    /* hovering the card, the word or the controls holds the slide */
+    [cards.parentNode, words, $('.w-ctrl', host)].forEach(function (z, i) {
+      var over = function (on) { return function (e) { if (e.pointerType === 'mouse') hold('over' + i, on); }; };
+      z.addEventListener('pointerover', over(true));
+      z.addEventListener('pointerout', over(false));
+    });
+    host.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) hold('focus', true); });
+    host.addEventListener('focusout', function () { hold('focus', false); });
+
+    $$('[data-step]', host).forEach(function (b) { b.addEventListener('click', function () { turn(Number(b.dataset.step)); }); });
+    window.addEventListener('keydown', function (e) {
+      if (!active || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight') turn(1);
+      if (e.key === 'ArrowLeft') turn(-1);
+    });
+
+    /* swipes */
+    var start = null, swiped = false;
+    host.addEventListener('pointerdown', function (e) { swiped = false; hold('press', true); start = e.target.closest('button') ? null : { x: e.clientX, y: e.clientY }; });
+    window.addEventListener('pointerup', function (e) {
+      if (!active) return;
+      hold('press', false);
+      if (!start) return;
+      var dx = e.clientX - start.x, dy = e.clientY - start.y; start = null;
+      if (Math.abs(dx) > 10) swiped = true;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+    });
+    window.addEventListener('pointercancel', function () { start = null; hold('press', false); });
+
+    /* the card, the word and the button open the product in a flash of its colour */
+    host.addEventListener('click', function (e) {
+      var hit = e.target.closest('.w-card, .w-open, .w-w');
+      if (!hit) return;
+      if (swiped && e.detail) { e.preventDefault(); swiped = false; return; } /* detail is 0 for a keyboard press */
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var p = list[index], h = '#/p/' + p.slug;
+      if (reduce) { go(h); return; }
+      burst($('.w-card:not(.wash-leave)', cards), (p.theme && p.theme.accent) || '#ffd403');
+      setTimeout(function () { go(h); }, 260);
+    });
+
+    /* the card leans softly toward the pointer */
+    var aim = { x: 0, y: 0 }, lean = { x: 0, y: 0 }, raf = 0, then = 0;
+    function frame(now) {
+      var k = 1 - Math.pow(0.93, Math.min(0.1, Math.max(0, now - then) / 1000) * 60); then = now;
+      lean.x += (aim.x - lean.x) * k; lean.y += (aim.y - lean.y) * k;
+      var done = Math.abs(aim.x - lean.x) + Math.abs(aim.y - lean.y) < 0.002;
+      if (done) { lean.x = aim.x; lean.y = aim.y; }
+      cards.style.transform = 'rotateX(' + (-lean.y * 8).toFixed(3) + 'deg) rotateY(' + (lean.x * 10).toFixed(3) + 'deg)';
+      raf = done || !active ? 0 : requestAnimationFrame(frame);
+    }
+    function lookAt(x, y) { aim.x = x; aim.y = y; if (!raf && !reduce) { then = performance.now(); raf = requestAnimationFrame(frame); } }
+    host.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var b = host.getBoundingClientRect();
+      lookAt((e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1);
+    });
+    host.addEventListener('pointerleave', function () { lookAt(0, 0); });
+
+    window.addEventListener('resize', fit);
+    if (document.fonts) { document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit); }
+    list.forEach(function (p) { if (p.logo && p.logo.img) new Image().src = p.logo.img; });
+
+    return {
+      /* called on every page change: the slider only runs while it is on screen */
+      show: function (on) {
+        if (on === active) return;
+        active = on; busy = false; holds = {}; clearTimeout(settle); stop();
+        if (on) { draw(null, 1); countdown(); }
+      },
+      restart: function () { if (active && !busy) countdown(); }
+    };
+  })();
 
   /* ---------------- the colours of the open product ---------------- */
   var VARS = { bg: '--bg', panel: '--panel', line: '--line', accent: '--y', accentDark: '--yd', on: '--on' };
@@ -129,6 +289,7 @@
     paint(m ? bySlug(m[1]) : null);
     if (m) { page.dataset.slug = m[1]; renderProduct(m[1], m[2], m[3]); } else { page.innerHTML = ''; page.dataset.slug = ''; }
     if (changed) window.scrollTo(0, 0);
+    wash.show(view === 'products');
     document.title = (m && bySlug(m[1]) ? (bySlug(m[1]).full || bySlug(m[1]).name) + ' · ' : '') + 'Sandbox Products';
   }
   window.addEventListener('hashchange', route);
@@ -143,14 +304,6 @@
     if (reduce) { go('#/products'); return; }
     burst(this);
     setTimeout(function () { go('#/products'); }, 260); /* swap the page while the flash covers it */
-  });
-  /* a logo opens its product in a flash of its own colour */
-  $('#marquee').addEventListener('click', function (e) {
-    var a = e.target.closest('.slide'); if (!a || reduce || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    var h = a.getAttribute('href');
-    burst(a, a.style.getPropertyValue('--c'));
-    setTimeout(function () { go(h); }, 260);
   });
   $('.brand').addEventListener('click', function (e) { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); route(); });
   window.addEventListener('popstate', route);
@@ -241,6 +394,7 @@
     closed = true;
     cancelAnimationFrame(tick); clearTimeout(hold); clearTimeout(backup);
     root.classList.add('leaving', 'ready'); /* the doors slide apart */
+    wash.restart();
     setTimeout(function () { root.classList.remove('boot', 'leaving'); }, 1050);
   }
   function play() {
