@@ -1,0 +1,69 @@
+<!-- the DriveX mark, taken from the DriveX site -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 10 404 166" width="404" height="166">
+      <defs>
+        <filter id="lgAmberGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="5" result="b1"/>
+          <feMerge><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="lgHyperBody" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8FA9BC"/>
+          <stop offset="22%" stop-color="#3A5B73"/>
+          <stop offset="58%" stop-color="#11293B"/>
+          <stop offset="100%" stop-color="#05111A"/>
+        </linearGradient>
+        <linearGradient id="lgHyperHood" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#B9D3E6" stop-opacity="0.9"/>
+          <stop offset="38%" stop-color="#4A708B" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#0B2233" stop-opacity="0.98"/>
+        </linearGradient>
+        <linearGradient id="lgHyperGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#6BB8CC" stop-opacity="0.72"/>
+          <stop offset="55%" stop-color="#1A4F66" stop-opacity="0.82"/>
+          <stop offset="100%" stop-color="#061924" stop-opacity="0.96"/>
+        </linearGradient>
+        <linearGradient id="lgRimHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#5B86A3" stop-opacity="0.35"/>
+          <stop offset="50%" stop-color="#F0FAFF" stop-opacity="0.96"/>
+          <stop offset="100%" stop-color="#5B86A3" stop-opacity="0.35"/>
+        </linearGradient>
+        <radialGradient id="lgAmberCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFDF0"/>
+          <stop offset="45%" stop-color="#FFE07D"/>
+          <stop offset="100%" stop-color="#F59E0B"/>
+        </radialGradient>
+      </defs>
+      <path d="M98 78 C108 62, 128 60, 144 68 L138 86 L98 88 Z" fill="#1C394D" stroke="#6E99B5" stroke-width="1"/>
+      <path d="M362 78 C352 62, 332 60, 316 68 L322 86 L362 88 Z" fill="#1C394D" stroke="#6E99B5" stroke-width="1"/>
+      <path d="M54 66 C60 59, 76 59, 86 65 L82 74 L60 73 C53 72, 51 69, 54 66 Z" fill="#2A4C63" stroke="#9AC0D9" stroke-width="1.1"/>
+      <path d="M84 71 L96 86" stroke="#183244" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M406 66 C400 59, 384 59, 374 65 L378 74 L400 73 C407 72, 409 69, 406 66 Z" fill="#2A4C63" stroke="#9AC0D9" stroke-width="1.1"/>
+      <path d="M376 71 L364 86" stroke="#183244" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M204 20 C212 14, 248 14, 256 20 L252 30 L208 30 Z" fill="#0B2233" stroke="#A7CBE0" stroke-width="1.2"/>
+      <path d="M212 22 L248 22 L245 27 L215 27 Z" fill="#020B12"/>
+      <path d="M126 84 C144 36, 178 24, 230 24 C282 24, 316 36, 334 84 Z" fill="url(#lgHyperBody)" stroke="url(#lgRimHighlight)" stroke-width="1.6"/>
+      <path d="M138 80 C154 42, 184 32, 230 32 C276 32, 306 42, 322 80 Z" fill="url(#lgHyperGlass)"/>
+      <path d="M168 78 C170 54, 182 48, 194 52 C202 55, 206 66, 206 78 Z" fill="#081C29" opacity="0.65"/>
+      <path d="M292 78 C290 54, 278 48, 266 52 C258 55, 254 66, 254 78 Z" fill="#081C29" opacity="0.65"/>
+      <path d="M150 78 L216 74" stroke="#06141E" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M40 138 C42 96, 62 72, 92 72 C110 72, 126 84, 140 94 L320 94 C334 84, 350 72, 368 72 C398 72, 418 96, 420 138 L424 156 C424 166, 414 170, 396 170 L64 170 C46 170, 36 166, 36 156 Z" fill="url(#lgHyperBody)" stroke="url(#lgRimHighlight)" stroke-width="1.6"/>
+      <path d="M134 90 L326 90 L294 134 C264 142, 196 142, 166 134 Z" fill="url(#lgHyperHood)"/>
+      <path d="M148 94 L194 102 L186 116 L146 108 Z" fill="#041019" stroke="#6E99B5" stroke-width="1"/>
+      <path d="M312 94 L266 102 L274 116 L314 108 Z" fill="#041019" stroke="#6E99B5" stroke-width="1"/>
+      <path d="M188 94 C202 114, 214 128, 230 130 C246 128, 258 114, 272 94" fill="none" stroke="#E2F4FF" stroke-width="2" opacity="0.48"/>
+      <circle cx="230" cy="130" r="6" fill="#041A29" stroke="#C4E5F8" stroke-width="1.3"/>
+      <circle cx="230" cy="130" r="2.5" fill="#97D7FF"/>
+      <path d="M138 140 C166 134, 216 134, 226 142 L224 162 L130 162 Z" fill="#030D15" stroke="#4D8DBA" stroke-width="1.2"/>
+      <path d="M322 140 C294 134, 244 134, 234 142 L236 162 L330 162 Z" fill="#030D15" stroke="#4D8DBA" stroke-width="1.2"/>
+      <path d="M54 136 L116 146 L110 164 L50 160 Z" fill="#030D15" stroke="#366582" stroke-width="1"/>
+      <path d="M406 136 L344 146 L350 164 L410 160 Z" fill="#030D15" stroke="#366582" stroke-width="1"/>
+      <path d="M34 156 L46 168 L134 164 L230 170 L326 164 L414 168 L426 156" fill="none" stroke="#A7D8F5" stroke-width="2" opacity="0.72"/>
+      <path d="M62 104 L148 122 L124 136 L68 126 Z" fill="#04101A" stroke="#85B9D6" stroke-width="1.2"/>
+      <path d="M398 104 L312 122 L336 136 L392 126 Z" fill="#04101A" stroke="#85B9D6" stroke-width="1.2"/>
+      <g filter="url(#lgAmberGlow)">
+        <path d="M64 106 L74 126 L124 134" fill="none" stroke="#FFF4CC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="86" cy="116" rx="11" ry="6.5" fill="url(#lgAmberCore)"/>
+        <ellipse cx="108" cy="122" rx="7.5" ry="5" fill="#FFD147"/>
+        <path d="M396 106 L386 126 L336 134" fill="none" stroke="#FFF4CC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="374" cy="116" rx="11" ry="6.5" fill="url(#lgAmberCore)"/>
+        <ellipse cx="352" cy="122" rx="7.5" ry="5" fill="#FFD147"/>
+      </g></svg>

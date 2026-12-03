@@ -2,13 +2,18 @@
    slug  : short unique name used in the page address, for example #/p/blueprint
    line  : one short sentence. Leave it '' to show "Details coming soon".
    live  : production = the live site, development = the development site. Leave out what does not exist yet.
-   icon  : one of pulse, blueprint, map, drive, compass, chart, cap, people.
-   items : a card that holds several products (like Calybrate).
-   Documents are added separately (see README): they are stored encrypted, listed in docs-manifest.js. */
+   logo  : img = picture shown big in the moving row, word = the name beside or under it, small = a second line.
+           Leave img out to show the name only (until a real logo arrives).
+   theme : the page colours when the product is open. Leave it out to keep the Sandbox black and yellow.
+   icon  : pulse, blueprint, map, drive, compass, chart, cap or people (used in the sidebar).
+   items : a product family (like Calybrate) with its own products.
+   Documents are listed in docs-manifest.js. */
 window.SANDBOX_PRODUCTS = [
   {
-    name: 'Calybrate', brand: 'calybrate',
+    slug: 'calybrate', name: 'Calybrate',
     line: 'The diagnostic, the blueprint and the road map, in one place.',
+    logo: { img: 'assets/logos/calybrate.png', word: 'Calybrate' },
+    theme: { bg: '#13061f', panel: '#1e0d31', line: '#3b2257', accent: '#b27cf5', accentDark: '#9d5fee', on: '#16052a' },
     items: [
       { slug: 'diagnostic', name: 'Diagnostic', full: 'Calybrate Diagnostic', icon: 'pulse', line: 'Assessments for people and organisations: Me, 180, 360 and Culture, with reports.',
         live: { production: 'https://calybrate.app/', development: 'https://dev.calybrate.app/' } },
@@ -18,9 +23,18 @@ window.SANDBOX_PRODUCTS = [
         live: { production: 'https://calybrate-journey-map.vercel.app/' } }
     ]
   },
-  { slug: 'drivex', name: 'DriveX', icon: 'drive', line: 'Sri Lanka automotive positioning and market intelligence.', live: { production: 'https://sl-automotive-positioning-map.vercel.app/' } },
-  { slug: 'career-exploration-map', name: 'Career Exploration Map', icon: 'compass', line: '', live: {} },
-  { slug: 'market-intel', name: 'Market Intel', icon: 'chart', line: '', live: {} },
-  { slug: 'pldp', name: 'PLDP LMS', group: 'Learning', icon: 'cap', line: 'Learning management for the People Leaders Development Program: batches, modules, resources and assignments.', live: { production: 'https://pldp.sandbox.lk/' } },
-  { slug: 'hris', name: 'Sandbox HRIS', group: 'Internal', icon: 'people', line: 'Internal people and client service workspace for Sandbox.', live: { production: 'https://sandbox-hris.vercel.app/' } }
+  { slug: 'drivex', name: 'DriveX', icon: 'drive', line: 'Sri Lanka automotive positioning and market intelligence.',
+    logo: { img: 'assets/logos/drivex.svg', word: 'DRIVEX', small: 'SL Auto Intelligence', wide: true },
+    theme: { bg: '#031b29', panel: '#082b3f', line: '#17485f', accent: '#ffc629', accentDark: '#e8ae0e', on: '#05141d' },
+    live: { production: 'https://sl-automotive-positioning-map.vercel.app/' } },
+  { slug: 'career-exploration-map', name: 'Career Exploration Map', icon: 'compass', line: '', logo: { word: 'Career Exploration Map' }, live: {} },
+  { slug: 'market-intel', name: 'Market Intel', icon: 'chart', line: '', logo: { word: 'Market Intel' }, live: {} },
+  { slug: 'pldp', name: 'PLDP LMS', group: 'Learning', icon: 'cap', line: 'Learning management for the People Leaders Development Program: batches, modules, resources and assignments.',
+    logo: { img: 'assets/logos/sandbox-tile.png', word: 'PLDP', small: 'Learning Management' },
+    theme: { bg: '#17150f', panel: '#232016', line: '#3d3825', accent: '#eeca44', accentDark: '#d4ae28', on: '#17150f' },
+    live: { production: 'https://pldp.sandbox.lk/' } },
+  { slug: 'hris', name: 'Sandbox HRIS', group: 'Internal', icon: 'people', line: 'Internal people and client service workspace for Sandbox.',
+    logo: { img: 'assets/logos/sandbox-tile.png', word: 'HRIS', small: 'People & Projects' },
+    theme: { bg: '#0d0d0b', panel: '#181712', line: '#2f2d22', accent: '#f6df69', accentDark: '#e2c94a', on: '#12110b' },
+    live: { production: 'https://sandbox-hris.vercel.app/' } }
 ];

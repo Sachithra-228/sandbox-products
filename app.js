@@ -28,45 +28,39 @@
 
   /* ---------------- the product list ---------------- */
   var list = window.SANDBOX_PRODUCTS || [], flat = [];
-  list.forEach(function (p) { if (p.items) p.items.forEach(function (s) { s.family = p.name; flat.push(s); }); else flat.push(p); });
+  list.forEach(function (p) {
+    flat.push(p);
+    (p.items || []).forEach(function (s) { s.family = p; flat.push(s); });
+  });
   var bySlug = function (s) { return flat.filter(function (p) { return p.slug === s; })[0]; };
   var DOCS = window.SANDBOX_DOCS || { docs: {} };
   var docsOf = function (slug) { return (DOCS.docs && DOCS.docs[slug]) || []; };
   var prod = function (p) { return safe(p.live && p.live.production); };
   var dev = function (p) { return safe(p.live && p.live.development); };
+  var top_ = function (p) { return p.family || p; };
 
-  function openRow(p) {
-    var label = prod(p) ? (dev(p) ? 'Live · Development' : 'Live') : 'Coming soon', n = docsOf(p.slug).length;
-    return '<span class="open' + (prod(p) ? '' : ' off') + '"><span><b>Open</b><small>' + label + (n ? ' · ' + n + ' document' + (n > 1 ? 's' : '') : '') + '</small></span><i>' + svg('arrow') + '</i></span>';
+  /* ---------------- the moving row of logos ---------------- */
+  function logoHtml(p, cls) {
+    var l = p.logo || { word: p.name };
+    return '<span class="' + cls + (l.img ? '' : ' words') + (l.wide ? ' wide' : '') + '">' + (l.img ? '<img src="' + esc(l.img) + '" alt="" draggable="false">' : '')
+      + '<span class="word"><b>' + esc(l.word || p.name) + '</b>' + (l.small ? '<small>' + esc(l.small) + '</small>' : '') + '</span></span>';
   }
-  function group(p, i) {
-    var subs = p.items.map(function (s, j) { return '<a class="sub" style="--j:' + j + '" href="#/p/' + s.slug + '">' + icon(s.icon) + '<h4>' + esc(s.name) + '</h4>' + text(s.line) + openRow(s) + '</a>'; }).join('');
-    return '<div class="card group live" style="--i:' + i + '"><span class="glow"></span><div class="g-head">' + (p.brand === 'calybrate' ? '<img class="cal" src="assets/calybrate.png" alt="">' : '')
-      + '<div><h3>' + esc(p.name) + '</h3>' + text(p.line) + '</div>' + num(i) + '</div><div class="g-items">' + subs + '</div></div>';
+  function slide(p, copy) {
+    return '<a class="slide' + (copy ? ' copy' : '') + '" href="#/p/' + p.slug + '" data-slug="' + p.slug + '" style="--c:' + esc((p.theme && p.theme.accent) || '#ffd403') + '"' + (copy ? ' aria-hidden="true" tabindex="-1"' : ' aria-label="' + esc(p.name) + '"') + '>' + logoHtml(p, 'logo') + '</a>';
   }
-  function single(p, i) {
-    return '<a class="card live' + (prod(p) ? '' : ' soon') + '" style="--i:' + i + '" href="#/p/' + p.slug + '"><span class="glow"></span><span class="c-top">' + icon(p.icon) + (p.group ? '<span class="grp">' + esc(p.group) + '</span>' : '') + '</span>'
-      + num(i) + '<h3>' + esc(p.name) + '</h3>' + text(p.line) + openRow(p) + '</a>';
-  }
-  var grid = $('#grid');
-  grid.innerHTML = list.map(function (p, i) { return p.items ? group(p, i) : single(p, i); }).join('');
-  var liveCount = list.filter(function (p) { return p.items ? p.items.some(prod) : prod(p); }).length;
-  $('#count').textContent = list.length + ' products · ' + liveCount + ' live';
-  grid.addEventListener('pointermove', function (e) {
-    var c = e.target.closest('.card.live'); if (!c) return;
-    var r = c.getBoundingClientRect();
-    c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y2', (e.clientY - r.top) + 'px');
-  });
+  /* four rounds of the list: the row moves left by half its width and starts again without a jump */
+  $('#track').innerHTML = [0, 1, 2, 3].map(function (n) { return list.map(function (p) { return slide(p, n > 0); }).join(''); }).join('');
 
-  /* ---------------- one product, with its sidebar ---------------- */
-  var page = $('#product'), urls = [];
-  function freeUrls() { urls.forEach(function (u) { URL.revokeObjectURL(u); }); urls = []; }
-  function sideList(cur) {
-    return list.map(function (p) {
-      var items = p.items || [p];
-      return (p.items ? '<p>' + esc(p.name) + '</p>' : '') + items.map(function (s) { return '<a class="' + (s.slug === cur ? 'on' : '') + (p.items ? ' kid' : '') + '" href="#/p/' + s.slug + '">' + svg(s.icon) + '<span>' + esc(s.name) + '</span></a>'; }).join('');
-    }).join('');
+  /* ---------------- the colours of the open product ---------------- */
+  var VARS = { bg: '--bg', panel: '--panel', line: '--line', accent: '--y', accentDark: '--yd', on: '--on' };
+  function paint(p) {
+    var t = (p && top_(p).theme) || null;
+    Object.keys(VARS).forEach(function (k) { if (t && t[k]) root.style.setProperty(VARS[k], t[k]); else root.style.removeProperty(VARS[k]); });
+    var meta = $('meta[name="theme-color"]'); if (meta) meta.content = (t && t.bg) || '#0b0b0b';
   }
+
+  /* ---------------- one product, with its own sidebar ---------------- */
+  var page = $('#product');
   function envCard(label, sub, url, primary) {
     return '<a class="env' + (primary ? ' primary' : '') + '"' + ext(url) + '><span><small>' + sub + '</small><b>' + label + '</b><em>' + esc(host(url)) + '</em></span><i>' + svg('out') + '</i></a>';
   }
@@ -74,72 +68,54 @@
     var envs = (prod(p) ? envCard('Live', 'Production', prod(p), true) : '') + (dev(p) ? envCard('Development', 'Where new work is tested', dev(p), false) : '');
     return '<h2>Open the product</h2>' + (envs ? '<div class="envs">' + envs + '</div>' : '<div class="empty-box"><b>Link coming soon</b><span>This product does not have an address here yet.</span></div>');
   }
+  function members(f) {
+    return '<h2>Inside ' + esc(f.name) + '</h2><div class="fam">' + f.items.map(function (s, i) {
+      var n = docsOf(s.slug).length;
+      return '<a class="member" style="--i:' + i + '" href="#/p/' + s.slug + '">' + icon(s.icon) + '<b>' + esc(s.name) + '</b>' + text(s.line) + '<span>' + (prod(s) ? (dev(s) ? 'Live · Development' : 'Live') : 'Coming soon') + (n ? ' · ' + n + ' documents' : '') + svg('arrow') + '</span></a>';
+    }).join('') + '</div>';
+  }
   function documents(p, docId) {
     var ds = docsOf(p.slug);
     if (!ds.length) return '<h2>Documents</h2><div class="empty-box"><b>No documents yet</b><span>Documents for ' + esc(p.full || p.name) + ' will appear here.</span></div>';
     return '<h2>Documents</h2><div class="doclist">' + ds.map(function (d) {
-      return '<a class="docrow' + (d.id === docId ? ' on' : '') + '" href="#/p/' + p.slug + '/docs/' + d.id + '"><span class="ic">' + svg('doc') + '</span><span><b>' + esc(d.title) + '</b><small>' + esc(d.note) + '</small></span><i>' + svg('lock') + '</i></a>';
+      return '<a class="docrow' + (d.id === docId ? ' on' : '') + '" href="#/p/' + p.slug + '/docs/' + d.id + '"><span class="ic">' + svg('doc') + '</span><span><b>' + esc(d.title) + '</b><small>' + esc(d.note) + '</small></span><i>' + svg('arrow') + '</i></a>';
     }).join('') + '</div><div id="viewer"></div>';
+  }
+  function sidebar(p, tab) {
+    var fam = top_(p), isFamily = !!p.items, n = docsOf(p.slug).length;
+    var h = '<aside class="side"><a class="back" href="#/products">' + svg('back') + ' All products</a><div class="side-id">' + logoHtml(fam, 'logo mini') + '</div>';
+    if (fam.items) h += '<nav class="family"><a class="' + (isFamily ? 'on' : '') + '" href="#/p/' + fam.slug + '">' + svg('home') + '<span>All of ' + esc(fam.name) + '</span></a>'
+      + fam.items.map(function (s) { return '<a class="' + (s === p ? 'on' : '') + '" href="#/p/' + s.slug + '">' + svg(s.icon) + '<span>' + esc(s.name) + '</span></a>'; }).join('') + '</nav>';
+    if (!isFamily) h += (fam.items ? '<p class="side-h">' + esc(p.name) + '</p>' : '')
+      + '<nav class="tabs"><a class="' + (tab === 'overview' ? 'on' : '') + '" href="#/p/' + p.slug + '">' + svg('home') + '<span>Overview</span></a><a class="' + (tab === 'docs' ? 'on' : '') + '" href="#/p/' + p.slug + '/docs">' + svg('doc') + '<span>Documents</span>' + (n ? '<em>' + n + '</em>' : '') + '</a></nav>'
+      + '<div class="side-go">' + (prod(p) ? '<a class="btn-y"' + ext(prod(p)) + '>Live ' + svg('out') + '</a>' : '<span class="btn-off">Live link coming soon</span>') + (dev(p) ? '<a class="btn-line"' + ext(dev(p)) + '>Development ' + svg('out') + '</a>' : '') + '</div>';
+    return h + '</aside>';
   }
   function renderProduct(slug, tab, docId) {
     var p = bySlug(slug); if (!p) { go('#/products'); return; }
-    freeUrls();
-    var n = docsOf(p.slug).length, t = tab === 'docs' ? 'docs' : 'overview';
-    page.innerHTML = '<div class="pv"><aside class="side"><a class="back" href="#/products">' + svg('back') + ' All products</a>'
-      + '<div class="side-id">' + icon(p.icon) + '<div><small>' + esc(p.family || p.group || 'Sandbox') + '</small><b>' + esc(p.name) + '</b></div></div>'
-      + '<nav class="tabs"><a class="' + (t === 'overview' ? 'on' : '') + '" href="#/p/' + p.slug + '">' + svg('home') + '<span>Overview</span></a><a class="' + (t === 'docs' ? 'on' : '') + '" href="#/p/' + p.slug + '/docs">' + svg('doc') + '<span>Documents</span>' + (n ? '<em>' + n + '</em>' : '') + '</a></nav>'
-      + '<div class="side-go">' + (prod(p) ? '<a class="btn-y"' + ext(prod(p)) + '>Live ' + svg('out') + '</a>' : '<span class="btn-off">Live link coming soon</span>') + (dev(p) ? '<a class="btn-line"' + ext(dev(p)) + '>Development ' + svg('out') + '</a>' : '') + '</div>'
-      + '<details class="side-all"' + (window.innerWidth > 900 && window.innerHeight > 820 ? ' open' : '') + '><summary>Other products</summary><div class="side-list">' + sideList(p.slug) + '</div></details></aside>'
-      + '<div class="pmain"><header><p class="kick">' + esc(p.family || p.group || 'Sandbox product') + '</p><h1>' + esc(p.full || p.name) + '</h1>' + text(p.line) + '</header>'
-      + (t === 'docs' ? documents(p, docId) : overview(p) + (n ? '<a class="more" href="#/p/' + p.slug + '/docs">' + n + ' document' + (n > 1 ? 's' : '') + ' to preview ' + svg('arrow') + '</a>' : ''))
-      + '</div></div>';
-    if (t === 'docs' && docId) { var d = docsOf(p.slug).filter(function (x) { return x.id === docId; })[0]; if (d) openDoc(d); }
+    var t = tab === 'docs' && !p.items ? 'docs' : 'overview', n = docsOf(p.slug).length;
+    var body = p.items ? members(p) : t === 'docs' ? documents(p, docId) : overview(p) + (n ? '<a class="more" href="#/p/' + p.slug + '/docs">' + n + ' document' + (n > 1 ? 's' : '') + ' to preview ' + svg('arrow') + '</a>' : '');
+    page.innerHTML = '<div class="pv">' + sidebar(p, t) + '<div class="pmain"><header>' + logoHtml(top_(p), 'logo head') + '<div><p class="kick">' + esc(p.family ? p.family.name : p.group || 'Sandbox product') + '</p><h1>' + esc(p.full || p.name) + '</h1>' + text(p.line) + '</div></header>' + body + '</div></div>';
+    if (t === 'docs' && docId) { var d = docsOf(p.slug).filter(function (x) { return x.id === docId; })[0]; if (d) openDoc(p, d); }
   }
 
-  /* ---------------- documents: stored encrypted, opened with the access code ---------------- */
-  var KEY = 'sbp-code';
-  function sess(v) { try { if (v === undefined) return sessionStorage.getItem(KEY); if (v === null) sessionStorage.removeItem(KEY); else sessionStorage.setItem(KEY, v); } catch (e) { return null; } }
-  function bytes(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
-  function norm(c) { return String(c || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
-  async function decrypt(doc, code) {
-    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(code)), 'PBKDF2', false, ['deriveKey']);
-    var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: bytes(DOCS.salt), iterations: DOCS.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    var res = await fetch(doc.file); if (!res.ok) throw new Error('missing');
-    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(doc.iv) }, key, await res.arrayBuffer());
-  }
-  function lockForm(doc, message) {
+  /* ---------------- documents, previewed inside the page ---------------- */
+  async function openDoc(p, doc) {
     var v = $('#viewer'); if (!v) return;
-    v.innerHTML = '<form class="lockbox" autocomplete="off"><span class="ic">' + svg('lock') + '</span><b>' + esc(doc.title) + ' is private</b><span>Enter the access code to open it.</span>'
-      + '<div><input type="password" aria-label="Access code" placeholder="Access code" autocapitalize="none" spellcheck="false"><button class="btn-y" type="submit">Open</button></div><p role="alert">' + (message || '') + '</p></form>';
-    $('form', v).addEventListener('submit', function (e) { e.preventDefault(); var c = $('input', v).value; if (norm(c)) openDoc(doc, c); });
-  }
-  async function openDoc(doc, typed) {
-    var v = $('#viewer'); if (!v) return;
-    var code = typed || sess();
-    if (!code) { lockForm(doc); return; }
-    if (!window.crypto || !crypto.subtle) { lockForm(doc, 'Please open this page over https.'); return; }
-    v.innerHTML = '<div class="lockbox"><span class="spin"></span><span>Opening ' + esc(doc.title) + '…</span></div>';
-    var data;
-    try { data = await decrypt(doc, code); } catch (e) {
-      if (!v.isConnected) return;
-      var missing = e && e.message === 'missing';
-      if (!missing) sess(null);
-      lockForm(doc, missing ? 'The file could not be loaded. Try again.' : (typed ? 'That code is not correct.' : '')); return;
-    }
-    if (!v.isConnected) return;
-    sess(norm(code));
-    var pdf = doc.kind === 'pdf', url = URL.createObjectURL(new Blob([data], { type: pdf ? 'application/pdf' : 'text/html' })); urls.push(url);
-    v.innerHTML = '<div class="vbox"><div class="vbar"><b>' + esc(doc.title) + '</b><span><button type="button" data-v="full">' + svg('full') + ' Full screen</button><a href="' + url + '" download="' + esc(doc.name) + '">' + svg('dl') + ' Download</a><a href="#/p/' + esc(page.dataset.slug) + '/docs">' + svg('x') + ' Close</a></span></div><div class="vbody"></div></div>';
+    var pdf = doc.kind === 'pdf';
+    v.innerHTML = '<div class="vbox"><div class="vbar"><b>' + esc(doc.title) + '</b><span><button type="button" data-v="full">' + svg('full') + ' Full screen</button><a href="' + esc(doc.file) + '" download="' + esc(doc.name) + '">' + svg('dl') + ' Download</a><a href="#/p/' + p.slug + '/docs">' + svg('x') + ' Close</a></span></div><div class="vbody"><div class="note"><span class="spin"></span></div></div></div>';
     var body = $('.vbody', v);
-    if (pdf && navigator.pdfViewerEnabled === false) body.innerHTML = '<div class="lockbox"><b>This browser cannot show a PDF inside the page</b><span>Download it to read it.</span><a class="btn-y" href="' + url + '" download="' + esc(doc.name) + '">Download the PDF</a></div>';
-    else {
-      var f = document.createElement('iframe'); f.title = doc.title;
-      if (pdf) f.src = url + '#view=FitH';
-      else { f.setAttribute('sandbox', 'allow-scripts allow-modals allow-downloads'); f.srcdoc = new TextDecoder().decode(data); } /* no same-origin: the document cannot reach the portal */
-      body.appendChild(f);
-    }
     $('[data-v="full"]', v).addEventListener('click', function () { var box = $('.vbox', v); if (box.requestFullscreen) box.requestFullscreen(); });
     v.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    function fail() { body.innerHTML = '<div class="note"><b>The document could not be loaded</b><span>Check your connection and try again.</span></div>'; }
+    if (pdf && navigator.pdfViewerEnabled === false) { body.innerHTML = '<div class="note"><b>This browser cannot show a PDF inside the page</b><span>Download it to read it.</span><a class="btn-y" href="' + esc(doc.file) + '" download="' + esc(doc.name) + '">Download the PDF</a></div>'; return; }
+    var f = document.createElement('iframe'); f.title = doc.title;
+    try {
+      if (pdf) { var head = await fetch(doc.file, { method: 'HEAD' }); if (!head.ok) throw new Error('missing'); f.src = doc.file + '#view=FitH'; }
+      else { var res = await fetch(doc.file); if (!res.ok) throw new Error('missing'); f.setAttribute('sandbox', 'allow-scripts allow-modals allow-downloads'); f.srcdoc = await res.text(); /* no same-origin: the document cannot reach the portal */ }
+    } catch (e) { if (v.isConnected) fail(); return; }
+    if (!v.isConnected) return;
+    body.innerHTML = ''; body.appendChild(f);
   }
 
   /* ---------------- views: landing, products, one product ---------------- */
@@ -150,19 +126,31 @@
     var changed = root.dataset.view !== view || (m && page.dataset.slug !== m[1]);
     root.dataset.view = view;
     ['home', 'products', 'product'].forEach(function (v) { root.classList.toggle('v-' + v, v === view); });
-    if (m) { page.dataset.slug = m[1]; renderProduct(m[1], m[2], m[3]); } else { page.innerHTML = ''; page.dataset.slug = ''; freeUrls(); }
+    paint(m ? bySlug(m[1]) : null);
+    if (m) { page.dataset.slug = m[1]; renderProduct(m[1], m[2], m[3]); } else { page.innerHTML = ''; page.dataset.slug = ''; }
     if (changed) window.scrollTo(0, 0);
     document.title = (m && bySlug(m[1]) ? (bySlug(m[1]).full || bySlug(m[1]).name) + ' · ' : '') + 'Sandbox Products';
   }
   window.addEventListener('hashchange', route);
   route();
+  function burst(el, color) {
+    var r = el.getBoundingClientRect(), b = document.createElement('span');
+    b.className = 'burst'; b.style.left = (r.left + r.width / 2) + 'px'; b.style.top = (r.top + r.height / 2) + 'px'; if (color) b.style.background = color;
+    document.body.appendChild(b); setTimeout(function () { b.remove(); }, 850);
+  }
   $('#see').addEventListener('click', function (e) {
     e.preventDefault();
     if (reduce) { go('#/products'); return; }
-    var r = this.getBoundingClientRect(), b = document.createElement('span');
-    b.className = 'burst'; b.style.left = (r.left + r.width / 2) + 'px'; b.style.top = (r.top + r.height / 2) + 'px';
-    document.body.appendChild(b); setTimeout(function () { b.remove(); }, 850);
+    burst(this);
     setTimeout(function () { go('#/products'); }, 260); /* swap the page while the flash covers it */
+  });
+  /* a logo opens its product in a flash of its own colour */
+  $('#marquee').addEventListener('click', function (e) {
+    var a = e.target.closest('.slide'); if (!a || reduce || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var h = a.getAttribute('href');
+    burst(a, a.style.getPropertyValue('--c'));
+    setTimeout(function () { go(h); }, 260);
   });
   $('.brand').addEventListener('click', function (e) { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); route(); });
   window.addEventListener('popstate', route);

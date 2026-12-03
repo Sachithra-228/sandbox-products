@@ -1,6 +1,6 @@
 # Sandbox Products
 
-One place to open every Sandbox product: the animated Sandbox brand intro (once per visit, click to skip), then a full-screen landing page with shapes you can drag, throw and knock into each other. "See the products" opens the product cards, and each product has its own page with a sidebar: Live and Development links, and documents.
+One place to open every Sandbox product: the animated Sandbox brand intro (once per visit, click to skip), then a full-screen landing page with shapes you can drag, throw and knock into each other. "See the products" opens a moving row of product logos. Each product opens in its own colours, with its own sidebar: Live and Development links, and documents.
 
 ## Add or change a product
 
@@ -8,7 +8,7 @@ Edit `products.js`. Each product has a `slug`, a `line` (short sentence) and `li
 
 ## Documents
 
-Documents are never stored in this repository as readable files. They are encrypted (AES-256-GCM, key derived from an access code) into `assets/docs/` and listed in `docs-manifest.js`. The encryption script and the code are kept outside the repository. A visitor needs the code to open a document.
+Put the file in `assets/docs/` and add it to `docs-manifest.js` under the product's slug. PDF and HTML files are previewed inside the product page. Everything added here can be read by anyone who has the site address, so only add documents that may be public.
 
 ## Preview locally
 
