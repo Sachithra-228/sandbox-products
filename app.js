@@ -42,23 +42,22 @@
 
   /* loading screen: the brand intro, once per visit. A click or tap skips it. */
   var root = document.documentElement, loader = document.getElementById('loader');
-  var DURATION = 2900, frame = 0, hold = 0, backup = 0, closed = false;
+  var DURATION = 2950, frame = 0, hold = 0, backup = 0, closed = false;
   function finish() {
     if (closed) return;
     closed = true;
     cancelAnimationFrame(frame); clearTimeout(hold); clearTimeout(backup);
-    root.classList.add('leaving', 'ready');
-    setTimeout(function () { root.classList.remove('boot', 'leaving'); }, 900);
+    root.classList.add('leaving', 'ready'); /* the doors slide apart */
+    setTimeout(function () { root.classList.remove('boot', 'leaving'); }, 1050);
     try { sessionStorage.setItem('sbp-seen', '1'); } catch (e) { /* private window */ }
   }
   function play() {
-    var pct = document.getElementById('ld-pct'), bar = document.getElementById('ld-fill'), stage = document.getElementById('ld-stage'), start = null;
+    var pct = document.getElementById('ld-pct'), start = null;
     function step(now) {
       if (start === null) start = now;
       var t = Math.min((now - start) / DURATION, 1), v = Math.round((1 - Math.pow(1 - t, 3)) * 100);
-      pct.textContent = v + '%'; bar.style.width = v + '%';
-      stage.textContent = t < 0.34 ? 'People' : t < 0.68 ? 'Power' : 'Performance';
-      if (t < 1) frame = requestAnimationFrame(step); else hold = setTimeout(finish, 260);
+      pct.textContent = ('00' + v).slice(-3);
+      if (t < 1) frame = requestAnimationFrame(step); else hold = setTimeout(finish, 240);
     }
     frame = requestAnimationFrame(step);
     backup = setTimeout(finish, DURATION + 2500); /* in case animation frames are paused */
