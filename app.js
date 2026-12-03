@@ -89,7 +89,7 @@
       + '<div class="side-id">' + icon(p.icon) + '<div><small>' + esc(p.family || p.group || 'Sandbox') + '</small><b>' + esc(p.name) + '</b></div></div>'
       + '<nav class="tabs"><a class="' + (t === 'overview' ? 'on' : '') + '" href="#/p/' + p.slug + '">' + svg('home') + '<span>Overview</span></a><a class="' + (t === 'docs' ? 'on' : '') + '" href="#/p/' + p.slug + '/docs">' + svg('doc') + '<span>Documents</span>' + (n ? '<em>' + n + '</em>' : '') + '</a></nav>'
       + '<div class="side-go">' + (prod(p) ? '<a class="btn-y"' + ext(prod(p)) + '>Live ' + svg('out') + '</a>' : '<span class="btn-off">Live link coming soon</span>') + (dev(p) ? '<a class="btn-line"' + ext(dev(p)) + '>Development ' + svg('out') + '</a>' : '') + '</div>'
-      + '<details class="side-all"' + (window.innerWidth > 900 ? ' open' : '') + '><summary>Other products</summary><div class="side-list">' + sideList(p.slug) + '</div></details></aside>'
+      + '<details class="side-all"' + (window.innerWidth > 900 && window.innerHeight > 820 ? ' open' : '') + '><summary>Other products</summary><div class="side-list">' + sideList(p.slug) + '</div></details></aside>'
       + '<div class="pmain"><header><p class="kick">' + esc(p.family || p.group || 'Sandbox product') + '</p><h1>' + esc(p.full || p.name) + '</h1>' + text(p.line) + '</header>'
       + (t === 'docs' ? documents(p, docId) : overview(p) + (n ? '<a class="more" href="#/p/' + p.slug + '/docs">' + n + ' document' + (n > 1 ? 's' : '') + ' to preview ' + svg('arrow') + '</a>' : ''))
       + '</div></div>';
