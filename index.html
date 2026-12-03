@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Remove the next line when the portal is ready to appear in search engines. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Sandbox Products</title>
+<meta name="description" content="One place to open every Sandbox product.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css?v=1">
+<script>
+/* Show the loading screen once per visit. Without JavaScript it never appears, so it can never block the page. */
+(function () {
+  var seen = false;
+  try { seen = sessionStorage.getItem('sbp-seen') === '1'; } catch (e) { /* private window */ }
+  if (!seen && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.className = 'boot';
+})();
+</script>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-in">
+    <div class="ld-mark"><img src="assets/sandbox-mark.png" alt=""></div>
+    <div class="ld-word"><span>Sandbox</span><span class="y">Products</span></div>
+    <div class="ld-bar"><i></i></div>
+    <div class="ld-sub">The change firm</div>
+  </div>
+</div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Sandbox Products home"><span class="tile"><img src="assets/sandbox-mark.png" alt=""></span><span><b>Sandbox</b><small>Products</small></span></a>
+  <a class="site" href="https://www.sandbox.lk/" target="_blank" rel="noopener noreferrer">sandbox.lk <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="shapes" aria-hidden="true"><i class="dot"></i><i class="cross"></i><i class="ring"></i></div>
+    <p class="kick">Sandbox Consultancy · The change firm</p>
+    <h1>Every Sandbox product,<br><em>one door.</em></h1>
+    <p class="lead">Choose a product to open it.</p>
+    <a class="go" href="#products">See the products <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </section>
+
+  <section class="products" id="products" aria-labelledby="p-h">
+    <div class="p-head"><h2 id="p-h">Our products</h2><p id="count"></p></div>
+    <div class="grid" id="grid"></div>
+    <noscript><ul class="plain"><li><a href="https://calybrate.app/">Calybrate Diagnostic</a></li><li><a href="https://theculturebp.com/">Calybrate Blueprint</a></li><li><a href="https://pldp.sandbox.lk/">PLDP LMS</a></li></ul></noscript>
+  </section>
+</main>
+
+<footer><img src="assets/sandbox-mark.png" alt=""><span>Sandbox Consultancy Services · <a href="https://www.sandbox.lk/" target="_blank" rel="noopener noreferrer">sandbox.lk</a></span></footer>
+
+<script src="products.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
