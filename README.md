@@ -1,10 +1,10 @@
 # Sandbox Products
 
-One place to open every Sandbox product: the animated Sandbox brand intro (once per visit, click to skip), then a landing page with a card for each product.
+One place to open every Sandbox product: the animated Sandbox brand intro (once per visit, click to skip), then a full-screen landing page with shapes you can drag around. "See the products" opens the product cards.
 
 ## Add or change a product
 
-Edit `products.js`. Put the address in `url` and a short sentence in `line`. A card with an empty `url` shows "Link coming soon" and cannot be clicked.
+Edit `products.js`. Put the address in `url` and a short sentence in `line`. A card with an empty `url` shows "Link coming soon" and cannot be clicked. A card with `items` (like Calybrate) holds several links.
 
 ## Preview locally
 
