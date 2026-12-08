@@ -1,0 +1,437 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Culture Blueprint | Cost estimator</title><style>:root{--p5:#500085;--p3:#9B5FE0;--p6:#3d0063;--s5:#0060a8;--n1:#f2eff6;--n2:#e6e0ed;--n6:#756b86;--ink:#1a1c1c;--dim:#49454e;--chip:#ede0ff;--warnbg:rgba(217,119,6,.09);--warn:#b45309;--okbg:rgba(22,163,74,.09);--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,'Segoe UI',Arial,sans-serif;color:var(--ink);background:#f9f9f9;font-size:14px;line-height:1.5}
+h1,h2,h3{margin:0;color:var(--p6)}
+.top{background:linear-gradient(135deg,#260040,#500085 70%,#7B2FBF);color:#fff;padding:18px 28px;display:flex;align-items:center;gap:16px}
+.top img{height:44px;background:#fff;border-radius:10px;padding:4px}
+.top h1{color:#fff;font-size:20px}.top p{margin:0;opacity:.85;font-size:12px}
+.wrap{display:grid;grid-template-columns:340px 1fr;gap:20px;padding:20px 28px;max-width:1400px;margin:auto}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--n2);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(26,28,28,.05)}
+.card h3{font-size:14px;margin-bottom:8px}
+.ctl{margin:9px 0}.ctl label{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:500}
+.ctl input[type=range]{width:100%;accent-color:var(--p5)}
+.tag{font-size:10px;font-weight:600;border-radius:99px;padding:1px 8px;background:var(--chip);color:var(--p5);white-space:nowrap}
+.tag.ns{background:var(--warnbg);color:var(--warn)}.tag.bl{background:var(--okbg);color:var(--ok)}
+.val{font-weight:700;color:var(--p5)}
+.rs{border:1px solid var(--n2);background:#fff;border-radius:6px;font-size:10px;cursor:pointer;color:var(--dim);padding:0 6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--n2);border-radius:14px;padding:10px 14px}.kpi b{display:block;font-size:22px;color:var(--p5)}.kpi span{font-size:11.5px;color:var(--dim)}
+.what{background:var(--chip);border-radius:12px;padding:10px 14px;color:var(--p6);font-weight:500;margin-bottom:14px}
+.warnbox{background:var(--warnbg);border:1px solid rgba(217,119,6,.25);color:var(--warn);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12.5px}
+.warnbox ul{margin:4px 0 0;padding-left:18px}
+.btns button,.sw{border:1px solid var(--n2);background:#fff;border-radius:99px;padding:5px 12px;margin:0 6px 6px 0;cursor:pointer;font:inherit;font-size:12px}
+.btns button:hover{background:var(--chip)}
+.sw{display:inline-flex;gap:6px;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th{background:var(--p5);color:#fff;text-align:left;padding:6px 8px;font-weight:600}td{border-bottom:1px solid var(--n2);padding:6px 8px}
+td.r,th.r{text-align:right}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+small,.note{color:var(--dim);font-size:11.5px}
+select{font:inherit;font-size:12px;border:1px solid var(--n2);border-radius:8px;padding:3px 6px}
+
+.fxbox{margin-left:auto;color:#fff;font-size:12px;display:flex;align-items:center;gap:8px}.fxbox input{width:110px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:5px 8px;font:inherit}.fxbox input::placeholder{color:rgba(255,255,255,.6)}
+td small{display:block}
+</style></head><body>
+<div class="top"><img alt="Calybrate" src="data:image/png;base64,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"><div><h1>Culture Blueprint cost estimator</h1><p>Private to the owner | Prices and bills as of 2026-12-03 | Every number carries a label</p></div><label class="fxbox">LKR per 1 USD <input id="fxIn" type="number" min="0" step="0.01" placeholder="type rate"></label></div>
+<div class="wrap"><aside id="ctl"></aside><main id="out"></main></div>
+<script>
+const D={"asOf":"2026-12-03","labels":["Billed","Published price","Measured","Your input","Not supplied"],"billed":{"supabasePro":{"usd":25,"source":"Supabase invoice UEWHWF-00001, 17 Nov 2026, Pro plan 17 Nov to 16 Dec. Only line on the invoice."},"vercelPro":{"usd":20,"source":"Vercel invoice R5JU8LQB-0014, 23 Nov 2026, line Pro"},"vercelSeat":{"usd":20,"source":"Vercel invoice R5JU8LQB-0014, line Additional Team Seats (team has 2 paid seats)"},"vercelUsageOverage":{"usd":0,"source":"Vercel invoice: every usage line for 23 Oct to 22 Nov is $0.00"}},"vercelTeam":{"projectsWithUsage":6,"seatsBilled":2,"note":"Six projects used the team in the 23 Nov to 22 Dec export. The earlier plan assumed 2. The split is an input."},"published":{"supabaseBranchPerHour":{"usd":0.01344,"hours":730,"url":"https://supabase.com/docs/guides/platform/manage-your-usage/branching"},"supabaseCredit":{"usd":10,"url":"https://supabase.com/pricing"},"serverSteps":[{"name":"Micro (1 GB)","net":0},{"name":"Small (2 GB)","net":5},{"name":"Medium (4 GB)","net":50},{"name":"Large (8 GB)","net":100},{"name":"XL (16 GB)","net":200}],"pitr":100,"mau":{"included":100000,"per":0.00325},"dbGb":{"included":8,"per":0.125},"egressGb":{"included":250,"per":0.09},"storageGb":{"included":100,"per":0.0213},"edgeCallsM":{"included":2,"per":2},"realtimePeak":{"included":500,"perThousand":10},"realtimeMsgsM":{"included":5,"per":2.5},"vercelTransferGb":{"included":1000,"per":0.15},"ses":{"perThousand":0.1,"url":"https://aws.amazon.com/ses/pricing/"},"pricesCheckedOn":"Taken from the 2 Dec 2026 plan. Re-check on the official pages before quoting: supabase.com/pricing, vercel.com/pricing, aws.amazon.com/ses/pricing.","serverCheck":"Compute prices confirmed from the Supabase API add-on list on 3 Dec: Micro 0.01344 per hour, Small 0.0206, Medium 0.0822.","route53Zone":{"usd":0.5,"note":"Published Route 53 price per hosted zone per month. Confirm against the AWS invoice.","url":"https://aws.amazon.com/route53/pricing/"}},"measured":{"date":"2026-12-02","activeClients":1,"accounts":15,"activeAccounts30d":14,"activeAccounts7d":4,"dbMb":38,"dbMbPerClientSchema":3.2,"storageMb":138,"docStorageMbPerClient":10,"apiRequests6d":14099,"vercelCbProdTransferMbPer10d":326,"vercelCbProdCdnRequests10d":3344,"vercelTeamEdgeRequestsCycle":64475,"vercelTeamFastDataTransferGbCycle":2.63,"sampleNote":"15 accounts over a few days, including our own testing. First reading only.","supabaseApi7d":{"auth":2883,"realtime":141,"rest":11292,"storage":80,"read":"2026-12-03, Supabase management API, 26 Nov to 3 Dec"},"supabaseAddons":"None selected on production (read 3 Dec 2026). So no paid server upgrade, no recovery add-on, no custom domain add-on.","devBranch":"Persistent branch dev exists (status MIGRATIONS_FAILED on 3 Dec, still a billed branch).","realtimeDev":{"date":"2026-12-03","source":"scripts in build/measure/realtime.mjs on the dev project","messagesPerChangePerWatcher":1,"bytesPerMessage":250,"watchersTested":[1,5,10],"connectionsPerOpenTab":1,"note":"One database change sends exactly one message to each watcher, for 1, 5 and 10 watchers. Presence join counts were batched and not conclusive."},"webDev":{"date":"2026-12-03","firstVisitBytesLoginScreen":287788,"returnVisitBytes":325,"note":"Real dev site, empty browser cache, login screen only. Chunks loaded after sign-in were not measured (no test user credentials)."}},"inputs":{"sesUsd":null,"route53Usd":null,"taxesFeesUsd":null,"hourlyUsd":null,"supportHoursPerClient":null,"onboardHours":null,"minFeeUsd":null,"lkrPerUsd":null,"domainUsd":null,"emailsPerUserMonth":null},"scope":"Running cost only. Development tools, the dev branch and Render are not counted (owner decision 3 Dec 2026)."};
+// One calculation module. Used by the page and by the PDF. No browser APIs.
+const RANGES = [
+  { name: '1 to 50', lo: 1, hi: 50 },
+  { name: '51 to 100', lo: 51, hi: 100 },
+  { name: '101 to 250', lo: 101, hi: 250 },
+  { name: '251 to 500', lo: 251, hi: 500 },
+  { name: '501 to 1,000', lo: 501, hi: 1000 },
+];
+
+// Default permissions per role (docs/permission-matrix.md and app/src/features/auth/policy.ts). Special access granted by the owner is not counted.
+const ROLES = [
+  { key: 'viewer', name: 'Viewer', edits: false, can: 'Reads everything. Cannot change anything, cannot export.' },
+  { key: 'editor', name: 'Editor', edits: true, can: 'Edits wording, SOPs, documents and links. Fills in Outcomes (status, current level).' },
+  { key: 'leadership', name: 'Leadership', edits: true, can: 'Works on Outcomes only: targets, promises, removals.' },
+  { key: 'admin', name: 'Admin', edits: true, can: 'Everything, plus users, structure and backups.' },
+];
+function mixOf(i) {
+  const raw = ROLES.map((r) => Math.max(0, i['mix_' + r.key] ?? 0));
+  const s = raw.reduce((a, b) => a + b, 0) || 1;
+  return ROLES.map((r, k) => ({ ...r, share: raw[k] / s }));
+}
+
+function defaults(D) {
+  const m = D.measured;
+  return {
+    clients: 1,
+    users: 15,
+    mix_viewer: 0, mix_editor: 50, mix_leadership: 12, mix_admin: 38, // Measured: Medihelp today has 8 client users: 4 editors, 1 leadership, 3 admins, 0 viewers (owner excluded)
+    shareActive: +(m.activeAccounts30d / m.accounts).toFixed(2), // Measured
+    shareOnline: 0.2,            // Your input (starting point)
+    editsPerActive: 50,          // Your input (starting point)
+    vercelMbPerActive: Math.round((m.vercelCbProdTransferMbPer10d * 3) / m.activeAccounts30d), // Measured, thin
+    supabaseMbPerActive: 0,      // Not supplied: needs the dev measurement run
+    docMbPerClient: m.docStorageMbPerClient, // Measured
+    dbMbPerClient: m.dbMbPerClientSchema,    // Measured
+    supportHours: D.inputs.supportHoursPerClient ?? 0,
+    hourly: D.inputs.hourlyUsd ?? 0,
+    onboardHours: D.inputs.onboardHours ?? 0,
+    vercelProjects: 2,           // Owner decision 3 Dec 2026: Vercel bill shared by 2 projects
+    margin: 0.75,
+    minFee: D.inputs.minFeeUsd ?? 0,
+    charge: 0,                   // Your input: price charged per user per month, 0 = use the margin rule
+    fx: D.inputs.lkrPerUsd ?? 0,
+    pitr: false,
+    server: 0,
+    devBranch: true,              // Owner decision 3 Dec: the dev branch is kept to test every update, so it counts
+    mode: 'alone',               // 'alone' | 'shared'
+  };
+}
+
+// Each item: t = short name, plain = what it means in everyday words.
+function missing(D, i) {
+  const out = [];
+  const n = D.inputs;
+  const add = (t, plain) => out.push({ t, plain });
+  if (n.sesUsd == null && !n.emailsPerUserMonth) add('Email sending cost', 'The app sends emails, for example for sign-in and password messages. Each one costs a tiny fraction of a cent, so the total is small, but we know we are billed and do not have the amount. Read it from the Amazon bill.');
+  if (n.domainUsd == null) add('Website name fee', 'The yearly price of the website name (theculturebp.com). We are billed for it but do not have the amount. Divide the yearly price by 12.');
+  add('Website name routing price (check)', 'A small Amazon service points the website name to the app. We used its published price of $0.50 a month, which is included. Please check it against the Amazon bill.');
+  if (n.taxesFeesUsd == null) add('Taxes, card and bank fees', 'Extra charges that sit on top of the bills, such as tax and card fees. They are not on the invoices we hold.');
+  if (!i.hourly) add('Cost of one hour of staff time', 'What one hour of a team member costs the company. Needed to turn support time into money.');
+  if (!i.supportHours) add('Support hours per client each month', 'Time spent each month helping a client\'s users and fixing problems. Likely the biggest real cost.');
+  if (!i.onboardHours) add('Hours to set up a new client', 'One-time effort to get a new client started. Shown separately as a one-time cost.');
+  if (!i.minFee) add('Lowest monthly price', 'The least any client pays, however few users they have. Protects us from very small clients.');
+  if (!i.charge) add('Price charged per user', 'What we plan to charge each user. Until you enter it, the price is worked out from the margin rule.');
+  if (!i.fx) add('Dollar to rupee rate', 'How many rupees one dollar buys, so amounts can also be shown in rupees. On the interactive page, type it in the box at the top right.');
+  if (!i.supabaseMbPerActive) add('Data the database sends out per user', 'How much data the database sends to each user. Not measured. The plan allows 250 GB a month, so this is unlikely to matter for a long time.');
+  add('Other database usage figures', 'A few usage figures (data sent out, background function calls) only show on the Supabase dashboard and cannot be read by our tools. Please screenshot the Usage page.');
+  add('Data downloaded after sign-in', 'How much the app downloads once someone is logged in. Measuring it needs a dev test login, and no login details are stored.');
+  return out;
+}
+
+const over = (used, incl, per) => Math.max(0, used - incl) * per;
+
+// Cost of the platform when nEff clients of u users each are on it.
+function platform(D, i, nEff, u) {
+  const P = D.published, B = D.billed, n = D.inputs;
+  const vercelTotal = B.vercelPro.usd + B.vercelSeat.usd;
+  const vercelShare = vercelTotal / Math.max(1, i.vercelProjects);
+  const server = P.serverSteps[i.server].net;
+  const branch = i.devBranch ? +(P.supabaseBranchPerHour.usd * P.supabaseBranchPerHour.hours).toFixed(2) : 0;
+  const users0 = nEff * u;
+  const fixed1 = {
+    'Supabase Pro': B.supabasePro.usd,
+    'Vercel share': vercelShare,
+    'Server size': server,
+    'Recovery add-on': i.pitr ? P.pitr : 0,
+    'Email, DNS, domain': (n.sesUsd ?? 0) + (n.domainUsd ?? 0) + P.route53Zone.usd + (users0 * (n.emailsPerUserMonth ?? 0) * P.ses.perThousand) / 1000,
+  };
+  const fixed2 = {
+    'Dev branch': branch,
+  };
+  const users = nEff * u;
+  const active = users * i.shareActive;
+  const peak = users * i.shareOnline;
+  const watchers = Math.max(1, u * i.shareOnline);
+  const mix = mixOf(i);
+  const editShare = mix.filter((r) => r.edits).reduce((a, r) => a + r.share, 0);
+  const msgs = active * editShare * i.editsPerActive * watchers;
+  const dbGb = (nEff * i.dbMbPerClient) / 1024;
+  const stGb = (nEff * i.docMbPerClient) / 1024;
+  const sbGb = (active * i.supabaseMbPerActive) / 1024;
+  const vcGb = (active * i.vercelMbPerActive) / 1024;
+  const Pp = P;
+  const var1 = {
+    'Monthly active users': over(users, Pp.mau.included, Pp.mau.per),
+    'Database disk': over(dbGb, Pp.dbGb.included, Pp.dbGb.per),
+    'File storage': over(stGb, Pp.storageGb.included, Pp.storageGb.per),
+    'Data traffic': over(sbGb, Pp.egressGb.included, Pp.egressGb.per),
+    'Live connections': (Math.ceil(Math.max(0, peak - Pp.realtimePeak.included) / 1000)) * Pp.realtimePeak.perThousand,
+    'Live messages': over(msgs / 1e6, Pp.realtimeMsgsM.included, Pp.realtimeMsgsM.per),
+    'Vercel traffic': over(vcGb, Pp.vercelTransferGb.included, Pp.vercelTransferGb.per),
+  };
+  const meters = [
+    { name: 'Monthly active users', used: users, limit: Pp.mau.included, unit: '' },
+    { name: 'Database disk', used: dbGb, limit: Pp.dbGb.included, unit: 'GB' },
+    { name: 'File storage', used: stGb, limit: Pp.storageGb.included, unit: 'GB' },
+    { name: 'Supabase data traffic', used: sbGb, limit: Pp.egressGb.included, unit: 'GB' },
+    { name: 'Live peak connections', used: peak, limit: Pp.realtimePeak.included, unit: '' },
+    { name: 'Live messages', used: msgs / 1e6, limit: Pp.realtimeMsgsM.included, unit: 'M' },
+    { name: 'Vercel data transfer', used: vcGb, limit: Pp.vercelTransferGb.included, unit: 'GB' },
+  ].map((m) => ({ ...m, pct: m.used / m.limit }));
+  const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+  return { fixed1, fixed2, var1, meters, L1: sum(fixed1) + sum(var1), L2: sum(fixed2), fixedTotal: sum(fixed1) + sum(fixed2), varTotal: sum(var1), users };
+}
+
+function compute(D, i) {
+  const nEff = i.mode === 'alone' ? 1 : i.clients;
+  const u = i.users;
+  const pf = platform(D, i, nEff, u);
+  const peopleClient = i.supportHours * i.hourly;
+  const L3 = peopleClient * nEff;
+  const total = pf.L1 + pf.L2 + L3;
+  const users = nEff * u;
+  const costPerUser = total / users;
+  const pricePerUser = costPerUser / (1 - i.margin);
+  const clientCost = costPerUser * u;
+  const clientPrice = Math.max((i.charge > 0 ? i.charge : pricePerUser) * u, i.minFee);
+  const marginReal = clientPrice > 0 ? (clientPrice - clientCost) / clientPrice : 0;
+  const clientDirect = (pf.varTotal / nEff) + peopleClient;
+  const platformFixed = pf.fixedTotal;
+  const perClientContribution = clientPrice - clientDirect;
+  const breakEven = perClientContribution > 0 ? Math.max(1, Math.ceil(platformFixed / perClientContribution)) : null;
+  const onboarding = i.onboardHours * i.hourly;
+  const closest = pf.meters.reduce((a, b) => (b.pct > a.pct ? b : a));
+  // Cost by role. Fixed and people cost are shared per head. Usage cost follows who causes it (editing roles cause the live messages and writes).
+  const mixR = mixOf(i);
+  const editSh = mixR.filter((r) => r.edits).reduce((a, r) => a + r.share, 0) || 1;
+  const fixedPerUser = (pf.fixedTotal + L3) / users;
+  const varPerUser = pf.varTotal / users;
+  const activeUsers = users * i.shareActive;
+  const roles = mixR.map((r) => {
+    const n = users * r.share;
+    const edits = r.edits ? (n * i.shareActive * i.editsPerActive) : 0;
+    const usageShare = r.edits ? r.share / editSh : 0;
+    const cpu = fixedPerUser + (r.edits ? varPerUser * (usageShare / Math.max(r.share, 1e-9)) : 0);
+    return { ...r, users: n, editsPerMonth: edits, costPerUser: r.share > 0 ? cpu : fixedPerUser, pricePerUser: (r.share > 0 ? cpu : fixedPerUser) / (1 - i.margin), msgsCaused: r.edits ? (edits * Math.max(1, u * i.shareOnline)) : 0 };
+  });
+  return { nEff, users, pf, roles, L1: pf.L1, L2: pf.L2, L3, total, yearly: total * 12, costPerUser, pricePerUser, clientCost, clientPrice, marginReal, breakEven, onboarding, closest, platformFixed, clientDirect };
+}
+
+function rangeTable(D, i) {
+  return RANGES.map((r) => {
+    const at = (u) => compute(D, { ...i, users: u });
+    const a = at(r.lo), b = at(r.hi);
+    return {
+      ...r,
+      cpuLow: b.costPerUser, cpuHigh: a.costPerUser,
+      clientLow: a.clientCost, clientHigh: b.clientCost,
+      priceLow: a.clientPrice, priceHigh: b.clientPrice,
+      ppuLow: Math.max(b.pricePerUser, i.minFee / r.hi), ppuHigh: Math.max(a.pricePerUser, i.minFee / r.lo),
+      margin: b.marginReal,
+      closest: b.closest,
+    };
+  });
+}
+
+function scenarios(D, base) {
+  const mk = (name, patch) => ({ name, i: { ...base, ...patch } });
+  return [
+    mk('Today', { clients: 1, users: 15, mode: 'alone' }),
+    mk('5 clients of 100', { clients: 5, users: 100, mode: 'shared' }),
+    mk('10 clients of 250', { clients: 10, users: 250, mode: 'shared' }),
+    mk('One client of 1,000', { clients: 1, users: 1000, mode: 'alone' }),
+    mk('Busy month (3x edits, 3x online)', { clients: 5, users: 100, mode: 'shared', editsPerActive: base.editsPerActive * 3, shareOnline: Math.min(1, base.shareOnline * 3) }),
+    mk('Recovery add-on on', { clients: 1, users: 15, mode: 'alone', pitr: true }),
+  ].map((s) => ({ ...s, r: compute(D, s.i) }));
+}
+
+const money = (v, d = 2) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+// One plain sentence that describes the change between two states.
+function sentence(before, after) {
+  const f = (v) => money(v);
+  const parts = [`Cost per user goes from ${f(before.costPerUser)} to ${f(after.costPerUser)}.`];
+  parts.push(`Monthly cost goes from ${f(before.total)} to ${f(after.total)}.`);
+  parts.push(`Closest limit: ${after.closest.name} at ${(after.closest.pct * 100).toFixed(after.closest.pct < 0.01 ? 2 : 0)}%.`);
+  return parts.join(' ');
+}
+
+// Inline SVG chart builders. Pure functions returning strings. Shared by page and PDF.
+const C = { p: '#500085', p3: '#9B5FE0', s: '#0060a8', n: '#756b86', ink: '#1a1c1c', dim: '#49454e', grid: '#e6e0ed', bg: '#ffffff', ok: '#16a34a', warn: '#d97706', bad: '#dc2626', chip: '#ede0ff' };
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const usd = (v, d = 0) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const FONT = "font-family=\"Inter,'Segoe UI',Arial,sans-serif\"";
+const wrap = (w, h, body, label) => `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(label)}" ${FONT} font-size="11" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const niceMax = (v) => { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; };
+
+function legend(items, x, y) {
+  let o = '', cx = x;
+  for (const it of items) {
+    o += `<rect x="${cx}" y="${y - 9}" width="10" height="10" rx="2" fill="${it.c}"/><text x="${cx + 15}" y="${y}" fill="${C.dim}">${esc(it.t)}</text>`;
+    cx += 22 + it.t.length * 6;
+  }
+  return o;
+}
+
+// Horizontal stacked bars: rows [{label, L1, L2, L3}]
+function stackedBars(rows) {
+  const W = 640, rowH = 34, top = 34, left = 170, right = 70, H = top + rows.length * rowH + 14;
+  const max = niceMax(Math.max(...rows.map((r) => r.L1 + r.L2 + r.L3), 1));
+  const sx = (v) => (v / max) * (W - left - right);
+  let o = legend([{ c: C.p, t: 'Layer 1 running cost' }, { c: C.s, t: 'Dev branch (for updates)' }, { c: C.n, t: 'Layer 3 people' }].filter((_, j) => rows.some((r) => r['L' + (j + 1)] > 0) || j === 0), left, 14);
+  for (let t = 0; t <= 4; t++) { const x = left + sx((max * t) / 4); o += `<line x1="${x}" x2="${x}" y1="${top - 6}" y2="${H - 12}" stroke="${C.grid}"/><text x="${x}" y="${H - 1}" text-anchor="middle" fill="${C.dim}" font-size="10">${usd((max * t) / 4)}</text>`; }
+  rows.forEach((r, k) => {
+    const y = top + k * rowH; let x = left;
+    o += `<text x="${left - 8}" y="${y + 15}" text-anchor="end" fill="${C.ink}">${esc(r.label)}</text>`;
+    [['L1', C.p, 'Layer 1'], ['L2', C.s, 'Dev branch'], ['L3', C.n, 'Layer 3']].forEach(([key, col, nm]) => {
+      const w = sx(r[key]); if (w > 0.4) o += `<rect x="${x}" y="${y + 3}" width="${Math.max(0, w - 1)}" height="20" fill="${col}"><title>${esc(r.label)} | ${nm}: ${usd(r[key], 2)}</title></rect>`;
+      x += w;
+    });
+    o += `<text x="${x + 6}" y="${y + 17}" fill="${C.ink}" font-weight="600">${usd(r.L1 + r.L2 + r.L3, 2)}</text>`;
+  });
+  return wrap(W, H, o, 'Monthly cost by layer');
+}
+
+// Generic line chart. series [{name,color,pts:[[x,y]]}], opts {xlabel,ylabel,vlines:[{x,t}],yfmt,xfmt,hl}
+function lines(series, opt = {}) {
+  const W = 640, H = 260, L = 56, R = 18, T = 30, B = 40;
+  const xs = series.flatMap((s) => s.pts.map((p) => p[0])), ys = series.flatMap((s) => s.pts.map((p) => p[1]));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), ymax = niceMax(Math.max(...ys, 0.0001) * 1.05);
+  const sx = (x) => L + ((x - x0) / (x1 - x0 || 1)) * (W - L - R), sy = (y) => H - B - (y / ymax) * (H - T - B);
+  const yf = opt.yfmt || ((v) => usd(v, v < 10 ? 2 : 0)), xf = opt.xfmt || ((v) => String(Math.round(v)));
+  let o = '';
+  for (let t = 0; t <= 4; t++) { const v = (ymax * t) / 4, y = sy(v); o += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${C.grid}"/><text x="${L - 6}" y="${y + 3}" text-anchor="end" fill="${C.dim}" font-size="10">${yf(v)}</text>`; }
+  for (let t = 0; t <= 5; t++) { const v = x0 + ((x1 - x0) * t) / 5; o += `<text x="${sx(v)}" y="${H - B + 14}" text-anchor="middle" fill="${C.dim}" font-size="10">${xf(v)}</text>`; }
+  (opt.vlines || []).forEach((v) => { o += `<line x1="${sx(v.x)}" x2="${sx(v.x)}" y1="${T}" y2="${H - B}" stroke="${C.n}" stroke-dasharray="3 3"/><text x="${sx(v.x) + 3}" y="${T + 9}" fill="${C.n}" font-size="9">${esc(v.t)}</text>`; });
+  series.forEach((s) => {
+    o += `<polyline fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" points="${s.pts.map((p) => sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join(' ')}"/>`;
+    const last = s.pts[s.pts.length - 1];
+    o += `<circle cx="${sx(last[0])}" cy="${sy(last[1])}" r="4" fill="${s.color}" stroke="#fff" stroke-width="2"><title>${esc(s.name)} | ${xf(last[0])}: ${yf(last[1])}</title></circle>`;
+    s.pts.filter((_, k) => k % Math.ceil(s.pts.length / 14) === 0).forEach((p) => { o += `<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="7" fill="transparent"><title>${esc(s.name)} | ${xf(p[0])}: ${yf(p[1])}</title></circle>`; });
+  });
+  if (series.length > 1) o += legend(series.map((s) => ({ c: s.color, t: s.name })), L, 14);
+  o += `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle" fill="${C.dim}" font-size="10">${esc(opt.xlabel || '')}</text>`;
+  if (opt.mark) o += `<line x1="${sx(opt.mark.x)}" x2="${sx(opt.mark.x)}" y1="${T}" y2="${H - B}" stroke="${C.p}" stroke-width="1.5"/><text x="${sx(opt.mark.x) + 4}" y="${T + 22}" fill="${C.p}" font-size="10" font-weight="600">${esc(opt.mark.t)}</text>`;
+  return wrap(W, H, o, opt.label || 'Line chart');
+}
+
+// Meters: [{name, pct, used, limit, unit}]
+function meters(ms) {
+  const W = 640, rowH = 30, left = 190, right = 150, H = ms.length * rowH + 8, bw = W - left - right;
+  let o = '';
+  ms.forEach((m, k) => {
+    const y = 4 + k * rowH, p = Math.min(1, m.pct), col = m.pct >= 0.9 ? C.bad : m.pct >= 0.7 ? C.warn : C.p;
+    const lab = m.pct >= 1 ? 'over limit' : m.pct >= 0.9 ? 'near limit' : m.pct >= 0.7 ? 'getting full' : 'ok';
+    o += `<text x="${left - 8}" y="${y + 15}" text-anchor="end" fill="${C.ink}">${esc(m.name)}</text><rect x="${left}" y="${y + 5}" width="${bw}" height="14" rx="4" fill="${C.chip}"/>`;
+    o += `<rect x="${left}" y="${y + 5}" width="${Math.max(p * bw, m.pct > 0 ? 2 : 0)}" height="14" rx="4" fill="${col}"><title>${esc(m.name)} | ${m.used.toLocaleString('en-US', { maximumFractionDigits: 2 })} of ${m.limit.toLocaleString('en-US')} ${m.unit}</title></rect>`;
+    o += `<text x="${left + bw + 8}" y="${y + 16}" fill="${C.ink}" font-weight="600">${(m.pct * 100).toFixed(m.pct < 0.01 ? 2 : 1)}%</text><text x="${left + bw + 62}" y="${y + 16}" fill="${C.dim}" font-size="10">${lab}</text>`;
+  });
+  return wrap(W, H, o, 'How full each included limit is');
+}
+
+// Grouped bars: rows [{label, a, b}] a=cost, b=price
+function pairBars(rows, an, bn) {
+  const W = 640, H = 250, L = 56, B = 40, T = 30, gw = (W - L - 20) / rows.length;
+  const max = niceMax(Math.max(...rows.flatMap((r) => [r.a, r.b]), 1));
+  const sy = (v) => H - B - (v / max) * (H - T - B);
+  let o = legend([{ c: C.p, t: an }, { c: C.s, t: bn }], L, 14);
+  for (let t = 0; t <= 4; t++) { const v = (max * t) / 4; o += `<line x1="${L}" x2="${W - 20}" y1="${sy(v)}" y2="${sy(v)}" stroke="${C.grid}"/><text x="${L - 6}" y="${sy(v) + 3}" text-anchor="end" fill="${C.dim}" font-size="10">${usd(v)}</text>`; }
+  rows.forEach((r, k) => {
+    const x = L + k * gw + gw * 0.18, bw = gw * 0.30;
+    [[r.a, C.p, an], [r.b, C.s, bn]].forEach(([v, col, nm], j) => { o += `<rect x="${x + j * (bw + 2)}" y="${sy(v)}" width="${bw}" height="${Math.max(0, H - B - sy(v))}" rx="3" fill="${col}"><title>${esc(r.label)} | ${nm}: ${usd(v, 2)}</title></rect>`; });
+    o += `<text x="${L + k * gw + gw / 2}" y="${H - B + 14}" text-anchor="middle" fill="${C.dim}" font-size="10">${esc(r.label)}</text>`;
+  });
+  return wrap(W, H, o, 'Cost against price');
+}
+
+// Flow diagram boxes in the Practice Layout look: rounded white boxes, purple badge, thin connectors.
+function flow(boxes) {
+  const W = 640, bw = 92, gap = (W - boxes.length * bw) / (boxes.length + 1), H = 96;
+  let o = `<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="${C.n}"/></marker></defs>`;
+  boxes.forEach((b, k) => {
+    const x = gap + k * (bw + gap);
+    if (k) o += `<line x1="${x - gap + bw + 1}" x2="${x - 2}" y1="48" y2="48" stroke="${C.n}" stroke-width="1.5" marker-end="url(#ar)"/>`;
+    o += `<rect x="${x}" y="14" width="${bw}" height="68" rx="10" fill="#fff" stroke="${C.p3}" stroke-width="1.5"/><circle cx="${x + 14}" cy="14" r="11" fill="${C.p}"/><text x="${x + 14}" y="18" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">${k + 1}</text>`;
+    b.split('\n').forEach((ln, j, a) => { o += `<text x="${x + bw / 2}" y="${48 + (j - (a.length - 1) / 2) * 14 + 4}" text-anchor="middle" fill="${C.ink}" font-size="11" font-weight="${j ? 400 : 600}">${esc(ln)}</text>`; });
+  });
+  return wrap(W, H, o, 'How the money flows');
+}
+
+
+
+
+function chartLayers(D, i) {
+  const r = compute(D, i);
+  return stackedBars([{ label: i.mode === 'alone' ? 'This client alone' : `${i.clients} clients sharing`, L1: r.L1, L2: r.L2, L3: r.L3 }]);
+}
+function chartCostPerUser(D, i) {
+  const pts = [], pts2 = [];
+  for (const u of [10, 15, 25, 50, 75, 100, 150, 250, 350, 500, 750, 1000]) {
+    pts.push([u, compute(D, { ...i, mode: 'alone', users: u }).costPerUser]);
+    pts2.push([u, compute(D, { ...i, mode: 'shared', clients: Math.max(2, i.clients), users: u }).costPerUser]);
+  }
+  const s = [{ name: 'Client pays alone', color: C.p, pts }];
+  if (i.clients > 1) s.push({ name: `Platform shared by ${i.clients} clients`, color: C.s, pts: pts2 });
+  return lines(s, { xlabel: 'Users per client', vlines: RANGES.slice(1).map((r) => ({ x: r.lo, t: String(r.lo) })), mark: { x: i.users, t: `${i.users} users` }, label: 'Cost per user as users grow' });
+}
+function chartStaircase(D, i) {
+  const pts = [];
+  for (let n = 1; n <= 50; n++) pts.push([n, compute(D, { ...i, mode: 'shared', clients: n }).total]);
+  return lines([{ name: 'Total monthly cost', color: C.p, pts }], { xlabel: 'Number of clients', yfmt: (v) => '$' + v.toFixed(0), mark: { x: i.clients, t: `${i.clients} ${i.clients === 1 ? 'client' : 'clients'}` }, label: 'Total monthly cost as clients are added' });
+}
+function chartMeters(D, i) { return meters(compute(D, i).pf.meters); }
+function chartCostPrice(D, i) {
+  const t = rangeTable(D, i);
+  return pairBars(t.map((r) => ({ label: r.name, a: (r.clientLow + r.clientHigh) / 2, b: (r.priceLow + r.priceHigh) / 2 })), 'Cost per client', 'Price per client');
+}
+function chartBreakEven(D, i) {
+  const r = compute(D, { ...i, mode: 'shared' });
+  const nmax = Math.max(12, (r.breakEven || 6) * 2);
+  const cost = [], inc = [];
+  for (let n = 1; n <= nmax; n++) { cost.push([n, r.platformFixed + n * r.clientDirect]); inc.push([n, n * r.clientPrice]); }
+  return lines([{ name: 'Cost', color: C.p, pts: cost }, { name: 'Income', color: C.s, pts: inc }], { xlabel: 'Paying clients', yfmt: (v) => '$' + v.toFixed(0), mark: r.breakEven ? { x: r.breakEven, t: `break-even ${r.breakEven}` } : null, label: 'Break-even' });
+}
+
+const S=[
+ ['Clients and users',[
+  ['clients',1,50,1,'Number of clients','Your input',v=>v],
+  ['users',1,1000,1,'Users per client','Your input',v=>v],
+  ['shareActive',0,1,0.01,'Share of users active in a month','Measured, thin',v=>Math.round(v*100)+'%',1],
+  ['shareOnline',0,1,0.01,'Share online at the busiest moment','Your input',v=>Math.round(v*100)+'%',1],
+  ['editsPerActive',0,500,1,'Edits per active user per month','Your input',v=>v,1],
+  ['vercelMbPerActive',0,2000,1,'Vercel data per active user (MB per month)','Measured, thin',v=>v+' MB',1],
+  ['supabaseMbPerActive',0,2000,1,'Supabase data traffic per active user (MB)','Not supplied',v=>v+' MB',1],
+  ['docMbPerClient',0,20000,10,'Document storage per client (MB)','Measured',v=>v+' MB',1],
+  ['dbMbPerClient',0,2000,0.1,'Database size per client (MB)','Measured',v=>v+' MB',1]]],
+ ['User roles (relative share of users)',[
+  ['mix_viewer',0,100,1,'Viewers (read only)','Measured: 0 today',v=>v,1],
+  ['mix_editor',0,100,1,'Editors','Measured: 4 of 8',v=>v,1],
+  ['mix_leadership',0,100,1,'Leadership (Outcomes only)','Measured: 1 of 8',v=>v,1],
+  ['mix_admin',0,100,1,'Admins','Measured: 3 of 8',v=>v,1]]],
+ ['People time',[
+  ['supportHours',0,100,1,'Support hours per client per month','Not supplied',v=>v+' h',1],
+  ['hourly',0,200,1,'Hourly cost of people time (USD)','Not supplied',v=>'$'+v,1],
+  ['onboardHours',0,200,1,'Onboarding hours per new client','Not supplied',v=>v+' h',1]]],
+ ['Price rules',[
+  ['margin',0,0.95,0.01,'Margin','Your input',v=>Math.round(v*100)+'%'],
+  ['charge',0,20,0.05,'Price charged per user per month (USD, 0 = margin rule)','Not supplied',v=>v?'$'+v:'margin rule'],
+  ['minFee',0,5000,5,'Minimum monthly fee per client (USD)','Not supplied',v=>'$'+v],
+  ['vercelProjects',1,6,1,'Projects sharing the Vercel bill','Your input',v=>v]]]];
+const base=defaults(D);let I={...base};
+const tagc=t=>/Not/.test(t)?'ns':/Billed/.test(t)?'bl':'';
+function buildCtl(){let h='';
+ S.forEach(([g,list])=>{h+='<div class="card"><h3>'+g+'</h3>';
+  list.forEach(([k,mn,mx,st,lb,tg,f,rs])=>{h+='<div class="ctl"><label><span>'+lb+' <span class="tag '+tagc(tg)+'">'+tg+'</span></span><span class="val" id="v_'+k+'"></span></label><input type="range" id="r_'+k+'" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+I[k]+'">'+(rs?'<button class="rs" data-k="'+k+'">reset</button>':'')+'</div>'});
+  h+='</div>'});
+ h+='<div class="card"><h3>Switches</h3><label class="sw"><input type="checkbox" id="c_pitr"> Point-in-time recovery <span class="tag">Published price</span></label><label class="sw"><input type="checkbox" id="c_dev"> Dev branch on <span class="tag">Published price</span></label><div class="ctl"><label>Server size <span class="tag">Published price</span></label><select id="s_server">'+D.published.serverSteps.map((s,k)=>'<option value="'+k+'">'+s.name+' (+$'+s.net+')</option>').join('')+'</select></div><div class="ctl"><label>Who carries the platform</label><select id="s_mode"><option value="alone">Client pays alone (safe)</option><option value="shared">Platform shared by all clients</option></select></div></div>';
+ document.getElementById('ctl').innerHTML=h;
+ S.forEach(([g,l])=>l.forEach(x=>{document.getElementById('r_'+x[0]).addEventListener('input',e=>{upd(x[0],+e.target.value)})}));
+ document.querySelectorAll('.rs').forEach(b=>b.onclick=()=>{upd(b.dataset.k,base[b.dataset.k]);sync()});
+ document.getElementById('c_pitr').onchange=e=>upd('pitr',e.target.checked);document.getElementById('c_dev').onchange=e=>upd('devBranch',e.target.checked);
+ document.getElementById('s_server').onchange=e=>upd('server',+e.target.value);document.getElementById('s_mode').onchange=e=>upd('mode',e.target.value);}
+function sync(){S.forEach(([g,l])=>l.forEach(x=>{document.getElementById('r_'+x[0]).value=I[x[0]];document.getElementById('v_'+x[0]).textContent=x[6](I[x[0]])}));
+ c_pitr.checked=I.pitr;c_dev.checked=I.devBranch;s_server.value=I.server;s_mode.value=I.mode;}
+let prev=compute(D,I),raf=0,note='Move any slider. This sentence describes what changed.';
+function upd(k,v){const b=compute(D,I);I={...I,[k]:v};if(k==='mode'&&v==='shared'&&I.clients<2)I.clients=5;const a=compute(D,I);note=sentence(b,a);sync();clearTimeout(raf);raf=setTimeout(draw,16)}
+function preset(p){I={...I,...p};note='Case loaded.';sync();draw()}
+const fx=v=>I.fx?' (LKR '+Math.round(v*I.fx).toLocaleString('en-US')+')':'';
+function draw(){const r=compute(D,I),t=rangeTable(D,I),ms=missing(D,I);
+ const sc=scenarios(D,base);
+ const P=[['Today',{clients:1,users:15,mode:'alone'}],['5 clients of 100',{clients:5,users:100,mode:'shared'}],['10 clients of 250',{clients:10,users:250,mode:'shared'}],['One client of 1,000',{clients:1,users:1000,mode:'alone'}],['Busy month',{clients:5,users:100,mode:'shared',editsPerActive:base.editsPerActive*3,shareOnline:Math.min(1,base.shareOnline*3)}],['Recovery add-on on',{clients:1,users:15,mode:'alone',pitr:true}]];
+ let h='';
+ h+='<div class="what">'+note+'</div>';
+ h+='<div class="kpis"><div class="kpi"><b>'+money(r.total)+'</b><span>Monthly cost'+fx(r.total)+'</span></div><div class="kpi"><b>'+money(r.yearly,0)+'</b><span>Yearly cost</span></div><div class="kpi"><b>'+money(r.costPerUser)+'</b><span>Cost per user per month</span></div><div class="kpi"><b>'+money(r.pricePerUser)+'</b><span>Price per user at '+Math.round(I.margin*100)+'% margin</span></div><div class="kpi"><b>'+money(r.clientPrice)+'</b><span>Monthly price per client</span></div><div class="kpi"><b>'+(r.breakEven?r.breakEven+(r.breakEven===1?' client':' clients'):'not reachable')+'</b><span>Break-even</span></div><div class="kpi"><b>'+money(r.onboarding)+'</b><span>Onboarding, one time</span></div></div>';
+ h+='<div class="card"><h3>Ready-made cases</h3><div class="btns" id="pre">'+P.map((p,k)=>'<button data-k="'+k+'">'+p[0]+'</button>').join('')+'</div></div>';
+ h+='<div class="grid2"><div class="card"><h3>Monthly cost by layer</h3>'+chartLayers(D,I)+'</div><div class="card"><h3>How full each included limit is</h3>'+chartMeters(D,I)+'<small>Closest: '+r.closest.name+'</small></div></div>';
+ h+='<div class="grid2"><div class="card"><h3>Cost per user as users grow</h3>'+chartCostPerUser(D,I)+'</div><div class="card"><h3>Total cost as clients are added</h3>'+chartStaircase(D,I)+'<small>Flat until a limit is passed, then it steps.</small></div></div>';
+ h+='<div class="grid2"><div class="card"><h3>Cost against price, by user range</h3>'+chartCostPrice(D,I)+'</div><div class="card"><h3>Break-even clients</h3>'+chartBreakEven(D,I)+'</div></div>';
+ h+='<div class="card"><h3>By user range</h3><table><tr><th>Users</th><th class="r">Cost per user</th><th class="r">Cost per client</th><th class="r">Price band per client</th><th class="r">Margin</th><th>Closest limit</th></tr>'+t.map(x=>'<tr><td>'+x.name+'</td><td class="r">'+money(x.cpuLow)+' to '+money(x.cpuHigh)+'</td><td class="r">'+money(x.clientLow)+' to '+money(x.clientHigh)+'</td><td class="r">'+money(x.priceLow)+' to '+money(x.priceHigh)+'</td><td class="r">'+Math.round(x.margin*100)+'%</td><td>'+x.closest.name+' '+(x.closest.pct*100).toFixed(2)+'%</td></tr>').join('')+'</table></div>';
+ h+='<div class="card"><h3>What we pay today</h3><table><tr><th>Item</th><th class="r">USD per month</th><th>Label</th></tr><tr><td>Supabase Pro</td><td class="r">$25.00</td><td>Billed</td></tr><tr><td>Supabase dev branch (kept to test updates)</td><td class="r">'+money(D.published.supabaseBranchPerHour.usd*D.published.supabaseBranchPerHour.hours)+'</td><td>Published price</td></tr><tr><td>Vercel bill $40 (Pro and one extra seat), shared by '+I.vercelProjects+' projects</td><td class="r">'+money(40/I.vercelProjects)+'</td><td>Billed, split is Your input</td></tr><tr><td>Route 53 hosted zone</td><td class="r">$0.50</td><td>Published price</td></tr></table><small>Running cost plus the dev branch used to test updates. Other development tools and Render are not counted. Email (SES) and the domain are billed but their amounts are not supplied. Sources: invoices UEWHWF-00001 and R5JU8LQB-0014. Prices checked: '+D.published.pricesCheckedOn+'</small></div>';
+ h+='<div class="card"><h3>Roles: cost and what each can do</h3>'+roleTable(r)+'<small>Default permissions only. Special access given by the owner is not counted. Viewers cause no edits, so they cause no live messages.</small></div>';
+ h+='<div class="card"><h3>Still missing, so not in any total</h3><small>These figures are a floor, not a quote, until the items below are filled in.</small><table><tr><th>Item</th><th>What it means</th></tr>'+ms.map(m=>'<tr><td><b>'+m.t+'</b></td><td>'+m.plain+'</td></tr>').join('')+'</table></div>';
+ out.innerHTML=h;
+ document.querySelectorAll('#pre button').forEach(b=>b.onclick=()=>preset(P[+b.dataset.k][1]));}
+function roleTable(r){return '<table><tr><th>Role</th><th class="r">Users</th><th class="r">Edits a month</th><th class="r">Cost per user</th><th class="r">Price per user</th><th>What this role can do</th></tr>'+r.roles.map(x=>'<tr><td>'+x.name+'</td><td class="r">'+x.users.toFixed(1)+'</td><td class="r">'+Math.round(x.editsPerMonth).toLocaleString('en-US')+'</td><td class="r">'+money(x.costPerUser)+'</td><td class="r">'+money(x.pricePerUser)+'</td><td>'+x.can+'</td></tr>').join('')+'</table>'}
+buildCtl();try{const f=localStorage.getItem('cb_fx');if(f)I.fx=+f}catch(e){}
+fxIn.value=I.fx||'';fxIn.addEventListener('input',e=>{I.fx=Math.max(0,+e.target.value||0);try{localStorage.setItem('cb_fx',I.fx)}catch(x){}draw()});
+sync();draw();
+</script></body></html>
