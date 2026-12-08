@@ -7,7 +7,8 @@ window.SANDBOX_DOCS = { docs: {
     { id: 'role-fit', title: 'Role Fit Report logic', note: 'How the role fit report is built, PDF, 5 pages', kind: 'pdf', name: 'Calybrate-Role-Fit-Report-Logic.pdf', file: 'assets/docs/Calybrate-Role-Fit-Report-Logic.pdf' },
     { id: 'combined-insight', title: 'Combined Insight Report logic', note: 'How the Me combined report is built, PDF, 8 pages', kind: 'pdf', name: 'Calybrate-Me-Combined-Insight-Report-Logic.pdf', file: 'assets/docs/Calybrate-Me-Combined-Insight-Report-Logic.pdf' },
     { id: 'monthly-cost', title: 'Monthly running cost estimate', note: 'Hosting and assessment campaign costs, November 2026, PDF, 5 pages', kind: 'pdf', name: 'Calybrate-Monthly-Cost-Estimate.pdf', file: 'assets/docs/Calybrate-Monthly-Cost-Estimate.pdf' },
-    { id: 'organisation-insights', title: 'Me Organisation insights', note: 'Interactive executive view: leadership, personality and alignment by department', kind: 'html', name: 'Calybrate-Me-Organisation-Insights.html', file: 'assets/docs/Calybrate-Me-Organisation-Insights.html' }
+    { id: 'organisation-insights', title: 'Me Organisation insights', note: 'Interactive executive view: leadership, personality and alignment by department', kind: 'html', name: 'Calybrate-Me-Organisation-Insights.html', file: 'assets/docs/Calybrate-Me-Organisation-Insights.html' },
+    { id: 'culture-diagnostic-sample', title: 'Culture diagnostic dashboard (sample)', note: 'Interactive: gap from the leadership benchmark by group, with made-up data', kind: 'html', name: 'Calybrate-Culture-Diagnostic-Sample.html', file: 'assets/docs/Calybrate-Culture-Diagnostic-Sample.html' }
   ],
   blueprint: [
     { id: 'system-dna', title: 'System DNA', note: 'The complete guide, PDF, 107 pages', kind: 'pdf', name: 'Calybrate-Blueprint-System-DNA.pdf', file: 'assets/docs/Calybrate-Blueprint-System-DNA.pdf' },

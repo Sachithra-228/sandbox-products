@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Culture Diagnostic Insights · Sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  /* ── Primary purple */
+  --p-300: #9B5FE0;
+  --p-400: #7B2FBF;
+  --p-500: #500085;
+  --p-600: #3d0063;
+  --p-700: #260040;
+
+  /* ── Secondary / Info blue */
+  --s-300: #47a1ff;
+  --s-400: #1a7ee0;
+  --s-500: #0060a8;
+  --s-600: #004d87;
+  --s-700: #003d6e;
+
+  /* ── Success green */
+  --g-300: #4ade80;
+  --g-400: #22c55e;
+  --g-500: #16a34a;
+  --g-600: #15803d;
+  --g-700: #166534;
+
+  /* ── Warning amber */
+  --w-300: #fcd34d;
+  --w-400: #fbbf24;
+  --w-500: #d97706;
+  --w-600: #b45309;
+  --w-700: #92400e;
+
+  /* ── Danger red */
+  --d-300: #f87171;
+  --d-400: #ef4444;
+  --d-500: #dc2626;
+  --d-600: #b91c1c;
+  --d-700: #991b1b;
+
+  /* ── Neutral extension */
+  --n-50:  #faf9fc;
+  --n-100: #f2eff6;
+  --n-200: #e6e0ed;
+  --n-300: #d2c9dc;
+  --n-400: #b8adc7;
+  --n-500: #968aa8;
+  --n-600: #756b86;
+  --n-700: #564f63;
+  --n-800: #3b3646;
+
+  /* ── Surfaces */
+  --surface-base:       #f9f9f9;
+  --surface-low:        #f3f3f3;
+  --surface-lowest:     #ffffff;
+  --surface-high:       #e8e8e8;
+  --on-surface:         #1a1c1c;
+  --on-surface-variant: #49454e;
+  --on-surface-dim:     #8a8a8a;
+
+  /* ── Ghost border */
+  --outline-variant: #cfc2d5;
+  --ghost:           rgba(207,194,213,0.22);
+
+  /* ── Chip tones */
+  --chip-active-bg:    #ede0ff;
+  --chip-active-text:  #500085;
+  --chip-neutral-bg:   #ece8f0;
+  --chip-neutral-text: #49454e;
+
+  /* ── Semantic surface tones */
+  --info-bg:      rgba(71,161,255,0.09);
+  --info-text:    #0060a8;
+  --info-border:  rgba(71,161,255,0.25);
+  --success-bg:   rgba(22,163,74,0.09);
+  --success-text: #15803d;
+  --success-border:rgba(22,163,74,0.25);
+  --warning-bg:   rgba(217,119,6,0.09);
+  --warning-text: #b45309;
+  --warning-border:rgba(217,119,6,0.25);
+  --danger-bg:    rgba(220,38,38,0.09);
+  --danger-text:  #b91c1c;
+  --danger-border:rgba(220,38,38,0.25);
+
+  /* ── Shadows */
+  --shadow-float: 0px 20px 40px rgba(26,28,28,0.07);
+  --shadow-card:  0 1px 3px rgba(26,28,28,0.04), 0 8px 24px rgba(26,28,28,0.06);
+  --shadow-chip:  0 1px 4px rgba(26,28,28,0.06);
+
+  /* ── Dark card */
+  --dark-surface:  #11101a;
+  --dark-surface2: #18162a;
+
+  /* ── Glass */
+  --glass-bg:     rgba(255,255,255,0.70);
+  --glass-border: rgba(255,255,255,0.88);
+
+  /* ── Navbar */
+  --nav-bg:     rgba(249,249,249,0.80);
+  --nav-border: rgba(255,255,255,0.92);
+  --nav-shadow: 0 1px 2px rgba(26,28,28,0.04), 0 4px 18px rgba(26,28,28,0.07);
+
+  /* ── Type & Radius */
+  --f: 'Inter', sans-serif;
+  --r-xs:   0.5rem;
+  --r-sm:   0.75rem;
+  --r-md:   1.5rem;
+  --r-lg:   2rem;
+  --r-xl:   3rem;
+  --r-full: 9999px;
+}
+
+[data-theme="dark"] {
+  --surface-base:       #0f0e16;
+  --surface-low:        #17152a;
+  --surface-lowest:     #1e1b30;
+  --surface-high:       #2a2740;
+  --on-surface:         #e6e1ec;
+  --on-surface-variant: #9e99a8;
+  --on-surface-dim:     #5e5a6a;
+  --outline-variant:    #3a3448;
+  --ghost:              rgba(255,255,255,0.07);
+  --chip-active-bg:     rgba(155,95,224,0.15);
+  --chip-active-text:   #b482ff;
+  --chip-neutral-bg:    rgba(255,255,255,0.07);
+  --chip-neutral-text:  #9e99a8;
+  --shadow-float:  0px 20px 40px rgba(0,0,0,0.45);
+  --shadow-card:   0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.4);
+  --shadow-chip:   0 2px 8px rgba(0,0,0,0.35);
+  --glass-bg:     rgba(30,27,48,0.72);
+  --glass-border: rgba(255,255,255,0.07);
+  --nav-bg:     rgba(15,14,22,0.82);
+  --nav-border: rgba(255,255,255,0.07);
+  --nav-shadow: 0 1px 2px rgba(0,0,0,0.35), 0 4px 20px rgba(0,0,0,0.5);
+  --dark-surface:  #0b0a12;
+  --dark-surface2: #12101e;
+  /* semantic overrides */
+  --info-bg:      rgba(71,161,255,0.12);
+  --info-text:    #47a1ff;
+  --info-border:  rgba(71,161,255,0.22);
+  --success-bg:   rgba(74,222,128,0.12);
+  --success-text: #4ade80;
+  --success-border:rgba(74,222,128,0.22);
+  --warning-bg:   rgba(251,191,36,0.12);
+  --warning-text: #fcd34d;
+  --warning-border:rgba(251,191,36,0.22);
+  --danger-bg:    rgba(248,113,113,0.12);
+  --danger-text:  #f87171;
+  --danger-border:rgba(248,113,113,0.22);
+}
+
+/* ═══════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════ */
+*,*::before,*::after { box-sizing:border-box;margin:0;padding:0; }
+body {
+  font-family: var(--f);
+  background: var(--surface-base);
+  color: var(--on-surface);
+  min-height: 100vh;
+  transition: background .3s, color .3s;
+}
+
+/* ═══════════════════════════════════
+   PAGE LAYOUT
+═══════════════════════════════════ */
+.page-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 100px;
+  display: flex;
+  flex-direction: column;
+}
+
+.section { margin-top: 64px; }
+
+.section-label {
+  font-size: 8px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--on-surface-dim);
+  margin-bottom: 6px;
+}
+.section-title {
+  font-size: 22px; font-weight: 800;
+  color: var(--on-surface);
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+}
+.var-label {
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--on-surface-dim);
+  margin-bottom: 10px;
+}
+.subsection { margin-bottom: 28px; }
+
+/* grids */
+.comp-grid { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; }
+.comp-grid.center { align-items:center; }
+.comp-grid.col-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.comp-grid.col-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+@media(max-width:720px){
+  .comp-grid.col-2,.comp-grid.col-3{ grid-template-columns:1fr; }
+}
+
+/* ═══════════════════════════════════
+   NAVBAR
+═══════════════════════════════════ */
+.navbar { width:100%; }
+.nav-pill {
+  display:inline-flex; align-items:center;
+  padding:10px 10px 10px 16px;
+  border-radius:var(--r-full);
+  background:var(--nav-bg);
+  backdrop-filter:blur(20px) saturate(1.6);
+  -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 var(--nav-border),
+    inset 0 -1px 0 rgba(0,0,0,.06),
+    var(--nav-shadow);
+  transition:background .3s, box-shadow .3s;
+}
+.nav-logo { display:flex; align-items:center; gap:7px; margin-right:28px; text-decoration:none; }
+.nav-logo-text { font-size:15px; font-weight:800; color:var(--on-surface); letter-spacing:-0.03em; }
+.nav-logo-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:var(--p-500);
+  box-shadow:0 0 6px rgba(80,0,133,.7);
+  animation:logopulse 2.8s ease-in-out infinite;
+}
+@keyframes logopulse {
+  0%,100%{ box-shadow:0 0 5px rgba(80,0,133,.7); }
+  50%    { box-shadow:0 0 12px rgba(80,0,133,1), 0 0 4px rgba(80,0,133,.4); }
+}
+.nav-links { display:flex; align-items:center; gap:2px; margin-right:12px; }
+.nav-link {
+  font-size:13px; font-weight:600; letter-spacing:-0.01em;
+  color:var(--on-surface-variant); text-decoration:none;
+  padding:7px 14px; border-radius:var(--r-full);
+  transition:color .18s, background .18s;
+}
+.nav-link:hover { color:var(--on-surface); background:rgba(26,28,28,.05); }
+[data-theme="dark"] .nav-link:hover { background:rgba(255,255,255,.07); }
+.nav-link.active { color:var(--on-surface); background:rgba(26,28,28,.07); }
+[data-theme="dark"] .nav-link.active { background:rgba(255,255,255,.09); }
+.nav-toggle {
+  width:36px; height:36px; border-radius:var(--r-full);
+  background:rgba(26,28,28,.06); border:none; cursor:pointer; font-size:15px;
+  display:flex; align-items:center; justify-content:center;
+  transition:background .2s, transform .18s;
+}
+[data-theme="dark"] .nav-toggle { background:rgba(255,255,255,.08); }
+.nav-toggle:hover { background:rgba(26,28,28,.10); transform:scale(1.07); }
+[data-theme="dark"] .nav-toggle:hover { background:rgba(255,255,255,.13); }
+
+/* ═══════════════════════════════════
+   BUTTONS
+═══════════════════════════════════ */
+
+/* Shared base — pill and rounded shape */
+.btn-pill-solid,
+.btn-rnd-solid,
+.btn-pill-blue,
+.btn-pill-success,
+.btn-rnd-success,
+.btn-pill-warning,
+.btn-rnd-warning,
+.btn-pill-danger,
+.btn-rnd-danger,
+.btn-pill-ghost,
+.btn-rnd-ghost,
+.btn-pill-ghost-danger,
+.btn-pill-muted {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  height:52px; padding:0 28px;
+  border:none; cursor:pointer;
+  font-family:var(--f); font-size:11.5px; font-weight:700;
+  letter-spacing:0.14em; text-transform:uppercase;
+  transition:transform .13s ease, box-shadow .13s, background .13s, border-color .13s;
+}
+
+/* ---- Primary purple ---- */
+.btn-pill-solid { border-radius:var(--r-full); padding:0 30px;
+  background:var(--p-500); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 2px 10px rgba(80,0,133,.28), 0 1px 3px rgba(0,0,0,.18); }
+.btn-pill-solid:hover { background:var(--p-400); transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 8px 22px rgba(80,0,133,.36), 0 2px 5px rgba(0,0,0,.18); }
+.btn-pill-solid:active { transform:translateY(1px); background:var(--p-600); box-shadow:inset 0 1px 4px rgba(0,0,0,.24); }
+
+.btn-rnd-solid { border-radius:var(--r-md);
+  background:var(--p-500); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 2px 10px rgba(80,0,133,.28), 0 1px 3px rgba(0,0,0,.18); }
+.btn-rnd-solid:hover { background:var(--p-400); transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 8px 22px rgba(80,0,133,.36), 0 2px 5px rgba(0,0,0,.18); }
+.btn-rnd-solid:active { transform:translateY(1px); background:var(--p-600); }
+
+/* ---- Info / Secondary blue ---- */
+.btn-pill-blue { border-radius:var(--r-full); padding:0 30px;
+  background:var(--s-500); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 2px 10px rgba(0,96,168,.28), 0 1px 3px rgba(0,0,0,.18); }
+.btn-pill-blue:hover { background:var(--s-400); transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 8px 22px rgba(0,96,168,.36), 0 2px 5px rgba(0,0,0,.18); }
+.btn-pill-blue:active { transform:translateY(1px); background:var(--s-600); }
+
+/* ---- Success green ---- */
+.btn-pill-success { border-radius:var(--r-full); padding:0 30px;
+  background:var(--g-500); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 2px 10px rgba(22,163,74,.28), 0 1px 3px rgba(0,0,0,.18); }
+.btn-pill-success:hover { background:var(--g-400); transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 8px 22px rgba(22,163,74,.36), 0 2px 5px rgba(0,0,0,.18); }
+.btn-pill-success:active { transform:translateY(1px); background:var(--g-600); }
+
+.btn-rnd-success { border-radius:var(--r-md);
+  background:var(--g-500); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 2px 10px rgba(22,163,74,.28), 0 1px 3px rgba(0,0,0,.18); }
+.btn-rnd-success:hover { background:var(--g-400); transform:translateY(-1px);
+  box-shadow:0 8px 22px rgba(22,163,74,.36); }
+.btn-rnd-success:active { transform:translateY(1px); background:var(--g-600); }
+
+/* ---- Warning amber ---- */
+.btn-pill-warning { border-radius:var(--r-full); padding:0 30px;
+  background:var(--w-500); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 2px 10px rgba(217,119,6,.28), 0 1px 3px rgba(0,0,0,.18); }
+.btn-pill-warning:hover { background:var(--w-400); color:#1a1c1c; transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.18),
+    0 8px 22px rgba(217,119,6,.36), 0 2px 5px rgba(0,0,0,.12); }
+.btn-pill-warning:active { transform:translateY(1px); background:var(--w-600); color:#fff; }
+
+.btn-rnd-warning { border-radius:var(--r-md);
+  background:var(--w-500); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 2px 10px rgba(217,119,6,.28), 0 1px 3px rgba(0,0,0,.18); }
+.btn-rnd-warning:hover { background:var(--w-400); color:#1a1c1c; transform:translateY(-1px);
+  box-shadow:0 8px 22px rgba(217,119,6,.36); }
+.btn-rnd-warning:active { transform:translateY(1px); background:var(--w-600); color:#fff; }
+
+/* ---- Danger red ---- */
+.btn-pill-danger { border-radius:var(--r-full); padding:0 30px;
+  background:var(--d-500); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 2px 10px rgba(220,38,38,.28), 0 1px 3px rgba(0,0,0,.18); }
+.btn-pill-danger:hover { background:var(--d-400); transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 8px 22px rgba(220,38,38,.36), 0 2px 5px rgba(0,0,0,.18); }
+.btn-pill-danger:active { transform:translateY(1px); background:var(--d-600); }
+
+.btn-rnd-danger { border-radius:var(--r-md);
+  background:var(--d-500); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.22),
+    0 2px 10px rgba(220,38,38,.28), 0 1px 3px rgba(0,0,0,.18); }
+.btn-rnd-danger:hover { background:var(--d-400); transform:translateY(-1px);
+  box-shadow:0 8px 22px rgba(220,38,38,.36); }
+.btn-rnd-danger:active { transform:translateY(1px); background:var(--d-600); }
+
+/* ---- Ghost ---- */
+.btn-pill-ghost { border-radius:var(--r-full); padding:0 30px;
+  background:transparent; color:var(--p-500);
+  border:1.5px solid var(--ghost); }
+[data-theme="dark"] .btn-pill-ghost { color:var(--p-300); border-color:rgba(155,95,224,.2); }
+.btn-pill-ghost:hover { border-color:rgba(80,0,133,.35); background:rgba(80,0,133,.06);
+  transform:translateY(-1px); box-shadow:0 4px 14px rgba(80,0,133,.08); }
+[data-theme="dark"] .btn-pill-ghost:hover { border-color:rgba(155,95,224,.35); background:rgba(155,95,224,.07); }
+.btn-pill-ghost:active { transform:translateY(1px); }
+
+.btn-rnd-ghost { border-radius:var(--r-md);
+  background:transparent; color:var(--p-500);
+  border:1.5px solid var(--ghost); }
+[data-theme="dark"] .btn-rnd-ghost { color:var(--p-300); border-color:rgba(155,95,224,.2); }
+.btn-rnd-ghost:hover { border-color:rgba(80,0,133,.35); background:rgba(80,0,133,.06);
+  transform:translateY(-1px); box-shadow:0 4px 14px rgba(80,0,133,.08); }
+[data-theme="dark"] .btn-rnd-ghost:hover { border-color:rgba(155,95,224,.35); background:rgba(155,95,224,.07); }
+.btn-rnd-ghost:active { transform:translateY(1px); }
+
+.btn-pill-ghost-danger { border-radius:var(--r-full); padding:0 30px;
+  background:transparent; color:var(--d-500);
+  border:1.5px solid rgba(220,38,38,.25); }
+[data-theme="dark"] .btn-pill-ghost-danger { color:var(--d-300); border-color:rgba(248,113,113,.2); }
+.btn-pill-ghost-danger:hover { border-color:rgba(220,38,38,.45); background:rgba(220,38,38,.06);
+  transform:translateY(-1px); box-shadow:0 4px 14px rgba(220,38,38,.1); }
+[data-theme="dark"] .btn-pill-ghost-danger:hover { border-color:rgba(248,113,113,.4); background:rgba(248,113,113,.07); }
+.btn-pill-ghost-danger:active { transform:translateY(1px); }
+
+/* ---- Muted ---- */
+.btn-pill-muted { border-radius:var(--r-full); padding:0 30px;
+  background:var(--chip-neutral-bg); color:var(--on-surface-variant); border:none; }
+.btn-pill-muted:hover { background:var(--outline-variant); color:var(--on-surface); transform:translateY(-1px); }
+[data-theme="dark"] .btn-pill-muted { background:rgba(255,255,255,.07); }
+[data-theme="dark"] .btn-pill-muted:hover { background:rgba(255,255,255,.12); color:var(--on-surface); }
+.btn-pill-muted:active { transform:translateY(1px); }
+
+/* ---- Icon button ---- */
+.btn-icon {
+  width:44px; height:44px; border-radius:var(--r-full);
+  background:var(--p-500); border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; font-size:17px;
+  color:#fff; padding:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 8px rgba(80,0,133,.3);
+  transition:transform .13s, box-shadow .13s, background .13s;
+}
+.btn-icon:hover { transform:translateY(-1px) scale(1.06); background:var(--p-400); box-shadow:0 6px 18px rgba(80,0,133,.36); }
+.btn-icon:active { transform:translateY(1px) scale(.97); }
+
+/* ---- Sizes ---- */
+.btn-sm { height:36px !important; padding:0 16px !important; font-size:10px !important; }
+.btn-lg { height:60px !important; padding:0 36px !important; font-size:12.5px !important; }
+
+/* ═══════════════════════════════════
+   GLASS TAGS / BADGES
+═══════════════════════════════════ */
+.glass-tag {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:5px 13px 5px 9px; border-radius:var(--r-full);
+  font-size:8.5px; font-weight:600;
+  letter-spacing:0.17em; text-transform:uppercase;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  align-self:flex-start; white-space:nowrap;
+}
+.glass-tag.purple {
+  color:rgba(80,0,133,.9); background:rgba(80,0,133,.09);
+  box-shadow:inset 0 1px 0 rgba(80,0,133,.16), inset 0 -1px 0 rgba(0,0,0,.10), 0 1px 5px rgba(0,0,0,.08);
+}
+[data-theme="dark"] .glass-tag.purple {
+  color:rgba(180,130,255,.9); background:rgba(80,0,133,.18);
+  box-shadow:inset 0 1px 0 rgba(180,130,255,.16), inset 0 -1px 0 rgba(0,0,0,.2);
+}
+.glass-tag.blue {
+  color:rgba(0,96,168,.9); background:rgba(71,161,255,.10);
+  box-shadow:inset 0 1px 0 rgba(71,161,255,.20), inset 0 -1px 0 rgba(0,0,0,.10), 0 1px 5px rgba(0,0,0,.08);
+}
+[data-theme="dark"] .glass-tag.blue {
+  color:rgba(71,161,255,.9); background:rgba(71,161,255,.13);
+  box-shadow:inset 0 1px 0 rgba(71,161,255,.18), inset 0 -1px 0 rgba(0,0,0,.2);
+}
+.glass-tag.green {
+  color:rgba(21,128,61,.9); background:rgba(22,163,74,.09);
+  box-shadow:inset 0 1px 0 rgba(22,163,74,.18), inset 0 -1px 0 rgba(0,0,0,.10);
+}
+[data-theme="dark"] .glass-tag.green { color:rgba(74,222,128,.9); background:rgba(22,163,74,.14); }
+.glass-tag.amber {
+  color:rgba(180,83,9,.9); background:rgba(217,119,6,.09);
+  box-shadow:inset 0 1px 0 rgba(217,119,6,.18), inset 0 -1px 0 rgba(0,0,0,.10);
+}
+[data-theme="dark"] .glass-tag.amber { color:rgba(252,211,77,.9); background:rgba(217,119,6,.14); }
+.glass-tag.red {
+  color:rgba(185,28,28,.9); background:rgba(220,38,38,.09);
+  box-shadow:inset 0 1px 0 rgba(220,38,38,.18), inset 0 -1px 0 rgba(0,0,0,.10);
+}
+[data-theme="dark"] .glass-tag.red { color:rgba(248,113,113,.9); background:rgba(220,38,38,.14); }
+
+.tag-dot {
+  width:5px; height:5px; border-radius:50%; flex-shrink:0;
+  animation:tagpulse 2.4s ease-in-out infinite;
+}
+.purple .tag-dot { background:var(--p-500); box-shadow:0 0 4px rgba(80,0,133,.9); }
+.blue   .tag-dot { background:var(--s-300); box-shadow:0 0 4px rgba(71,161,255,.9); }
+.green  .tag-dot { background:var(--g-400);  box-shadow:0 0 4px rgba(22,163,74,.9); }
+.amber  .tag-dot { background:var(--w-400);  box-shadow:0 0 4px rgba(217,119,6,.9); }
+.red    .tag-dot { background:var(--d-400);  box-shadow:0 0 4px rgba(220,38,38,.9); }
+[data-theme="dark"] .purple .tag-dot { background:#b482ff; box-shadow:0 0 4px rgba(180,130,255,.9); }
+[data-theme="dark"] .green  .tag-dot { background:var(--g-300); }
+[data-theme="dark"] .amber  .tag-dot { background:var(--w-300); }
+[data-theme="dark"] .red    .tag-dot { background:var(--d-300); }
+@keyframes tagpulse {
+  0%,100%{ opacity:1; transform:scale(1); }
+  50%    { opacity:.6; transform:scale(1.3); }
+}
+
+/* pill status chips */
+.pill-tag {
+  display:inline-flex; align-items:center;
+  padding:4px 12px; border-radius:var(--r-full);
+  font-size:8px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+}
+.pill-tag.active  { background:var(--chip-active-bg);  color:var(--chip-active-text); }
+.pill-tag.neutral { background:var(--chip-neutral-bg); color:var(--chip-neutral-text); }
+.pill-tag.primary { background:var(--p-500); color:#fff; }
+.pill-tag.blue    { background:var(--s-500); color:#fff; }
+.pill-tag.success { background:var(--g-500); color:#fff; }
+.pill-tag.warning { background:var(--w-500); color:#fff; }
+.pill-tag.danger  { background:var(--d-500); color:#fff; }
+[data-theme="dark"] .pill-tag.success { background:rgba(22,163,74,.2); color:var(--g-300); }
+[data-theme="dark"] .pill-tag.warning { background:rgba(217,119,6,.2); color:var(--w-300); }
+[data-theme="dark"] .pill-tag.danger  { background:rgba(220,38,38,.2); color:var(--d-300); }
+
+/* ═══════════════════════════════════
+   CARDS
+═══════════════════════════════════ */
+.card-light {
+  background:var(--surface-lowest);
+  border-radius:var(--r-xl);
+  padding:36px 32px;
+  box-shadow:var(--shadow-card);
+  transition:background .3s, box-shadow .3s;
+}
+.card-light.ghost-border { border:1px solid var(--ghost); }
+.card-dark {
+  background:var(--dark-surface);
+  border-radius:var(--r-xl);
+  padding:36px 32px;
+  box-shadow:0 4px 28px rgba(0,0,0,.55), 0 1px 4px rgba(0,0,0,.3);
+  position:relative; overflow:hidden;
+}
+.card-dark::before {
+  content:''; position:absolute; top:-80px; right:-80px;
+  width:280px; height:280px; border-radius:50%;
+  background:radial-gradient(circle, rgba(80,0,133,.12) 0%, transparent 68%);
+  pointer-events:none;
+}
+.card-dark::after {
+  content:''; position:absolute; bottom:-60px; left:-40px;
+  width:200px; height:200px; border-radius:50%;
+  background:radial-gradient(circle, rgba(0,96,168,.09) 0%, transparent 70%);
+  pointer-events:none;
+}
+.card-glass {
+  background:var(--glass-bg);
+  backdrop-filter:blur(20px) saturate(1.5);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);
+  border-radius:var(--r-xl);
+  padding:36px 32px;
+  box-shadow:
+    inset 0 1px 0 var(--glass-border),
+    inset 0 -1px 0 rgba(0,0,0,.06),
+    var(--shadow-float);
+}
+.card-dark .dark-card-tag {
+  color:rgba(255,255,255,.95);
+  background:rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.20), 0 1px 6px rgba(0,0,0,.18);
+}
+.card-dark .dark-card-tag .tag-dot { background:#fff; box-shadow:0 0 6px rgba(255,255,255,.9); }
+.light-card-strong-shadow {
+  box-shadow:0 8px 20px rgba(26,28,28,.08), 0 20px 40px rgba(26,28,28,.12);
+}
+[data-theme="dark"] .light-card-strong-shadow {
+  box-shadow:0 10px 26px rgba(0,0,0,.35), 0 24px 44px rgba(0,0,0,.45);
+}
+.card-pretitle {
+  font-size:8px; font-weight:700; letter-spacing:0.20em; text-transform:uppercase;
+  color:var(--on-surface-dim); margin-bottom:10px;
+}
+.card-title {
+  font-size:26px; font-weight:800; letter-spacing:-0.03em;
+  color:var(--on-surface); line-height:1.1; margin-bottom:10px;
+}
+.card-dark .card-title { color:#fff; }
+.card-dark .card-body  { color:rgba(255,255,255,.42); }
+.card-body {
+  font-size:14px; font-weight:400; line-height:1.68;
+  color:var(--on-surface-variant); letter-spacing:-0.005em; margin-bottom:26px;
+}
+
+/* ═══════════════════════════════════
+   INPUTS
+═══════════════════════════════════ */
+.field { width:100%; }
+.field-label {
+  display:block; font-size:9px; font-weight:600;
+  letter-spacing:0.20em; text-transform:uppercase;
+  color:var(--on-surface-dim); margin-bottom:9px;
+}
+.field-wrap { position:relative; }
+.field-input {
+  width:100%; height:52px; border-radius:var(--r-md);
+  background:var(--surface-high); border:1.5px solid transparent;
+  padding:0 16px;
+  font-family:var(--f); font-size:14px; font-weight:400;
+  color:var(--on-surface); outline:none; -webkit-appearance:none;
+  transition:border-color .18s, box-shadow .18s, background .3s;
+}
+[data-theme="dark"] .field-input { background:rgba(255,255,255,.06); color:var(--on-surface); }
+.field-input::placeholder { color:var(--on-surface-dim); }
+.field-input:focus {
+  border-color:var(--p-500); background:var(--surface-lowest);
+  box-shadow:0 0 0 4px rgba(80,0,133,.10);
+}
+[data-theme="dark"] .field-input:focus {
+  border-color:var(--p-300); background:rgba(255,255,255,.08);
+  box-shadow:0 0 0 4px rgba(155,95,224,.10);
+}
+.field-input.has-icon   { padding-right:48px; }
+.field-input.has-prefix { padding-left:48px; }
+.field-input.error   { border-color:var(--d-500); }
+.field-input.error:focus { border-color:var(--d-500); box-shadow:0 0 0 4px rgba(220,38,38,.10); }
+.field-input.success { border-color:var(--g-500); }
+.field-input.success:focus { border-color:var(--g-500); box-shadow:0 0 0 4px rgba(22,163,74,.10); }
+.field-error-text   { font-size:11px; color:var(--danger-text); margin-top:6px; font-weight:500; }
+.field-success-text { font-size:11px; color:var(--success-text); margin-top:6px; font-weight:500; }
+.field-prefix {
+  position:absolute; left:15px; top:50%; transform:translateY(-50%);
+  color:var(--on-surface-dim); font-size:15px; display:flex; pointer-events:none;
+}
+.field-suffix {
+  position:absolute; right:14px; top:50%; transform:translateY(-50%);
+  background:none; border:none; cursor:pointer; color:var(--on-surface-dim);
+  font-size:15px; display:flex; align-items:center; transition:color .18s;
+}
+.field-suffix:hover { color:var(--on-surface); }
+.field-select {
+  width:100%; height:52px; border-radius:var(--r-md);
+  background:var(--surface-high); border:1.5px solid transparent;
+  padding:0 16px; font-family:var(--f); font-size:14px; font-weight:400;
+  color:var(--on-surface); outline:none; -webkit-appearance:none; cursor:pointer;
+  transition:border-color .18s, box-shadow .18s, background .3s;
+}
+[data-theme="dark"] .field-select { background:rgba(255,255,255,.06); color:var(--on-surface); }
+.field-select:focus { border-color:var(--p-500); box-shadow:0 0 0 4px rgba(80,0,133,.10); }
+[data-theme="dark"] .field-select:focus { border-color:var(--p-300); box-shadow:0 0 0 4px rgba(155,95,224,.10); }
+.field-textarea {
+  width:100%; border-radius:var(--r-lg);
+  background:var(--surface-high); border:1.5px solid transparent;
+  padding:14px 16px; font-family:var(--f); font-size:14px; font-weight:400;
+  color:var(--on-surface); outline:none; -webkit-appearance:none;
+  resize:vertical; min-height:100px;
+  transition:border-color .18s, box-shadow .18s, background .3s;
+}
+[data-theme="dark"] .field-textarea { background:rgba(255,255,255,.06); color:var(--on-surface); }
+.field-textarea::placeholder { color:var(--on-surface-dim); }
+.field-textarea:focus {
+  border-color:var(--p-500); box-shadow:0 0 0 4px rgba(80,0,133,.10);
+}
+[data-theme="dark"] .field-textarea:focus {
+  border-color:var(--p-300); box-shadow:0 0 0 4px rgba(155,95,224,.10);
+}
+
+/* ═══════════════════════════════════
+   TABS
+═══════════════════════════════════ */
+/* Pill tabs */
+.tabs-pill { display:flex; flex-direction:column; gap:0; }
+.tab-list-pill {
+  display:inline-flex; gap:4px; padding:5px;
+  background:var(--surface-high); border-radius:var(--r-full);
+  width:fit-content; margin-bottom:24px;
+}
+[data-theme="dark"] .tab-list-pill { background:rgba(255,255,255,.07); }
+.tab-pill {
+  padding:8px 20px; border-radius:var(--r-full);
+  border:none; background:transparent; cursor:pointer;
+  font-family:var(--f); font-size:12px; font-weight:600; letter-spacing:-0.01em;
+  color:var(--on-surface-variant);
+  transition:background .18s, color .18s, box-shadow .18s;
+}
+.tab-pill:hover { color:var(--on-surface); }
+.tab-pill.active {
+  background:var(--surface-lowest); color:var(--on-surface);
+  box-shadow:0 1px 4px rgba(26,28,28,.10), 0 2px 8px rgba(26,28,28,.06);
+}
+[data-theme="dark"] .tab-pill.active {
+  background:var(--surface-lowest);
+  box-shadow:0 1px 4px rgba(0,0,0,.25), 0 2px 8px rgba(0,0,0,.20);
+}
+
+/* Underline tabs */
+.tabs-line { display:flex; flex-direction:column; }
+.tab-list-line {
+  display:flex; gap:0; border-bottom:1.5px solid var(--outline-variant);
+  margin-bottom:24px;
+}
+[data-theme="dark"] .tab-list-line { border-bottom-color:var(--outline-variant); }
+.tab-line {
+  padding:10px 20px; border:none; background:transparent; cursor:pointer;
+  font-family:var(--f); font-size:13px; font-weight:600; letter-spacing:-0.01em;
+  color:var(--on-surface-variant);
+  border-bottom:2px solid transparent; margin-bottom:-1.5px;
+  transition:color .18s, border-color .18s;
+}
+.tab-line:hover { color:var(--on-surface); }
+.tab-line.active { color:var(--p-500); border-bottom-color:var(--p-500); }
+[data-theme="dark"] .tab-line.active { color:var(--p-300); border-bottom-color:var(--p-300); }
+
+/* Tab panels */
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+.tab-panel-content {
+  padding:20px 22px; background:var(--surface-lowest);
+  border-radius:var(--r-lg); border:1px solid var(--ghost);
+}
+[data-theme="dark"] .tab-panel-content { background:var(--surface-low); }
+
+/* ═══════════════════════════════════
+   ACCORDION
+═══════════════════════════════════ */
+.accordion { display:flex; flex-direction:column; gap:8px; }
+.accordion-item {
+  border-radius:var(--r-md);
+  background:var(--surface-lowest);
+  border:1px solid var(--ghost);
+  overflow:hidden;
+  transition:box-shadow .18s;
+}
+[data-theme="dark"] .accordion-item { background:var(--surface-low); }
+.accordion-item.open { box-shadow:var(--shadow-chip); }
+.accordion-trigger {
+  width:100%; display:flex; align-items:center; justify-content:space-between;
+  padding:16px 20px; border:none; background:transparent; cursor:pointer;
+  font-family:var(--f); font-size:14px; font-weight:600; color:var(--on-surface);
+  text-align:left; gap:12px;
+  transition:background .18s;
+}
+.accordion-trigger:hover { background:var(--surface-low); }
+[data-theme="dark"] .accordion-trigger:hover { background:rgba(255,255,255,.04); }
+.accordion-chevron {
+  font-size:12px; color:var(--on-surface-dim); flex-shrink:0;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.accordion-item.open .accordion-chevron { transform:rotate(180deg); }
+.accordion-body {
+  max-height:0; overflow:hidden;
+  transition:max-height .3s ease, padding .3s ease;
+}
+.accordion-item.open .accordion-body { max-height:400px; }
+.accordion-body-inner {
+  padding:0 20px 18px;
+  font-size:13.5px; line-height:1.65;
+  color:var(--on-surface-variant);
+  border-top:1px solid var(--ghost);
+  padding-top:14px;
+}
+
+/* ═══════════════════════════════════
+   DROPDOWN MENU
+═══════════════════════════════════ */
+.dropdown { position:relative; display:inline-block; }
+.dropdown-menu {
+  position:absolute; top:calc(100% + 8px); left:0; z-index:200;
+  min-width:200px;
+  background:var(--surface-lowest);
+  border-radius:var(--r-md);
+  border:1px solid var(--ghost);
+  box-shadow:var(--shadow-float);
+  padding:6px;
+  opacity:0; visibility:hidden; transform:translateY(-6px);
+  transition:opacity .18s, transform .18s, visibility .18s;
+}
+[data-theme="dark"] .dropdown-menu {
+  background:var(--surface-low);
+  box-shadow:0 16px 40px rgba(0,0,0,.55), 0 4px 12px rgba(0,0,0,.3);
+}
+.dropdown.open .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0); }
+.dropdown-item {
+  display:flex; align-items:center; gap:10px;
+  width:100%; padding:10px 14px;
+  border:none; background:transparent; cursor:pointer;
+  font-family:var(--f); font-size:13px; font-weight:500; color:var(--on-surface);
+  border-radius:var(--r-sm); text-decoration:none;
+  transition:background .14s, color .14s;
+}
+.dropdown-item:hover { background:var(--surface-high); }
+[data-theme="dark"] .dropdown-item:hover { background:rgba(255,255,255,.07); }
+.dropdown-item.danger { color:var(--danger-text); }
+.dropdown-item.danger:hover { background:var(--danger-bg); }
+.dropdown-divider {
+  height:1px; background:var(--ghost); margin:5px 0;
+  border:none;
+}
+.dropdown-item-icon { font-size:14px; }
+
+/* ═══════════════════════════════════
+   MODAL
+═══════════════════════════════════ */
+.modal-overlay {
+  position:fixed; inset:0; z-index:500;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center; padding:24px;
+  opacity:0; visibility:hidden;
+  transition:opacity .22s, visibility .22s;
+}
+.modal-overlay.open { opacity:1; visibility:visible; }
+.modal {
+  background:var(--surface-lowest);
+  border-radius:var(--r-xl);
+  box-shadow:0 24px 64px rgba(0,0,0,.22), 0 4px 16px rgba(0,0,0,.12);
+  width:100%; max-width:480px;
+  transform:translateY(16px) scale(.98);
+  transition:transform .28s cubic-bezier(.34,1.4,.64,1);
+  overflow:hidden;
+}
+[data-theme="dark"] .modal {
+  background:var(--surface-low);
+  box-shadow:0 28px 72px rgba(0,0,0,.65), 0 6px 20px rgba(0,0,0,.4);
+}
+.modal-overlay.open .modal { transform:translateY(0) scale(1); }
+.modal-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:24px 28px 0;
+}
+.modal-title { font-size:18px; font-weight:800; letter-spacing:-0.02em; color:var(--on-surface); }
+.modal-close {
+  width:32px; height:32px; border-radius:var(--r-full);
+  background:var(--surface-high); border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; color:var(--on-surface-variant);
+  transition:background .14s, color .14s;
+}
+.modal-close:hover { background:var(--outline-variant); color:var(--on-surface); }
+[data-theme="dark"] .modal-close { background:rgba(255,255,255,.08); }
+[data-theme="dark"] .modal-close:hover { background:rgba(255,255,255,.14); }
+.modal-body { padding:16px 28px 4px; font-size:14px; line-height:1.65; color:var(--on-surface-variant); }
+.modal-footer { padding:20px 28px 26px; display:flex; justify-content:flex-end; gap:10px; }
+
+/* ═══════════════════════════════════
+   TOOLTIP
+═══════════════════════════════════ */
+.tooltip-wrap {
+  position:relative; display:inline-flex;
+  align-items:center; justify-content:center;
+}
+.tooltip {
+  position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%);
+  background:var(--on-surface); color:var(--surface-lowest);
+  font-size:11px; font-weight:500; line-height:1.4;
+  padding:6px 11px; border-radius:var(--r-sm);
+  white-space:nowrap; pointer-events:none;
+  opacity:0; transform:translateX(-50%) translateY(4px);
+  transition:opacity .16s, transform .16s;
+  z-index:100;
+}
+[data-theme="dark"] .tooltip { background:var(--on-surface); color:var(--surface-base); }
+.tooltip::after {
+  content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+  border:5px solid transparent;
+  border-top-color:var(--on-surface);
+}
+.tooltip-wrap:hover .tooltip { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* Tooltip right/left positions */
+.tooltip.right {
+  bottom:auto; left:calc(100% + 8px); top:50%;
+  transform:translateY(-50%) translateX(4px);
+}
+.tooltip.right::after {
+  top:50%; left:-10px; transform:translateY(-50%);
+  border-top-color:transparent; border-right-color:var(--on-surface);
+}
+.tooltip-wrap:hover .tooltip.right { transform:translateY(-50%) translateX(0); }
+
+/* ═══════════════════════════════════
+   TOAST
+═══════════════════════════════════ */
+.toast-region {
+  position:fixed; bottom:24px; right:24px; z-index:600;
+  display:flex; flex-direction:column; gap:10px;
+  pointer-events:none;
+}
+.toast {
+  display:flex; align-items:flex-start; gap:11px;
+  padding:14px 16px; border-radius:var(--r-md);
+  background:var(--surface-lowest);
+  box-shadow:0 8px 28px rgba(26,28,28,.14), 0 2px 8px rgba(26,28,28,.08);
+  border:1px solid var(--ghost);
+  min-width:280px; max-width:360px;
+  pointer-events:all;
+  animation:toastIn .28s cubic-bezier(.34,1.4,.64,1) both;
+}
+[data-theme="dark"] .toast {
+  background:var(--surface-low);
+  box-shadow:0 10px 32px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.3);
+}
+.toast.dismissing { animation:toastOut .22s ease forwards; }
+@keyframes toastIn  { from{ opacity:0; transform:translateY(12px) scale(.96); } to{ opacity:1; transform:none; } }
+@keyframes toastOut { to  { opacity:0; transform:translateY(4px) scale(.96); } }
+.toast-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+.toast-content { flex:1; }
+.toast-title { font-size:13px; font-weight:700; color:var(--on-surface); margin-bottom:2px; }
+.toast-body  { font-size:12px; color:var(--on-surface-variant); line-height:1.5; }
+.toast-close {
+  background:none; border:none; cursor:pointer; color:var(--on-surface-dim);
+  font-size:13px; padding:2px; flex-shrink:0; transition:color .14s;
+}
+.toast-close:hover { color:var(--on-surface); }
+.toast.toast-success { border-left:3px solid var(--g-400); }
+.toast.toast-warning { border-left:3px solid var(--w-400); }
+.toast.toast-danger  { border-left:3px solid var(--d-400); }
+.toast.toast-info    { border-left:3px solid var(--s-400); }
+
+/* ═══════════════════════════════════
+   BREADCRUMB
+═══════════════════════════════════ */
+.breadcrumb {
+  display:flex; align-items:center; flex-wrap:wrap; gap:4px;
+}
+.bc-link {
+  font-size:13px; font-weight:500; color:var(--on-surface-variant);
+  text-decoration:none; padding:2px 4px; border-radius:var(--r-xs);
+  transition:color .14s, background .14s;
+}
+.bc-link:hover { color:var(--on-surface); background:var(--surface-high); }
+.bc-sep { font-size:12px; color:var(--on-surface-dim); user-select:none; }
+.bc-current { font-size:13px; font-weight:600; color:var(--on-surface); padding:2px 4px; }
+
+/* ═══════════════════════════════════
+   TABLE
+═══════════════════════════════════ */
+.table-wrap {
+  width:100%; overflow-x:auto;
+  border-radius:var(--r-lg);
+  border:1px solid var(--ghost);
+  box-shadow:var(--shadow-chip);
+}
+.table {
+  width:100%; border-collapse:collapse;
+}
+.table thead tr {
+  background:var(--surface-low);
+  border-bottom:1px solid var(--outline-variant);
+}
+[data-theme="dark"] .table thead tr { background:rgba(255,255,255,.04); }
+.table th {
+  padding:11px 16px;
+  font-size:8.5px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--on-surface-dim); text-align:left; white-space:nowrap;
+}
+.table td {
+  padding:14px 16px;
+  font-size:13.5px; font-weight:400; color:var(--on-surface);
+  border-bottom:1px solid var(--ghost);
+}
+.table tbody tr:last-child td { border-bottom:none; }
+.table tbody tr {
+  background:var(--surface-lowest);
+  transition:background .14s;
+}
+[data-theme="dark"] .table tbody tr { background:transparent; }
+.table tbody tr:hover { background:var(--surface-low); }
+[data-theme="dark"] .table tbody tr:hover { background:rgba(255,255,255,.03); }
+.table-sub { font-size:11px; color:var(--on-surface-dim); margin-top:2px; }
+
+/* ═══════════════════════════════════
+   STAT & TESTIMONIAL CHIPS
+═══════════════════════════════════ */
+.chip-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
+.stat-chip {
+  background:var(--surface-lowest); border-radius:var(--r-lg);
+  padding:24px 20px; box-shadow:var(--shadow-chip);
+  transition:background .3s, box-shadow .3s;
+}
+[data-theme="dark"] .stat-chip { box-shadow:0 2px 8px rgba(0,0,0,.3); }
+.stat-num {
+  font-size:42px; font-weight:900; letter-spacing:-0.05em; line-height:1;
+  margin-bottom:6px; display:flex; align-items:baseline;
+  color:var(--on-surface);
+}
+.stat-num .accent { color:var(--p-500); }
+[data-theme="dark"] .stat-num .accent { color:var(--p-300); }
+.stat-lbl { font-size:8px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--on-surface-dim); }
+
+.testimonial-chip {
+  background:var(--surface-lowest); border-radius:var(--r-lg);
+  padding:22px 20px; box-shadow:var(--shadow-chip);
+  display:flex; flex-direction:column; justify-content:space-between; gap:14px;
+}
+.t-quote  { font-size:13px; font-style:italic; font-weight:400; color:var(--on-surface); line-height:1.55; letter-spacing:-0.005em; }
+.t-author { display:flex; align-items:center; gap:7px; font-size:7.5px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--on-surface-dim); }
+.t-dot { width:6px; height:6px; border-radius:50%; background:var(--p-500); flex-shrink:0; }
+[data-theme="dark"] .t-dot { background:var(--p-300); }
+
+/* ═══════════════════════════════════
+   TOGGLE / CHECKBOX / RADIO
+═══════════════════════════════════ */
+.toggle-wrap  { display:flex; align-items:center; gap:10px; cursor:pointer; }
+.toggle-input { display:none; }
+.toggle-track {
+  width:44px; height:26px; border-radius:var(--r-full);
+  background:var(--surface-high); position:relative;
+  transition:background .22s;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.1); flex-shrink:0;
+}
+[data-theme="dark"] .toggle-track { background:rgba(255,255,255,.1); }
+.toggle-input:checked + .toggle-track {
+  background:var(--p-500);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 8px rgba(80,0,133,.32);
+}
+.toggle-track::after {
+  content:''; position:absolute;
+  width:20px; height:20px; border-radius:50%;
+  background:#fff; top:3px; left:3px;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+.toggle-input:checked + .toggle-track::after { transform:translateX(18px); }
+.toggle-label { font-size:13px; font-weight:500; color:var(--on-surface); cursor:pointer; }
+
+.check-wrap  { display:flex; align-items:center; gap:9px; cursor:pointer; }
+.check-input { display:none; }
+.check-box {
+  width:20px; height:20px; border-radius:6px;
+  border:1.5px solid var(--outline-variant);
+  background:var(--surface-lowest);
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; color:transparent; flex-shrink:0;
+  transition:border-color .18s, background .18s, color .18s;
+}
+.check-input:checked + .check-box { border-color:transparent; background:var(--p-500); color:#fff; }
+.check-label { font-size:13px; font-weight:500; color:var(--on-surface); cursor:pointer; }
+
+.radio-dot {
+  width:20px; height:20px; border-radius:50%;
+  border:1.5px solid var(--outline-variant);
+  background:var(--surface-lowest);
+  display:flex; align-items:center; justify-content:center;
+  transition:border-color .18s; flex-shrink:0;
+}
+.radio-dot::after {
+  content:''; width:8px; height:8px; border-radius:50%;
+  background:var(--p-500); transform:scale(0);
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1);
+}
+.check-input:checked + .radio-dot { border-color:var(--p-500); }
+.check-input:checked + .radio-dot::after { transform:scale(1); }
+
+/* ═══════════════════════════════════
+   AVATAR
+═══════════════════════════════════ */
+.avatar {
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-weight:700; color:#fff; font-size:13px;
+  background:var(--p-500); flex-shrink:0; letter-spacing:-0.01em;
+}
+.avatar.blue-av  { background:var(--s-500); }
+.avatar.green-av { background:var(--g-500); }
+.avatar.sm { width:32px; height:32px; font-size:11px; }
+.avatar.md { width:44px; height:44px; }
+.avatar.lg { width:56px; height:56px; font-size:16px; }
+.avatar.ring { box-shadow:0 0 0 2px var(--surface-base), 0 0 0 4px rgba(80,0,133,.35); }
+
+/* ═══════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════ */
+.progress-wrap { width:100%; }
+.progress-bar-track {
+  width:100%; height:8px; border-radius:var(--r-full);
+  background:var(--surface-high); overflow:hidden;
+}
+[data-theme="dark"] .progress-bar-track { background:rgba(255,255,255,.08); }
+.progress-bar-fill {
+  height:100%; border-radius:var(--r-full);
+  background:var(--p-500);
+  box-shadow:0 0 6px rgba(80,0,133,.22);
+  transition:width .4s ease;
+}
+[data-theme="dark"] .progress-bar-fill { background:var(--p-400); }
+.progress-bar-fill.blue    { background:var(--s-500); box-shadow:0 0 6px rgba(0,96,168,.22); }
+.progress-bar-fill.success { background:var(--g-500); box-shadow:0 0 6px rgba(22,163,74,.22); }
+.progress-bar-fill.warning { background:var(--w-500); box-shadow:0 0 6px rgba(217,119,6,.22); }
+.progress-bar-fill.danger  { background:var(--d-500); box-shadow:0 0 6px rgba(220,38,38,.22); }
+[data-theme="dark"] .progress-bar-fill.blue    { background:var(--s-300); }
+[data-theme="dark"] .progress-bar-fill.success { background:var(--g-400); }
+[data-theme="dark"] .progress-bar-fill.warning { background:var(--w-400); }
+[data-theme="dark"] .progress-bar-fill.danger  { background:var(--d-400); }
+.progress-label-row { display:flex; justify-content:space-between; margin-bottom:8px; }
+.progress-label { font-size:11px; font-weight:600; color:var(--on-surface-variant); }
+.progress-val   { font-size:11px; font-weight:700; color:var(--on-surface); }
+
+/* ═══════════════════════════════════
+   DOUGHNUT CHARTS
+═══════════════════════════════════ */
+.donut-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:12px;
+  max-width:860px;
+}
+.donut-card {
+  background:var(--surface-lowest);
+  border:1px solid var(--ghost);
+  border-radius:24px;
+  padding:14px;
+  box-shadow:var(--shadow-chip);
+}
+[data-theme="dark"] .donut-card {
+  background:var(--surface-low);
+  box-shadow:0 4px 14px rgba(0,0,0,.30);
+}
+.donut-chart {
+  display:flex; align-items:center; gap:14px;
+}
+.donut-wrap {
+  width:168px; height:168px; position:relative; flex-shrink:0;
+}
+.donut-svg {
+  width:100%; height:100%; overflow:visible;
+}
+.donut-segment {
+  cursor:pointer;
+  transform-origin:84px 84px;
+  transition:transform .24s cubic-bezier(.34,1.56,.64,1), opacity .2s ease, filter .2s ease;
+  outline:none;
+}
+.donut-svg.is-hovering .donut-segment:not(.active) { opacity:.45; }
+.donut-segment.active {
+  filter:brightness(1.06) saturate(1.08) drop-shadow(0 4px 8px rgba(0,0,0,.28));
+}
+[data-theme="dark"] .donut-segment.active {
+  filter:brightness(1.08) saturate(1.10) drop-shadow(0 6px 11px rgba(0,0,0,.44));
+}
+.donut-segment:focus-visible {
+  filter:brightness(1.08);
+  opacity:1 !important;
+}
+.donut-hover-tip {
+  position:absolute; left:0; top:0; z-index:3;
+  pointer-events:none;
+  opacity:0;
+  transform:translate(-999px, -999px);
+  border-radius:var(--r-full);
+  padding:6px 10px;
+  font-size:10px; font-weight:700; letter-spacing:0.05em;
+  white-space:nowrap;
+  color:#fff;
+  background:rgba(26,28,28,.90);
+  box-shadow:0 8px 20px rgba(0,0,0,.22);
+  transition:opacity .14s ease;
+}
+.donut-hover-tip.show { opacity:1; }
+[data-theme="dark"] .donut-hover-tip {
+  background:rgba(13,12,20,.95);
+  box-shadow:0 10px 22px rgba(0,0,0,.45);
+}
+.donut-legend {
+  display:flex; flex-wrap:wrap; gap:7px;
+  align-content:flex-start;
+  min-width:0;
+}
+.donut-total-pill,
+.donut-legend-item {
+  border-radius:var(--r-full);
+  border:1px solid transparent;
+  display:inline-flex; align-items:center; gap:7px;
+  padding:6px 10px;
+  font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  white-space:nowrap;
+}
+.donut-total-pill {
+  color:var(--on-surface-dim);
+  background:var(--surface-low);
+  border-color:var(--ghost);
+  margin-bottom:4px;
+}
+[data-theme="dark"] .donut-total-pill {
+  background:rgba(255,255,255,.04);
+}
+.donut-legend-item {
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .2s ease, filter .18s ease;
+}
+.donut-legend-dot {
+  width:8px; height:8px; border-radius:50%; flex-shrink:0;
+  box-shadow:0 0 0 2px rgba(255,255,255,.48);
+}
+[data-theme="dark"] .donut-legend-dot { box-shadow:0 0 0 2px rgba(0,0,0,.20); }
+.donut-legend-item.is-active {
+  transform:translateY(-1px);
+  box-shadow:0 7px 14px rgba(26,28,28,.16);
+  filter:saturate(1.04);
+}
+[data-theme="dark"] .donut-legend-item.is-active {
+  box-shadow:0 8px 16px rgba(0,0,0,.38);
+}
+@media(max-width:720px){
+  .donut-chart { flex-direction:column; align-items:flex-start; }
+  .donut-wrap { margin:0 auto; }
+}
+
+/* ═══════════════════════════════════
+   SKELETON
+═══════════════════════════════════ */
+.skeleton {
+  border-radius:var(--r-sm);
+  background:var(--surface-high);
+  position:relative; overflow:hidden;
+}
+[data-theme="dark"] .skeleton { background:rgba(255,255,255,.07); }
+.skeleton::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,.28) 50%, transparent 100%);
+  transform:translateX(-100%);
+  animation:shimmer 1.6s ease-in-out infinite;
+}
+[data-theme="dark"] .skeleton::after {
+  background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,.06) 50%, transparent 100%);
+}
+@keyframes shimmer { to { transform:translateX(100%); } }
+
+/* ═══════════════════════════════════
+   ALERTS
+═══════════════════════════════════ */
+.alert {
+  display:flex; align-items:flex-start; gap:12px;
+  padding:16px 18px; border-radius:var(--r-md); font-size:13px;
+  border-left:3px solid transparent;
+}
+.alert-icon    { font-size:16px; flex-shrink:0; margin-top:1px; }
+.alert-content { flex:1; }
+.alert-title   { font-weight:700; font-size:13px; margin-bottom:3px; }
+.alert-body    { font-size:12px; line-height:1.55; opacity:.85; }
+.alert-dismiss {
+  background:none; border:none; cursor:pointer; font-size:13px;
+  color:currentColor; opacity:.5; padding:2px; flex-shrink:0;
+  transition:opacity .14s;
+}
+.alert-dismiss:hover { opacity:1; }
+
+.alert.info    { background:var(--info-bg);    color:var(--info-text);    border-left-color:var(--s-400); }
+.alert.success { background:var(--success-bg); color:var(--success-text); border-left-color:var(--g-400); }
+.alert.warning { background:var(--warning-bg); color:var(--warning-text); border-left-color:var(--w-400); }
+.alert.danger  { background:var(--danger-bg);  color:var(--danger-text);  border-left-color:var(--d-400); }
+
+/* ═══════════════════════════════════
+   BADGE
+═══════════════════════════════════ */
+.badge-wrap { position:relative; display:inline-flex; }
+.badge {
+  position:absolute; top:-5px; right:-6px;
+  min-width:17px; height:17px; border-radius:var(--r-full);
+  background:var(--d-500); color:#fff; font-size:8.5px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; padding:0 4px;
+  border:2px solid var(--surface-base);
+}
+
+/* ═══════════════════════════════════
+   SWATCH
+═══════════════════════════════════ */
+.swatch-group { margin-bottom:20px; }
+.swatch-group-label {
+  font-size:8px; font-weight:700; letter-spacing:0.20em; text-transform:uppercase;
+  color:var(--on-surface-dim); margin-bottom:10px;
+}
+.swatch-row { display:flex; flex-wrap:wrap; gap:10px; }
+.swatch { width:56px; display:flex; flex-direction:column; gap:6px; }
+.swatch-block { width:56px; height:56px; border-radius:var(--r-sm); box-shadow:0 1px 4px rgba(0,0,0,.1); }
+.swatch-name { font-size:8px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--on-surface-dim); text-align:center; }
+.swatch-val  { font-size:8px; color:var(--on-surface-dim); text-align:center; }
+
+/* ═══════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════ */
+.type-meta        { font-size:8px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--on-surface-dim); margin-bottom:2px; }
+.type-display-lg  { font-size:3.5rem;  font-weight:800; letter-spacing:-0.04em; line-height:1;    color:var(--on-surface); }
+.type-display-md  { font-size:2.75rem; font-weight:800; letter-spacing:-0.04em; line-height:1.05; color:var(--on-surface); }
+.type-headline-lg { font-size:1.75rem; font-weight:700; letter-spacing:-0.02em; line-height:1.2;  color:var(--on-surface); }
+.type-headline-md { font-size:1.5rem;  font-weight:700; letter-spacing:-0.02em; line-height:1.25; color:var(--on-surface); }
+.type-body-md     { font-size:.875rem; font-weight:400; line-height:1.65; color:var(--on-surface-variant); }
+.type-label-sm    { font-size:.6875rem; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--on-surface-dim); }
+.primary-text { color:var(--p-500); }
+[data-theme="dark"] .primary-text { color:var(--p-300); }
+
+/* glass demo wrapper */
+.glass-bg-wrapper {
+  border-radius:var(--r-xl);
+  background:linear-gradient(135deg, #e9d8ff 0%, #c7dfff 100%);
+  padding:24px;
+}
+[data-theme="dark"] .glass-bg-wrapper { background:linear-gradient(135deg, #2a1a42 0%, #102040 100%); }
+
+/* ═══════════════════════════════════
+   FLOATING GLASS SIDEBAR
+═══════════════════════════════════ */
+.sidebar-demo-wrap { display:flex; justify-content:flex-start; }
+.glass-sidebar {
+  width:280px; min-height:560px; padding:18px 16px; border-radius:30px;
+  background:var(--glass-bg);
+  backdrop-filter:blur(22px) saturate(1.5);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 var(--glass-border),
+    inset 0 -1px 0 rgba(0,0,0,.06),
+    0 18px 40px rgba(26,28,28,.10),
+    0 6px 18px rgba(26,28,28,.08);
+  border:1px solid rgba(255,255,255,.45);
+  display:flex; flex-direction:column; gap:18px;
+}
+[data-theme="dark"] .glass-sidebar {
+  border-color:rgba(255,255,255,.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    inset 0 -1px 0 rgba(0,0,0,.18),
+    0 22px 42px rgba(0,0,0,.42),
+    0 8px 20px rgba(0,0,0,.28);
+}
+.sidebar-brand {
+  display:flex; align-items:center; gap:12px;
+  padding:10px 8px 16px;
+  border-bottom:1px solid rgba(255,255,255,.38);
+}
+[data-theme="dark"] .sidebar-brand { border-bottom-color:rgba(255,255,255,.08); }
+.sidebar-logo {
+  width:42px; height:42px; border-radius:14px;
+  background:var(--p-500); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:800; letter-spacing:-0.02em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 8px 18px rgba(80,0,133,.30);
+}
+.sidebar-brand-text { display:flex; flex-direction:column; gap:3px; }
+.sidebar-brand-name { font-size:15px; font-weight:800; letter-spacing:-0.03em; color:var(--on-surface); }
+.sidebar-brand-sub  { font-size:9px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--on-surface-dim); }
+.sidebar-nav { display:flex; flex-direction:column; gap:8px; }
+.sidebar-nav-label { font-size:8px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--on-surface-dim); padding:0 8px 6px; }
+.sidebar-link {
+  display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:20px;
+  text-decoration:none; color:var(--on-surface-variant);
+  font-size:13px; font-weight:600; letter-spacing:-0.01em;
+  transition:background .18s, color .18s, transform .13s, box-shadow .18s;
+}
+.sidebar-link:hover { background:rgba(80,0,133,.08); color:var(--on-surface); transform:translateX(2px); }
+.sidebar-link.active {
+  background:rgba(80,0,133,.12); color:var(--p-500);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(80,0,133,.10);
+}
+[data-theme="dark"] .sidebar-link:hover  { background:rgba(155,95,224,.10); color:var(--on-surface); }
+[data-theme="dark"] .sidebar-link.active {
+  background:rgba(155,95,224,.14); color:var(--p-300);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 4px 14px rgba(0,0,0,.24);
+}
+.sidebar-icon {
+  width:34px; height:34px; border-radius:12px;
+  background:rgba(255,255,255,.58); border:1px solid rgba(255,255,255,.55);
+  display:flex; align-items:center; justify-content:center; font-size:14px;
+  color:var(--p-500); flex-shrink:0;
+}
+[data-theme="dark"] .sidebar-icon { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.08); color:var(--p-300); }
+.sidebar-link-text { flex:1; }
+.sidebar-footer {
+  margin-top:auto; padding:14px; border-radius:22px;
+  background:rgba(80,0,133,.08); border:1px solid rgba(80,0,133,.10);
+}
+[data-theme="dark"] .sidebar-footer { background:rgba(155,95,224,.08); border-color:rgba(255,255,255,.08); }
+.sidebar-footer-title { font-size:12px; font-weight:700; color:var(--on-surface); margin-bottom:4px; }
+.sidebar-footer-text  { font-size:11px; line-height:1.55; color:var(--on-surface-variant); }
+
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+  --surface-base:       #0f0e16;
+  --surface-low:        #17152a;
+  --surface-lowest:     #1e1b30;
+  --surface-high:       #2a2740;
+  --on-surface:         #e6e1ec;
+  --on-surface-variant: #9e99a8;
+  --on-surface-dim:     #5e5a6a;
+  --outline-variant:    #3a3448;
+  --ghost:              rgba(255,255,255,0.07);
+  --chip-active-bg:     rgba(155,95,224,0.15);
+  --chip-active-text:   #b482ff;
+  --chip-neutral-bg:    rgba(255,255,255,0.07);
+  --chip-neutral-text:  #9e99a8;
+  --shadow-float:  0px 20px 40px rgba(0,0,0,0.45);
+  --shadow-card:   0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.4);
+  --shadow-chip:   0 2px 8px rgba(0,0,0,0.35);
+  --glass-bg:     rgba(30,27,48,0.72);
+  --glass-border: rgba(255,255,255,0.07);
+  --nav-bg:     rgba(15,14,22,0.82);
+  --nav-border: rgba(255,255,255,0.07);
+  --nav-shadow: 0 1px 2px rgba(0,0,0,0.35), 0 4px 20px rgba(0,0,0,0.5);
+  --dark-surface:  #0b0a12;
+  --dark-surface2: #12101e;
+  /* semantic overrides */
+  --info-bg:      rgba(71,161,255,0.12);
+  --info-text:    #47a1ff;
+  --info-border:  rgba(71,161,255,0.22);
+  --success-bg:   rgba(74,222,128,0.12);
+  --success-text: #4ade80;
+  --success-border:rgba(74,222,128,0.22);
+  --warning-bg:   rgba(251,191,36,0.12);
+  --warning-text: #fcd34d;
+  --warning-border:rgba(251,191,36,0.22);
+  --danger-bg:    rgba(248,113,113,0.12);
+  --danger-text:  #f87171;
+  --danger-border:rgba(248,113,113,0.22);
+}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CULTURE DIAGNOSTIC — additions on top of Calybrate (pldp-components)
+   One page per topic, headline first, detail on demand.
+   Everything is built from Calybrate tokens; no new palette.
+═══════════════════════════════════════════════════════════ */
+:root {
+  --b-low:  var(--g-600);     /* band markers: white text passes AA on all three */
+  --b-mod:  var(--w-600);
+  --b-high: var(--d-600);
+  --on-b:   #ffffff;
+  --grid-line: rgba(26,28,28,.09);
+}
+:root[data-theme="dark"] {
+  --b-low:  var(--g-400);
+  --b-mod:  var(--w-400);
+  --b-high: var(--d-300);
+  --on-b:   #0f0e16;
+  --grid-line: rgba(255,255,255,.10);
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.page-wrap.wide {
+  max-width: 1240px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: 20px; padding-bottom: 72px;
+}
+.min0 { min-width: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--p-400); outline-offset: 2px;
+}
+.page { display: flex; flex-direction: column; gap: 22px; }
+.page[hidden] { display: none; }
+h1[tabindex]:focus, h1[tabindex]:focus-visible { outline: none; }
+
+/* nav — the single navigation: one page per topic */
+.cia-nav { position: sticky; top: calc(8px + env(safe-area-inset-top, 0px)); z-index: 300; }
+.cia-nav .nav-pill { max-width: 100%; overflow-x: auto; scrollbar-width: none; gap: 4px; }
+.cia-nav .nav-pill::-webkit-scrollbar { display: none; }
+.cia-nav .nav-links { margin-right: 8px; }
+.cia-nav .nav-link { white-space: nowrap; }
+.cia-nav .nav-logo { margin-right: 14px; }
+.cia-nav-dl { white-space: nowrap; flex: none; }
+.cia-nav-dl .dl-short { display: none; }
+@media (max-width: 900px) { .cia-nav-dl .dl-long { display: none; } .cia-nav-dl .dl-short { display: inline; } }
+
+/* page header */
+.cia-head { margin-top: 26px; }
+.cia-head h1 { margin: 6px 0 0; max-width: 820px; }
+
+/* cards */
+.cia-card { background: var(--surface-lowest); border-radius: var(--r-lg); padding: 24px; box-shadow: var(--shadow-card); border: 1px solid var(--ghost); min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.cia-h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; color: var(--on-surface); margin: 0; }
+.cia-card .sub { font-size: 13px; color: var(--on-surface-variant); line-height: 1.55; margin-top: 6px; max-width: 760px; }
+.cia-card h3 { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--on-surface); }
+.cia-lbl { font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--on-surface-dim); margin-bottom: 6px; }
+.cia-p { font-size: 14px; line-height: 1.65; color: var(--on-surface-variant); }
+.cia-p b { color: var(--on-surface); font-weight: 700; }
+.cia-note { font-size: 12px; line-height: 1.55; color: var(--on-surface-dim); }
+.cia-note.warn { color: var(--warning-text); font-weight: 600; }
+.cia-link { background: none; border: none; cursor: pointer; font: 600 12.5px var(--f); color: var(--p-500); padding: 4px 0; border-radius: 6px; text-align: left; }
+[data-theme="dark"] .cia-link { color: var(--p-300); }
+.cia-link:hover { text-decoration: underline; }
+.cia-ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.cia-ul li { position: relative; padding-left: 18px; font-size: 13.5px; line-height: 1.65; color: var(--on-surface-variant); }
+.cia-ul li::before { content: ''; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--p-400); }
+.cia-ul li b { color: var(--on-surface); }
+.g2e { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+@media (max-width: 860px) { .g2e { grid-template-columns: 1fr; } }
+.mc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px 24px; flex-wrap: wrap; }
+.mc-tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.empty { text-align: center; padding: 36px 20px; color: var(--on-surface-dim); font-size: 13.5px; line-height: 1.6; }
+.empty b { color: var(--on-surface); display: block; font-size: 15px; margin-bottom: 4px; }
+.tab-list-pill { margin-bottom: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.tab-pill { white-space: nowrap; }
+
+/* chips: band (shape + word), reliability */
+.band { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 5px; border-radius: var(--r-full); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.band i { width: 15px; height: 15px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 9px; font-weight: 800; color: var(--on-b); }
+.band.low  { background: var(--success-bg); color: var(--success-text); } .band.low i  { background: var(--b-low); }
+.band.mod  { background: var(--warning-bg); color: var(--warning-text); } .band.mod i  { background: var(--b-mod); }
+.band.high { background: var(--danger-bg);  color: var(--danger-text); }  .band.high i { background: var(--b-high); }
+.band.na   { background: var(--chip-neutral-bg); color: var(--chip-neutral-text); } .band.na i { background: var(--n-500); }
+.vchip { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: var(--r-full); font-size: 9.5px; font-weight: 700; letter-spacing: .06em; white-space: nowrap; border: 1.5px solid transparent; }
+.vchip.ok  { background: var(--chip-neutral-bg); color: var(--chip-neutral-text); }
+.vchip.dir { background: transparent; color: var(--on-surface-variant); border: 1.5px dashed var(--on-surface-dim); }
+.vchip.hid { background: transparent; color: var(--on-surface-dim); border: 1.5px dotted var(--on-surface-dim); }
+
+/* band meter: 0–100, ticks at 20 and 40 */
+.meter { position: relative; height: 12px; display: flex; margin: 4px 0; }
+.meter .seg { display: block; height: 100%; }
+.meter .seg.lo { width: 20%; background: var(--success-bg); border-radius: 6px 0 0 6px; }
+.meter .seg.md { width: 20%; background: var(--warning-bg); }
+.meter .seg.hi { width: 60%; background: var(--danger-bg); border-radius: 0 6px 6px 0; }
+.meter .mk { position: absolute; top: -4px; bottom: -4px; width: 5px; margin-left: -2.5px; border-radius: 3px; background: var(--on-surface); box-shadow: 0 0 0 2px var(--surface-lowest); }
+.meter-ticks { position: relative; height: 16px; font-size: 10px; font-weight: 600; color: var(--on-surface-dim); }
+.meter-ticks span { position: absolute; top: 2px; transform: translateX(-50%); }
+.meter-ticks span:first-child { transform: none; } .meter-ticks span:last-child { transform: translateX(-100%); }
+
+/* filter bar */
+.cia-filterbar {
+  position: sticky; top: calc(72px + env(safe-area-inset-top, 0px)); z-index: 250;
+  padding: 14px 16px; border-radius: var(--r-lg);
+  background: var(--glass-bg); backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: inset 0 1px 0 var(--glass-border), inset 0 -1px 0 rgba(0,0,0,.06), var(--shadow-float);
+  display: flex; flex-direction: column; gap: 12px;
+}
+@media (max-width: 900px) { .cia-filterbar { position: static; } }
+.cia-fb-label { font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--on-surface-dim); }
+.fb-top { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.fb-count { font-size: 13px; color: var(--on-surface-variant); display: flex; align-items: center; gap: 10px; flex: 1; min-width: 200px; }
+.fb-count b { font-size: 20px; font-weight: 900; letter-spacing: -0.03em; color: var(--on-surface); font-variant-numeric: tabular-nums; }
+.fb-meter { flex: 0 1 140px; height: 6px; border-radius: 3px; background: var(--chip-neutral-bg); overflow: hidden; }
+.fb-meter i { display: block; height: 100%; background: var(--p-500); border-radius: 3px; transition: width .25s; }
+[data-theme="dark"] .fb-meter i { background: var(--p-300); }
+.fb-groups { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-start; }
+.fb-g { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.fb-gl { font-size: 11px; font-weight: 700; color: var(--on-surface-variant); }
+.fb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fchip { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px; border-radius: var(--r-full); background: var(--surface-lowest); border: 1.5px solid var(--ghost); cursor: pointer; font: 600 12.5px var(--f); color: var(--on-surface); transition: background .15s, border-color .15s, color .15s; }
+.fchip em { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--on-surface-dim); font-variant-numeric: tabular-nums; }
+.fchip:hover { border-color: rgba(80,0,133,.4); }
+.fchip.on { background: var(--p-500); border-color: var(--p-500); color: #fff; }
+.fchip.on::before { content: '✓'; font-size: 11px; font-weight: 800; }
+.fchip.on em { color: rgba(255,255,255,.8); }
+[data-theme="dark"] .fchip.on { background: var(--p-400); border-color: var(--p-400); }
+.fchip.zero { opacity: .45; }
+.cia-ms { position: relative; }
+.cia-ms-btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--r-full); background: var(--surface-lowest); border: 1.5px solid var(--ghost); cursor: pointer; font: 600 12.5px var(--f); color: var(--on-surface); transition: border-color .15s, background .15s; }
+.cia-ms-btn:hover { border-color: rgba(80,0,133,.4); }
+.cia-ms-btn.on { background: var(--p-500); border-color: var(--p-500); color: #fff; }
+[data-theme="dark"] .cia-ms-btn.on { background: var(--p-400); border-color: var(--p-400); }
+.cia-ms-btn .chev { font-size: 9px; opacity: .7; }
+.cia-ms-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 400; min-width: 260px; max-width: min(340px, 86vw); background: var(--surface-lowest); border: 1px solid var(--ghost); border-radius: var(--r-md); box-shadow: var(--shadow-float); padding: 8px; }
+.cia-ms-search { width: 100%; height: 36px; border-radius: var(--r-sm); border: 1.5px solid transparent; background: var(--surface-high); padding: 0 12px; font: 400 13px var(--f); color: var(--on-surface); margin-bottom: 6px; outline: none; }
+[data-theme="dark"] .cia-ms-search { background: rgba(255,255,255,.06); }
+.cia-ms-search:focus { border-color: var(--p-500); }
+.cia-ms-list { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 1px; }
+.cia-ms-opt { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-sm); cursor: pointer; font-size: 13px; font-weight: 500; color: var(--on-surface); }
+.cia-ms-opt:hover { background: var(--surface-high); }
+[data-theme="dark"] .cia-ms-opt:hover { background: rgba(255,255,255,.07); }
+.cia-ms-opt input { accent-color: var(--p-500); width: 16px; height: 16px; flex: none; }
+.cia-ms-opt .n { margin-left: auto; font-size: 11px; color: var(--on-surface-dim); font-variant-numeric: tabular-nums; }
+.cia-ms-opt.zero { opacity: .45; }
+.cia-ms-foot { display: flex; justify-content: space-between; padding: 8px 6px 2px; border-top: 1px solid var(--ghost); margin-top: 6px; }
+.fb-active { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.achip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 12px; border-radius: var(--r-full); background: var(--chip-active-bg); color: var(--chip-active-text); border: none; cursor: pointer; font: 700 12px var(--f); }
+.achip span { font-weight: 500; opacity: .75; }
+.achip i { font-style: normal; font-size: 15px; line-height: 1; opacity: .8; }
+.achip:hover { filter: brightness(.96); }
+
+/* overview: headline */
+.ov-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px; align-items: stretch; }
+@media (max-width: 1060px) { .ov-grid { grid-template-columns: 1fr; } }
+.ov-hero { padding: 28px; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.ov-hero > * { position: relative; z-index: 1; }
+.dark-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.hero-num { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.hero-num .num { font-size: clamp(54px, 8vw, 76px); font-weight: 900; letter-spacing: -0.05em; line-height: 1; color: #fff; }
+.hero-num small { font-size: .42em; font-weight: 700; margin-left: 2px; color: rgba(255,255,255,.6); letter-spacing: -0.02em; }
+.card-dark .band { background: rgba(255,255,255,.14); color: #fff; }
+.card-dark .band i { color: #0f0e16; background: #fff; }
+.hero-line { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.82); max-width: 520px; }
+.hero-meter { max-width: 520px; }
+.card-dark .meter .seg.lo { background: rgba(74,222,128,.55); } .card-dark .meter .seg.md { background: rgba(251,191,36,.55); } .card-dark .meter .seg.hi { background: rgba(248,113,113,.55); }
+.card-dark .meter .mk { background: #fff; box-shadow: 0 0 0 2px var(--dark-surface); }
+.card-dark .meter-ticks { color: rgba(255,255,255,.55); }
+.hero-foot { font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,.62); }
+.hero-foot b { color: #fff; }
+.empty-dark { color: rgba(255,255,255,.7); font-size: 14px; line-height: 1.6; } .empty-dark b { display: block; color: #fff; font-size: 17px; margin-bottom: 6px; }
+.ov-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 700px) { .ov-groups { grid-template-columns: 1fr; } }
+.gcard { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; padding: 18px; border-radius: var(--r-lg); background: var(--surface-lowest); border: 1.5px solid var(--ghost); box-shadow: var(--shadow-card); cursor: pointer; font-family: var(--f); color: inherit; transition: border-color .15s, box-shadow .15s, transform .15s; min-width: 0; }
+.gcard:hover { border-color: rgba(80,0,133,.4); transform: translateY(-1px); }
+.gcard.sel { border-color: var(--p-500); box-shadow: 0 0 0 3px rgba(80,0,133,.14), var(--shadow-card); }
+[data-theme="dark"] .gcard.sel { border-color: var(--p-300); box-shadow: 0 0 0 3px rgba(155,95,224,.22), var(--shadow-card); }
+.gc-top { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.gc-name { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--on-surface); }
+.gc-val { font-size: 40px; font-weight: 900; letter-spacing: -0.045em; line-height: 1; color: var(--on-surface); }
+.gc-val small { font-size: 17px; font-weight: 700; color: var(--on-surface-dim); margin-left: 2px; }
+.gc-n { font-size: 11.5px; font-weight: 600; color: var(--on-surface-dim); margin-top: auto; }
+.gc-delta { font-size: 12px; line-height: 1.5; color: var(--on-surface-variant); }
+.gc-hidden { font-size: 13px; color: var(--on-surface-dim); line-height: 1.5; padding: 10px 0; }
+.gcard .meter { width: 100%; }
+
+/* main chart */
+.main-chart-card { padding: 24px; }
+.series-toggle { display: inline-flex; gap: 6px; }
+.ser-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: var(--r-full); background: transparent; border: 1.5px dashed var(--on-surface-dim); color: var(--on-surface-variant); font: 600 12px var(--f); cursor: pointer; }
+.ser-btn[aria-pressed="true"] { background: var(--chip-active-bg); color: var(--chip-active-text); border: 1.5px solid transparent; }
+.mk.circle, .mk.square { display: inline-block; width: 12px; height: 12px; background: currentColor; flex: none; }
+.mk.circle { border-radius: 50%; } .mk.square { border-radius: 2px; }
+.mc-legend .mk.fill { background: var(--on-surface-variant); }
+.mc-legend .mk.hollow { background: transparent; border: 2.5px solid var(--on-surface-variant); }
+.mc-host { width: 100%; min-height: 300px; }
+.mc-svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.mc-svg text { font-family: var(--f); }
+.mc-svg .bd.low { fill: var(--success-bg); } .mc-svg .bd.mod { fill: var(--warning-bg); } .mc-svg .bd.high { fill: var(--danger-bg); }
+.mc-svg .bd-l { font-size: 9px; font-weight: 700; letter-spacing: .14em; fill: var(--on-surface-variant); }
+.mc-svg .gl { stroke: var(--grid-line); } .mc-svg .gl.th { stroke: var(--on-surface-dim); stroke-dasharray: 4 4; opacity: .55; }
+.mc-svg .ax { font-size: 10.5px; font-weight: 600; fill: var(--on-surface-dim); }
+.mc-svg .ax-t { font-size: 11px; font-weight: 700; letter-spacing: .08em; fill: var(--on-surface-dim); }
+.mc-svg .col { fill: transparent; cursor: pointer; transition: fill .15s; }
+.mc-svg .col:hover { fill: rgba(80,0,133,.05); }
+.mc-svg .col.sel { fill: rgba(80,0,133,.035); stroke: var(--p-400); stroke-width: 1.5; stroke-dasharray: 5 4; }
+[data-theme="dark"] .mc-svg .col:hover { fill: rgba(155,95,224,.10); } [data-theme="dark"] .mc-svg .col.sel { fill: rgba(155,95,224,.12); stroke: var(--p-300); }
+.mc-svg .col:focus-visible { outline: 2px solid var(--p-400); outline-offset: -2px; }
+.mc-svg .strip rect { fill: var(--surface-lowest); stroke: var(--on-surface); stroke-width: 1.5; }
+.mc-svg .strip line { stroke: var(--on-surface-dim); stroke-width: 1; }
+.mc-svg .sl { font-size: 8px; font-weight: 700; letter-spacing: .12em; fill: var(--on-surface-dim); }
+.mc-svg .sv { font-size: 14px; font-weight: 800; fill: var(--on-surface); font-variant-numeric: tabular-nums; }
+.mc-svg .sv.sm { font-size: 12px; }
+.mc-svg .sd { font-size: 11px; font-weight: 700; fill: var(--on-surface-variant); }
+.mc-svg .dot { --c: var(--b-low); fill: var(--c); stroke: var(--surface-lowest); stroke-width: 2.5; cursor: pointer; }
+.mc-svg .dot.mod { --c: var(--b-mod); } .mc-svg .dot.high { --c: var(--b-high); }
+.mc-svg .dot.hollow { fill: var(--surface-lowest); stroke: var(--c); stroke-width: 3.5; }
+.mc-svg .dot:focus, .mc-svg .dot:hover { outline: none; stroke: var(--on-surface); stroke-width: 3; }
+.mc-svg .dot.hollow:focus, .mc-svg .dot.hollow:hover { fill: var(--surface-low); }
+.mc-svg .dl { font-size: 13px; font-weight: 800; fill: var(--on-surface); font-variant-numeric: tabular-nums; }
+.mc-svg .xl { font-size: 12.5px; font-weight: 700; fill: var(--on-surface); }
+.mc-svg .xn { font-size: 11px; font-weight: 600; fill: var(--on-surface-variant); }
+.mc-svg .xv { font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; fill: var(--on-surface-dim); }
+.mc-svg .xv.valid { fill: var(--success-text); } .mc-svg .xv.directional { fill: var(--warning-text); }
+.mc-svg .nodata { font-size: 12px; font-weight: 600; fill: var(--on-surface-dim); }
+.mc-legend, .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 11.5px; color: var(--on-surface-variant); line-height: 1.4; }
+.mc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lg-b i, .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.lg-b.low i { background: var(--b-low); } .lg-b.mod i { background: var(--b-mod); } .lg-b.high i { background: var(--b-high); }
+.sw.solid { background: var(--on-surface-variant); }
+.sw.stripe { background: repeating-linear-gradient(135deg, var(--on-surface-variant) 0 3px, transparent 3px 6px); outline: 1.5px solid var(--on-surface-variant); outline-offset: -1.5px; }
+.group-detail { border-top: 1px solid var(--ghost); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.gd-head { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.cia-quote { font-size: 13px; line-height: 1.6; color: var(--on-surface-variant); border-left: 3px solid var(--p-400); padding: 2px 0 2px 12px; font-style: italic; }
+.cia-quote span { display: block; font-style: normal; font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--on-surface-dim); margin-bottom: 2px; }
+.read-guide { background: var(--surface-low); border-radius: var(--r-lg); padding: 4px 20px; }
+.read-guide summary { cursor: pointer; padding: 14px 0; font-size: 13px; font-weight: 700; color: var(--on-surface); list-style: none; display: flex; align-items: center; gap: 8px; }
+.read-guide summary::before { content: '▸'; font-size: 11px; color: var(--on-surface-dim); transition: transform .15s; }
+.read-guide[open] summary::before { transform: rotate(90deg); }
+.read-guide summary::-webkit-details-marker { display: none; }
+.rg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; padding: 0 0 16px; font-size: 13px; line-height: 1.6; color: var(--on-surface-variant); }
+.rg-grid b { color: var(--on-surface); }
+@media (max-width: 760px) { .rg-grid { grid-template-columns: 1fr; } }
+.read-guide .pp-bars { padding-bottom: 14px; }
+.read-guide[hidden] { display: none; }
+
+/* bar rows (who is affected, priority segments) */
+.pp-bars { display: flex; flex-direction: column; gap: 2px; }
+.bar-row, .bar-axis { display: grid; grid-template-columns: minmax(130px, 210px) minmax(0, 1fr) 190px; gap: 8px 16px; align-items: center; }
+.bar-row { width: 100%; padding: 11px 12px; border-radius: var(--r-md); border: 1.5px solid transparent; background: none; text-align: left; font-family: var(--f); color: inherit; }
+button.bar-row { cursor: pointer; transition: background .15s, border-color .15s; }
+button.bar-row:hover { background: var(--surface-low); }
+.bar-row.sel { background: var(--chip-active-bg); border-color: rgba(80,0,133,.3); }
+[data-theme="dark"] .bar-row.sel { border-color: rgba(155,95,224,.4); }
+.br-name b { display: block; font-size: 13.5px; font-weight: 700; color: var(--on-surface); line-height: 1.3; }
+.br-name small { display: block; font-size: 11px; font-weight: 500; color: var(--on-surface-dim); margin-top: 2px; }
+.bar-row.sel .br-name b::before { content: '✓ '; color: var(--p-500); }
+.br-track { position: relative; display: flex; height: 24px; border-radius: 6px; overflow: hidden; min-width: 0; }
+.br-track .tz.lo { background: var(--success-bg); } .br-track .tz.md { background: var(--warning-bg); } .br-track .tz.hi { background: var(--danger-bg); flex: 1; }
+.br-fill { position: absolute; left: 0; top: 4px; bottom: 4px; border-radius: 3px 5px 5px 3px; min-width: 3px; --c: var(--b-low); background: var(--c); }
+.br-fill.mod { --c: var(--b-mod); } .br-fill.high { --c: var(--b-high); }
+.br-fill.dir { background: repeating-linear-gradient(135deg, var(--c) 0 4px, transparent 4px 8px); outline: 1.5px solid var(--c); outline-offset: -1.5px; }
+.br-track .tk { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed var(--on-surface-dim); opacity: .55; }
+.br-val { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.br-val b { font-size: 14px; font-weight: 800; color: var(--on-surface); }
+.br-val small { flex-basis: 100%; font-size: 11px; font-weight: 600; color: var(--on-surface-dim); }
+.bar-axis { padding: 0 12px; margin-bottom: 2px; }
+.ba-track { position: relative; height: 14px; font-size: 10px; font-weight: 700; color: var(--on-surface-dim); }
+.ba-track em { position: absolute; top: 0; transform: translateX(-50%); font-style: normal; }
+@media (max-width: 760px) {
+  .bar-row { grid-template-columns: 1fr; gap: 6px; padding: 12px 10px; }
+  .bar-axis { display: none; }
+  .br-val small { flex-basis: auto; }
+}
+
+/* individual spread */
+.spread { display: flex; flex-direction: column; gap: 14px; }
+.sp-row { display: grid; grid-template-columns: minmax(130px, 210px) minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; }
+.sp-name b { display: block; font-size: 13.5px; font-weight: 700; color: var(--on-surface); }
+.sp-name small { font-size: 11px; color: var(--on-surface-dim); font-weight: 600; }
+.sp-bar { display: flex; gap: 2px; height: 30px; border-radius: 8px; overflow: hidden; min-width: 0; }
+.sp-seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: var(--on-b); min-width: 3px; cursor: default; }
+.sp-seg.low { background: var(--b-low); } .sp-seg.mod { background: var(--b-mod); } .sp-seg.high { background: var(--b-high); }
+.sp-txt { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.sp-hidden { grid-column: 2 / -1; font-size: 12px; color: var(--on-surface-dim); }
+@media (max-width: 860px) { .sp-row { grid-template-columns: 1fr; } .sp-txt { justify-content: flex-start; } }
+
+/* centralised insights */
+.ci-message { padding: 30px; display: flex; flex-direction: column; gap: 16px; }
+.ci-message > * { position: relative; z-index: 1; }
+.ci-big { font-size: clamp(19px, 2.4vw, 26px); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #fff; max-width: 860px; }
+.ci-stats { display: flex; flex-wrap: wrap; gap: 14px 40px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); }
+.ci-stats b { display: block; font-size: 30px; font-weight: 900; letter-spacing: -0.04em; color: #fff; line-height: 1.1; }
+.ci-stats span { font-size: 11.5px; color: rgba(255,255,255,.6); font-weight: 600; }
+.ci-list { list-style: none; display: flex; flex-direction: column; }
+.ci-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 18px 0; border-top: 1px solid var(--ghost); }
+.ci-list li:first-child { border-top: none; padding-top: 4px; }
+.ci-n { width: 30px; height: 30px; border-radius: 50%; background: var(--chip-active-bg); color: var(--chip-active-text); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
+.ci-lead { font-size: 15.5px; font-weight: 700; line-height: 1.5; color: var(--on-surface); letter-spacing: -0.01em; }
+.ci-rest { font-size: 13.5px; line-height: 1.65; color: var(--on-surface-variant); margin-top: 4px; }
+
+/* data page */
+.doc-list { display: flex; flex-direction: column; }
+.doc { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--ghost); flex-wrap: wrap; }
+.doc:first-child { border-top: none; padding-top: 0; }
+.doc b { display: block; font-size: 14px; font-weight: 700; color: var(--on-surface); }
+.doc span { font-size: 12px; color: var(--on-surface-dim); }
+.table .l { text-align: left; } .table .r { text-align: right; } .table th.r { text-align: right; }
+.table .nw, .table th.nw { white-space: nowrap; }
+.table.ft td, .table.ft th { padding: 9px 10px; }
+.table td { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; }
+
+/* tooltip */
+.cia-tip { position: fixed; z-index: 1000; max-width: 270px; padding: 10px 12px; border-radius: 10px; background: var(--dark-surface); color: #fff; font-size: 12px; line-height: 1.5; box-shadow: var(--shadow-float); pointer-events: none; }
+.cia-tip[hidden] { display: none; }
+.cia-tip b { color: #fff; }
+.cia-tip .tt-d { color: rgba(255,255,255,.62); }
+
+.toast-region { right: max(24px, env(safe-area-inset-right, 0px)); bottom: max(24px, env(safe-area-inset-bottom, 0px)); }
+.cia-foot { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--ghost); font-size: 11.5px; line-height: 1.6; color: var(--on-surface-dim); max-width: 860px; }
+@media (max-width: 560px) { .cia-card { padding: 18px; } .ov-hero, .ci-message { padding: 22px; } .ci-list li { grid-template-columns: 34px minmax(0, 1fr); gap: 10px; } }
+
+</style>
+</head>
+<body>
+<div class="page-wrap wide">
+
+  <!-- NAV: the only navigation. One page per topic. -->
+  <nav class="navbar cia-nav" aria-label="Pages">
+    <div class="nav-pill">
+      <a class="nav-logo" href="#overview" data-page-link="overview">
+        <img class="nav-mark" src="data:image/png;base64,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" alt="" width="24" height="24">
+        <span class="nav-logo-text">Calybrate</span>
+        <span class="nav-logo-dot"></span>
+      </a>
+      <div class="nav-links" role="tablist" aria-label="Dashboard pages">
+        <a class="nav-link" data-page-link="overview" href="#overview">Overview</a>
+        <a class="nav-link" data-page-link="people" href="#people">Who is affected</a>
+        <a class="nav-link" data-page-link="segments" href="#segments">Priority segments</a>
+        <a class="nav-link" data-page-link="insights" href="#insights">Centralised insights</a>
+        <a class="nav-link" data-page-link="data" href="#data">About the data</a>
+      </div>
+      <button class="nav-toggle" id="toggle" type="button" data-act="theme" aria-label="Toggle light and dark theme"><span id="icon" aria-hidden="true">☾</span></button>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- ═════════ PAGE 1 · OVERVIEW ═════════ -->
+    <section class="page" id="page-overview" data-page="overview" aria-labelledby="h-overview" hidden>
+      <header class="cia-head">
+        <p class="type-meta">Sample organisation · Culture diagnostic · made-up data</p>
+        <h1 class="type-display-md primary-text" id="h-overview" tabindex="-1">How far is the culture from the leadership benchmark?</h1>
+      </header>
+
+      <div class="fbHost" data-fb></div>
+
+      <div class="ov-grid">
+        <article class="card-dark ov-hero" aria-live="polite" id="ovHero"></article>
+        <div class="ov-groups" id="ovGroups"></div>
+      </div>
+
+      <article class="cia-card main-chart-card" aria-labelledby="mc-title">
+        <div class="mc-head">
+          <div class="min0">
+            <p class="cia-lbl">Main chart</p>
+            <h2 class="cia-h2" id="mc-title">Misalignment % by leadership group</h2>
+            <p class="sub" id="mcSub"></p>
+          </div>
+          <div class="mc-tools">
+            <div class="series-toggle" role="group" aria-label="Scores shown on the chart">
+              <button type="button" class="ser-btn" data-act="series" data-s="first" aria-pressed="true"><i class="mk circle"></i>First score</button>
+              <button type="button" class="ser-btn" data-act="series" data-s="second" aria-pressed="true"><i class="mk square"></i>Second score</button>
+            </div>
+            <div class="tab-list-pill" role="group" aria-label="Chart or table">
+              <button type="button" class="tab-pill active" data-act="mcview" data-v="chart" aria-pressed="true">Chart</button>
+              <button type="button" class="tab-pill" data-act="mcview" data-v="table" aria-pressed="false">Table</button>
+            </div>
+          </div>
+        </div>
+        <div id="mainChart" class="mc-host"></div>
+        <div id="mainTable" class="table-wrap" hidden></div>
+        <div class="mc-legend" id="mcLegend"></div>
+        <div id="groupDetail" class="group-detail" aria-live="polite"></div>
+      </article>
+
+      <details class="read-guide">
+        <summary>How to read this page</summary>
+        <div class="rg-grid">
+          <p><b>Misalignment</b> is the gap between the leadership benchmark and the culture people prefer. Lower means closer to the benchmark.</p>
+          <p><b>First score</b> uses each person’s own preferences. <b>Second score</b> uses the group’s collective view, supplied for Senior Leadership and Operational Staff only.</p>
+          <p><b>Bands:</b> Low 0–20% · Medium above 20–40% · High above 40%.</p>
+          <p><b>Reliability:</b> a result needs at least 30 respondents (N≥30) to support a management conclusion. Smaller groups are marked † and are directional only.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ═════════ PAGE 2 · WHO IS AFFECTED ═════════ -->
+    <section class="page" id="page-people" data-page="people" aria-labelledby="h-people" hidden>
+      <header class="cia-head">
+        <p class="type-meta">Who is affected</p>
+        <h1 class="type-display-md primary-text" id="h-people" tabindex="-1">Where is the gap, and who shows it?</h1>
+      </header>
+
+      <div class="fbHost" data-fb></div>
+
+      <article class="cia-card" aria-labelledby="pp-title">
+        <div class="mc-head">
+          <div class="min0">
+            <p class="cia-lbl">Compare groups</p>
+            <h2 class="cia-h2" id="pp-title">Misalignment by <span id="ppBy">gender</span></h2>
+            <p class="sub">Select a bar to filter the whole dashboard to that group. Solid bars have at least 30 respondents; light striped bars are directional only (†).</p>
+          </div>
+          <div class="tab-list-pill" id="ppTabs" role="group" aria-label="Compare by"></div>
+        </div>
+        <div id="ppBars" class="pp-bars"></div>
+        <div class="mc-legend" id="ppLegend"></div>
+      </article>
+
+      <article class="cia-card" aria-labelledby="sp-title">
+        <p class="cia-lbl">Individual view</p>
+        <h2 class="cia-h2" id="sp-title">How many people individually sit in each band?</h2>
+        <p class="sub">Every participant’s own answers are compared with the benchmark. Each bar shows how many people fall in the Low, Medium and High bands, so you can see whether the gap is shared widely or concentrated in a few people.</p>
+        <div id="spread" class="spread"></div>
+        <p class="cia-note" id="spreadNote"></p>
+      </article>
+    </section>
+
+    <!-- ═════════ PAGE 3 · PRIORITY SEGMENTS ═════════ -->
+    <section class="page" id="page-segments" data-page="segments" aria-labelledby="h-segments" hidden>
+      <header class="cia-head">
+        <p class="type-meta">Priority segments</p>
+        <h1 class="type-display-md primary-text" id="h-segments" tabindex="-1">Which groups should management look at first?</h1>
+      </header>
+
+      <article class="cia-card" aria-labelledby="sg-title">
+        <div class="mc-head">
+          <div class="min0">
+            <p class="cia-lbl">Ranked by misalignment</p>
+            <h2 class="cia-h2" id="sg-title">Segments with at least 30 respondents</h2>
+            <p class="sub" id="sgSub"></p>
+          </div>
+          <div class="tab-list-pill" id="sgTabs" role="group" aria-label="Combine"></div>
+        </div>
+        <div id="sgList" class="pp-bars"></div>
+        <details class="read-guide" id="sgSmallWrap">
+          <summary id="sgSmallSum">Smaller segments (directional only)</summary>
+          <div id="sgSmall" class="pp-bars"></div>
+        </details>
+        <p class="cia-note">Segments use the whole organisation and do not change with the filters on other pages. Department combinations are excluded because no department reaches 30 respondents. “Not recorded” and pooled “Other” categories are left out.</p>
+      </article>
+    </section>
+
+    <!-- ═════════ PAGE 4 · CENTRALISED INSIGHTS ═════════ -->
+    <section class="page" id="page-insights" data-page="insights" aria-labelledby="h-insights" hidden>
+      <header class="cia-head">
+        <p class="type-meta">Centralised insights</p>
+        <h1 class="type-display-md primary-text" id="h-insights" tabindex="-1">Final conclusion</h1>
+      </header>
+
+      <article class="card-dark ci-message" id="ciMessage"></article>
+
+      <article class="cia-card" aria-labelledby="ci-title">
+        <div class="mc-head">
+          <div class="min0">
+            <p class="cia-lbl">Sample findings</p>
+            <h2 class="cia-h2" id="ci-title">Main findings</h2>
+            <p class="sub" id="ciIntro"></p>
+          </div>
+        </div>
+        <ol class="ci-list" id="ciList"></ol>
+      </article>
+    </section>
+
+    <!-- ═════════ PAGE 5 · ABOUT THE DATA ═════════ -->
+    <section class="page" id="page-data" data-page="data" aria-labelledby="h-data" hidden>
+      <header class="cia-head">
+        <p class="type-meta">About the data</p>
+        <h1 class="type-display-md primary-text" id="h-data" tabindex="-1">What these numbers are, and how far to trust them</h1>
+      </header>
+
+      <div class="g2e">
+        <article class="cia-card">
+          <p class="cia-lbl">Reading guide</p>
+          <h2 class="cia-h2">In plain words</h2>
+          <ul class="cia-ul">
+            <li><b>Benchmark:</b> the leadership profile of the culture the organisation intends.</li>
+            <li><b>Misalignment:</b> the share of answers that sit more than 20% of the scale away from the benchmark. Lower is closer.</li>
+            <li><b>Bands:</b> Low 0–20% · Medium above 20–40% · High above 40%.</li>
+            <li><b>Respondent-weighted overall:</b> groups are combined by their number of respondents, not averaged equally.</li>
+            <li><b>N≥30 rule:</b> results with fewer than 30 respondents are directional signals only and are marked †.</li>
+          </ul>
+        </article>
+        <article class="cia-card">
+          <p class="cia-lbl">Privacy</p>
+          <h2 class="cia-h2">Anonymous by design</h2>
+          <ul class="cia-ul">
+            <li>No names or emails are in this page. Participants appear as anonymous records.</li>
+            <li>Departments and designation levels held by fewer than 5 people are pooled into “Other”.</li>
+            <li>Any view that would show fewer than 5 people is hidden.</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="cia-card">
+        <p class="cia-lbl">Assumptions, gaps and integration</p>
+        <h2 class="cia-h2">What to know before relying on this</h2>
+        <ul class="cia-ul" id="assump"></ul>
+      </article>
+
+      <article class="cia-card">
+        <p class="cia-lbl">Downloads</p>
+        <h2 class="cia-h2">Reports and data</h2>
+        <div class="doc-list" id="docs"></div>
+      </article>
+    </section>
+
+    <footer class="cia-foot">Sample culture diagnostic · built on the Calybrate platform · made-up data for 188 people (9 Senior Leadership, 22 Operational Staff, 157 Employee Sample). It describes no real organisation.</footer>
+  </main>
+</div>
+<div class="cia-tip" id="tip" role="tooltip" hidden></div>
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ══════════════════════════════════════════════════════════════════
+   Sample culture diagnostic — Calybrate dashboard (made-up data)
+   Part 1 · CORE: pure functions (no DOM). Unit-tested in Node: tools/validate.js
+   Methodology: CIA Index guide §5–§9 (gap = benchmark − preferred; Gap % = |gap| ÷ 5 × 100;
+   a cell is Not Aligned above 20 %; misalignment = Not Aligned cells ÷ (people × 24)).
+   Bands: Low 0–20 %, Medium >20–40 %, High >40 %. N≥30 supports a management conclusion.
+══════════════════════════════════════════════════════════════════ */
+/*CORE-START*/
+const CIA_CONFIG = {
+  documents: [],
+  scale: 5,          // guide §3.5
+  tolerancePct: 20,  // guide §6.2: Gap % above 20 = Not Aligned
+  bandLow: 20,       // Low 0–20 %
+  bandHigh: 40,      // Medium >20–40 %, High >40 %
+  validN: 30,        // N≥30 supports a management conclusion
+  minN: 5            // privacy floor: fewer than 5 people are never shown
+};
+const GROUPS = {
+  senior: { key: 'senior', name: 'Senior Leadership', pb: 'Senior Management', word: 'Senior Leadership' },
+  ops:    { key: 'ops',    name: 'Operational Staff', pb: 'Operational Management', word: 'Operational Staff' },
+  emp:    { key: 'emp',    name: 'Employee Sample',   pb: 'Employee', word: 'the Employee Sample' }
+};
+const GKEYS = ['senior', 'ops', 'emp'];
+
+function bandOf(v) {
+  if (v == null || isNaN(v)) return { k: 'na', label: 'No data', glyph: '–', meaning: '' };
+  if (v <= CIA_CONFIG.bandLow)  return { k: 'low',  label: 'Low',    glyph: '✓', meaning: 'Relatively close alignment' };
+  if (v <= CIA_CONFIG.bandHigh) return { k: 'mod',  label: 'Medium', glyph: '!', meaning: 'Meaningful deviation; management attention needed' };
+  return { k: 'high', label: 'High', glyph: '✕', meaning: 'Strong deviation; priority for investigation' };
+}
+const validOf = n => n >= CIA_CONFIG.validN ? 'valid' : n >= CIA_CONFIG.minN ? 'directional' : 'hidden';
+
+/* compute(): misalignment for a set of participants. parts: [{p:[24 preferred scores]}].
+   gkey (optional) selects the supplied collective profile for the Second score. */
+function compute(DATA, parts, gkey) {
+  const tol = CIA_CONFIG.tolerancePct, S = CIA_CONFIG.scale, B = DATA.benchmark, n = parts.length;
+  const coll = gkey && DATA.collective[gkey] ? DATA.collective[gkey] : null;
+  if (!n) return { n: 0, empty: true, hasColl: !!coll };
+  let totalNA = 0; const indivPct = [];
+  for (const p of parts) {
+    let na = 0;
+    for (let i = 0; i < 24; i++) if (Math.abs(B[i] - p.p[i]) / S * 100 > tol + 1e-9) na++;
+    totalNA += na; indivPct.push(na / 24 * 100);
+  }
+  let collCount = null;
+  if (coll) { collCount = 0; for (let i = 0; i < 24; i++) if (Math.abs(B[i] - coll[i]) / S * 100 > tol + 1e-9) collCount++; }
+  return { n, overall: totalNA / (n * 24) * 100, indivPct, hasColl: !!coll, collCount, collPct: coll ? collCount / 24 * 100 : null };
+}
+/*CORE-END*/
+
+/* ══════════════════════════════════════════════════════════════════
+   Part 2 · Data, state and helpers
+══════════════════════════════════════════════════════════════════ */
+const DATA = {"meta":{"scale":5,"threshold_pct":20,"cells":["QC1D1","QC1D2","QC1D3","QC1D4","QC1D5","QC1D6","QC2D1","QC2D2","QC2D3","QC2D4","QC2D5","QC2D6","QC3D1","QC3D2","QC3D3","QC3D4","QC3D5","QC3D6","QC4D1","QC4D2","QC4D3","QC4D4","QC4D5","QC4D6"],"min_group_size":5,"source":"Made-up sample data"},"benchmark":[3,0,3,5,5,0,1,2,3,2,3,3,2,4,2,4,0,5,1,2,3,4,2,3],"collective":{"senior":[0,4,4,2,5,0,1,3,3,5,3,2,2,4,3,5,1,4,2,3,1,3,2,2],"ops":[5,0,3,5,4,0,1,3,3,2,0,0,5,3,0,3,0,3,1,2,0,5,0,0]},"participants":[{"id":"P-001","g":"senior","gender":"Male","gen":"Gen X","dept":"Other (fewer than 5 people)","des":"Senior Manager","p":[5,0,4,5,5,0,1,1,0,2,3,4,3,0,3,0,0,5,1,5,3,4,1,5]},{"id":"P-002","g":"senior","gender":"Female","gen":"Gen X","dept":"Management","des":"Senior Manager","p":[3,1,4,4,2,0,2,3,1,3,3,0,1,5,2,1,0,0,1,2,4,5,5,1]},{"id":"P-003","g":"senior","gender":"Female","gen":"Gen X","dept":"Management","des":"Senior Manager","p":[2,0,2,4,1,0,1,2,3,3,3,5,0,4,5,4,0,1,4,0,3,4,3,4]},{"id":"P-004","g":"senior","gender":"Male","gen":"Millennials","dept":"Management","des":"Manager","p":[3,0,4,5,4,0,1,2,3,4,2,2,2,2,4,5,0,2,2,2,4,4,3,3]},{"id":"P-005","g":"senior","gender":"Female","gen":"Gen X","dept":"Management","des":"Senior Manager","p":[3,5,2,5,1,0,2,1,0,1,2,4,1,4,1,3,2,5,1,1,3,0,3,3]},{"id":"P-006","g":"senior","gender":"Female","gen":"Millennials","dept":"Management","des":"Manager","p":[1,1,3,0,5,5,4,2,2,2,3,1,3,5,2,5,0,3,1,2,1,2,2,5]},{"id":"P-007","g":"senior","gender":"Female","gen":"Gen X","dept":"Management","des":"Senior Manager","p":[3,5,3,5,3,0,2,1,3,2,4,3,2,5,3,3,0,5,1,3,1,4,2,3]},{"id":"P-008","g":"senior","gender":"Female","gen":"Gen X","dept":"Management","des":"Senior Manager","p":[3,0,2,4,0,1,0,2,4,3,0,3,4,4,5,0,1,5,3,5,4,2,5,3]},{"id":"P-009","g":"senior","gender":"Female","gen":"Gen X","dept":"Management","des":"Senior Manager","p":[4,0,3,5,5,0,2,3,3,0,2,3,3,0,4,3,5,4,2,2,2,4,0,2]},{"id":"P-010","g":"ops","gender":"Female","gen":"Not recorded","dept":"Management","des":"Assistant Manager","p":[2,5,4,2,5,3,0,5,2,1,2,2,3,1,0,1,0,4,4,1,3,4,3,0]},{"id":"P-011","g":"ops","gender":"Female","gen":"Gen X","dept":"Management","des":"Manager","p":[1,0,3,5,5,0,2,3,0,3,2,3,2,3,0,0,4,4,1,3,2,2,2,1]},{"id":"P-012","g":"ops","gender":"Female","gen":"Gen Z","dept":"Management","des":"Assistant Manager","p":[2,0,1,0,0,3,2,2,3,2,4,1,2,1,4,3,0,5,3,5,2,1,1,0]},{"id":"P-013","g":"ops","gender":"Male","gen":"Millennials","dept":"Management","des":"Senior Executive","p":[4,2,2,4,5,0,5,4,1,1,1,3,0,4,2,3,5,2,3,2,5,5,5,1]},{"id":"P-014","g":"ops","gender":"Male","gen":"Gen Z","dept":"Management","des":"Assistant Manager","p":[4,0,0,5,5,5,2,3,1,4,3,4,2,2,2,2,1,4,1,0,2,5,4,4]},{"id":"P-015","g":"ops","gender":"Male","gen":"Gen Z","dept":"Management","des":"Manager","p":[4,0,3,2,5,1,3,1,5,5,0,3,3,4,4,1,0,5,0,1,1,2,1,2]},{"id":"P-016","g":"ops","gender":"Male","gen":"Millennials","dept":"Management","des":"Assistant Manager","p":[3,4,5,5,4,0,1,0,5,5,3,2,2,3,2,5,0,5,5,4,3,3,3,0]},{"id":"P-017","g":"ops","gender":"Female","gen":"Not recorded","dept":"Management","des":"Manager","p":[1,1,4,0,5,0,2,4,1,5,5,5,3,0,3,4,0,3,0,2,5,5,5,0]},{"id":"P-018","g":"ops","gender":"Female","gen":"Gen Z","dept":"Other (fewer than 5 people)","des":"Assistant Manager","p":[2,4,0,5,5,0,1,5,1,3,1,0,2,5,2,4,0,5,3,3,0,1,2,3]},{"id":"P-019","g":"ops","gender":"Male","gen":"Millennials","dept":"Management","des":"Manager","p":[3,4,1,5,5,3,3,5,0,1,3,4,2,4,3,5,0,5,5,3,3,4,3,0]},{"id":"P-020","g":"ops","gender":"Female","gen":"Millennials","dept":"Management","des":"Manager","p":[4,5,3,4,4,0,3,3,3,0,2,3,3,2,2,5,1,5,0,2,2,2,1,4]},{"id":"P-021","g":"ops","gender":"Male","gen":"Millennials","dept":"Management","des":"Senior Executive","p":[3,0,4,3,4,2,3,3,3,3,0,4,2,5,0,3,4,4,3,2,3,1,1,4]},{"id":"P-022","g":"ops","gender":"Female","gen":"Millennials","dept":"Management","des":"Senior Executive","p":[4,0,4,5,5,3,1,4,5,0,1,1,1,4,2,2,0,5,1,3,0,3,3,0]},{"id":"P-023","g":"ops","gender":"Female","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Assistant Manager","p":[0,0,3,5,5,3,5,3,5,3,0,4,4,1,2,1,0,5,2,2,5,4,1,2]},{"id":"P-024","g":"ops","gender":"Female","gen":"Millennials","dept":"Management","des":"Senior Executive","p":[3,1,3,5,3,5,2,2,5,2,2,3,2,3,2,1,3,4,0,1,3,4,3,4]},{"id":"P-025","g":"ops","gender":"Male","gen":"Millennials","dept":"Management","des":"Manager","p":[5,1,3,1,5,2,4,1,5,2,5,2,4,4,0,2,0,3,4,3,0,0,3,5]},{"id":"P-026","g":"ops","gender":"Female","gen":"Gen Z","dept":"Management","des":"Assistant Manager","p":[2,1,3,5,3,3,0,5,0,3,2,3,4,5,3,3,0,3,1,0,0,5,2,3]},{"id":"P-027","g":"ops","gender":"Female","gen":"Not recorded","dept":"Management","des":"Manager","p":[0,2,2,1,0,0,3,2,4,3,2,4,1,1,5,5,2,2,1,4,4,5,1,1]},{"id":"P-028","g":"ops","gender":"Male","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Assistant Manager","p":[1,0,5,0,4,1,2,5,2,0,2,0,0,4,5,1,1,4,4,0,3,2,2,5]},{"id":"P-029","g":"ops","gender":"Male","gen":"Millennials","dept":"Management","des":"Assistant Manager","p":[1,1,5,2,5,0,1,1,5,1,2,5,3,3,2,3,0,5,2,1,5,3,1,3]},{"id":"P-030","g":"ops","gender":"Male","gen":"Gen Z","dept":"Management","des":"Senior Executive","p":[1,3,4,1,0,2,3,2,5,1,4,3,4,1,4,1,0,5,3,3,4,5,4,3]},{"id":"P-031","g":"ops","gender":"Male","gen":"Gen Z","dept":"Management","des":"Senior Executive","p":[1,0,4,4,1,4,1,1,3,1,4,5,5,2,2,4,2,2,2,2,1,3,0,3]},{"id":"P-032","g":"emp","gender":"Male","gen":"Gen Z","dept":"Customer Service","des":"Executive","p":[3,5,5,2,5,0,0,3,3,2,4,0,0,2,2,4,0,5,4,5,5,3,2,1]},{"id":"P-033","g":"emp","gender":"Female","gen":"Millennials","dept":"Customer Service","des":"Assistant","p":[2,3,4,5,5,3,3,2,3,5,0,0,3,1,3,4,1,5,0,2,4,5,2,0]},{"id":"P-034","g":"emp","gender":"Male","gen":"Not recorded","dept":"Technology","des":"Senior Assistant","p":[3,0,2,5,5,2,1,0,3,5,1,3,3,0,1,0,5,4,0,1,1,5,2,0]},{"id":"P-035","g":"emp","gender":"Female","gen":"Millennials","dept":"Technology","des":"Assistant","p":[4,5,1,4,3,4,3,2,4,1,5,4,1,5,3,2,0,1,4,2,1,2,1,0]},{"id":"P-036","g":"emp","gender":"Female","gen":"Gen Z","dept":"Sales","des":"Executive","p":[5,1,0,4,1,0,1,3,2,2,2,2,2,5,1,4,0,5,0,3,0,5,5,3]},{"id":"P-037","g":"emp","gender":"Male","gen":"Gen Z","dept":"Sales","des":"Other (fewer than 5 people)","p":[4,0,3,5,5,5,3,5,2,4,4,3,3,4,5,0,2,3,5,4,1,3,5,1]},{"id":"P-038","g":"emp","gender":"Male","gen":"Gen Z","dept":"Operations","des":"Senior Assistant","p":[2,0,1,5,1,0,1,1,1,3,3,4,0,4,0,2,3,5,2,4,2,0,4,3]},{"id":"P-039","g":"emp","gender":"Female","gen":"Millennials","dept":"Operations","des":"Junior Executive","p":[5,0,5,5,5,0,1,0,1,2,3,3,2,1,2,5,0,0,4,2,1,5,3,3]},{"id":"P-040","g":"emp","gender":"Male","gen":"Millennials","dept":"Customer Service","des":"Executive","p":[5,5,2,5,0,3,4,0,1,1,3,5,2,4,1,2,3,5,2,1,3,5,2,3]},{"id":"P-041","g":"emp","gender":"Male","gen":"Millennials","dept":"Finance","des":"Executive","p":[4,5,3,5,5,2,4,3,3,5,4,2,4,3,0,4,1,3,1,2,3,5,0,2]},{"id":"P-042","g":"emp","gender":"Female","gen":"Millennials","dept":"Sales","des":"Executive","p":[3,0,4,0,5,5,3,4,2,1,5,1,5,3,4,3,0,2,3,0,0,3,2,1]},{"id":"P-043","g":"emp","gender":"Female","gen":"Gen X","dept":"Sales","des":"Senior Executive","p":[3,0,2,3,3,4,0,2,0,1,1,5,3,2,4,5,0,5,2,2,3,4,2,3]},{"id":"P-044","g":"emp","gender":"Female","gen":"Gen X","dept":"Other (fewer than 5 people)","des":"Assistant","p":[1,0,1,3,5,5,5,3,0,3,3,4,0,4,4,4,0,5,0,5,4,0,5,1]},{"id":"P-045","g":"emp","gender":"Female","gen":"Millennials","dept":"Customer Service","des":"Senior Assistant","p":[3,0,4,2,1,3,3,3,3,4,5,1,3,1,4,1,0,5,2,4,5,4,3,2]},{"id":"P-046","g":"emp","gender":"Female","gen":"Millennials","dept":"Operations","des":"Assistant","p":[3,2,1,5,5,3,5,0,5,2,3,4,1,5,5,2,0,5,3,2,3,4,2,0]},{"id":"P-047","g":"emp","gender":"Male","gen":"Millennials","dept":"Logistics","des":"Executive","p":[2,5,5,1,2,0,4,3,1,1,0,3,1,4,0,1,2,3,3,3,2,2,2,3]},{"id":"P-048","g":"emp","gender":"Female","gen":"Millennials","dept":"Finance","des":"Senior Assistant","p":[5,1,0,4,2,0,0,2,5,5,3,0,3,5,3,2,0,1,5,2,1,1,1,5]},{"id":"P-049","g":"emp","gender":"Male","gen":"Gen Z","dept":"Other (fewer than 5 people)","des":"Executive","p":[5,4,2,5,3,5,4,3,5,4,1,3,2,2,4,2,1,5,4,2,3,3,5,0]},{"id":"P-050","g":"emp","gender":"Male","gen":"Millennials","dept":"Human Resources","des":"Executive","p":[4,4,0,5,5,1,1,2,1,2,3,4,4,2,0,2,0,0,1,2,5,5,4,0]},{"id":"P-051","g":"emp","gender":"Female","gen":"Millennials","dept":"Human Resources","des":"Senior Assistant","p":[4,0,3,5,4,2,1,4,5,2,0,1,3,5,4,0,0,3,0,2,3,2,2,5]},{"id":"P-052","g":"emp","gender":"Female","gen":"Millennials","dept":"Customer Service","des":"Executive","p":[5,0,1,0,0,2,1,0,2,5,2,4,5,3,5,4,0,3,4,3,2,4,5,2]},{"id":"P-053","g":"emp","gender":"Female","gen":"Millennials","dept":"Sales","des":"Other (fewer than 5 people)","p":[3,1,4,2,5,0,1,3,3,2,4,3,1,4,5,2,2,4,4,3,2,1,5,0]},{"id":"P-054","g":"emp","gender":"Male","gen":"Gen Z","dept":"Logistics","des":"Executive","p":[1,1,4,2,2,0,2,0,3,0,4,2,3,0,3,1,0,1,4,2,2,0,1,1]},{"id":"P-055","g":"emp","gender":"Female","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Senior Assistant","p":[5,4,4,0,2,0,5,2,5,0,3,4,3,1,5,3,3,3,2,2,3,1,4,4]},{"id":"P-056","g":"emp","gender":"Female","gen":"Millennials","dept":"Customer Service","des":"Senior Assistant","p":[3,0,4,5,3,0,1,2,2,2,4,1,3,2,3,0,1,5,1,5,3,4,4,3]},{"id":"P-057","g":"emp","gender":"Female","gen":"Millennials","dept":"Sales","des":"Senior Assistant","p":[3,0,3,0,5,0,2,1,4,0,3,3,2,3,5,1,5,3,4,2,1,3,5,3]},{"id":"P-058","g":"emp","gender":"Male","gen":"Not recorded","dept":"Operations","des":"Assistant","p":[3,4,3,2,5,1,4,1,1,2,5,3,1,4,3,4,3,3,2,2,0,1,0,2]},{"id":"P-059","g":"emp","gender":"Female","gen":"Gen Z","dept":"Finance","des":"Executive","p":[1,0,5,1,4,2,3,2,3,4,3,0,1,5,1,2,4,5,5,1,0,2,3,5]},{"id":"P-060","g":"emp","gender":"Female","gen":"Gen Z","dept":"Finance","des":"Assistant","p":[3,0,2,0,0,1,1,3,0,5,2,4,2,0,2,1,1,5,1,0,3,4,0,0]},{"id":"P-061","g":"emp","gender":"Female","gen":"Gen X","dept":"Technology","des":"Assistant","p":[0,2,2,4,1,0,2,2,1,4,5,3,2,2,2,5,2,4,3,3,0,2,1,4]},{"id":"P-062","g":"emp","gender":"Male","gen":"Gen X","dept":"Marketing","des":"Executive","p":[5,0,3,3,5,5,2,4,5,4,1,3,5,2,2,0,4,4,4,2,0,3,5,0]},{"id":"P-063","g":"emp","gender":"Male","gen":"Millennials","dept":"Marketing","des":"Assistant","p":[3,0,3,5,1,0,4,4,3,3,3,4,5,3,0,5,3,0,1,0,3,4,0,3]},{"id":"P-064","g":"emp","gender":"Male","gen":"Gen Z","dept":"Logistics","des":"Assistant","p":[3,2,3,0,0,3,0,2,5,5,5,1,4,2,2,0,1,3,3,2,3,4,5,2]},{"id":"P-065","g":"emp","gender":"Male","gen":"Gen Z","dept":"Customer Service","des":"Assistant","p":[1,3,3,3,3,2,0,0,5,0,5,0,2,4,3,0,3,2,3,3,3,2,0,3]},{"id":"P-066","g":"emp","gender":"Female","gen":"Millennials","dept":"Logistics","des":"Senior Assistant","p":[4,0,0,2,3,1,1,5,3,3,3,3,4,4,4,2,2,5,0,5,2,1,0,2]},{"id":"P-067","g":"emp","gender":"Female","gen":"Gen Z","dept":"Other (fewer than 5 people)","des":"Assistant","p":[2,0,0,1,5,3,1,3,4,2,5,3,1,4,3,1,4,2,3,1,2,1,5,3]},{"id":"P-068","g":"emp","gender":"Female","gen":"Gen Z","dept":"Marketing","des":"Assistant","p":[3,0,1,2,5,1,1,0,1,2,0,5,2,2,0,2,4,5,4,2,0,0,2,3]},{"id":"P-069","g":"emp","gender":"Male","gen":"Millennials","dept":"Logistics","des":"Assistant","p":[3,2,2,2,5,5,4,3,0,2,2,2,0,4,0,0,4,4,3,2,2,4,2,0]},{"id":"P-070","g":"emp","gender":"Male","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Executive","p":[3,0,0,4,5,1,3,3,3,2,3,5,2,3,0,0,4,4,1,0,1,1,5,2]},{"id":"P-071","g":"emp","gender":"Female","gen":"Gen Z","dept":"Finance","des":"Junior Executive","p":[5,5,3,5,5,4,1,1,3,2,0,3,3,1,2,3,3,4,5,0,0,4,2,4]},{"id":"P-072","g":"emp","gender":"Male","gen":"Millennials","dept":"Sales","des":"Executive","p":[3,1,3,3,1,2,4,5,2,5,3,0,2,1,0,1,5,0,1,1,0,2,3,2]},{"id":"P-073","g":"emp","gender":"Female","gen":"Gen Z","dept":"Sales","des":"Other (fewer than 5 people)","p":[4,5,5,4,0,0,1,0,0,5,5,2,5,4,2,4,1,2,3,4,3,5,0,5]},{"id":"P-074","g":"emp","gender":"Female","gen":"Gen Z","dept":"Logistics","des":"Senior Executive","p":[1,4,1,0,5,3,0,2,3,3,0,1,2,4,4,0,0,5,3,5,2,5,4,2]},{"id":"P-075","g":"emp","gender":"Male","gen":"Gen X","dept":"Customer Service","des":"Executive","p":[1,3,4,1,5,2,2,2,2,2,1,4,0,5,0,5,5,0,3,2,3,0,2,2]},{"id":"P-076","g":"emp","gender":"Male","gen":"Millennials","dept":"Sales","des":"Assistant","p":[5,0,2,3,4,0,2,1,0,4,3,2,5,0,5,4,0,5,4,2,3,1,2,1]},{"id":"P-077","g":"emp","gender":"Female","gen":"Gen X","dept":"Finance","des":"Executive","p":[1,0,5,0,1,4,1,3,3,2,3,1,2,0,0,4,1,5,0,0,1,1,5,2]},{"id":"P-078","g":"emp","gender":"Female","gen":"Millennials","dept":"Logistics","des":"Junior Executive","p":[2,1,3,0,0,0,3,0,1,1,3,5,2,4,5,4,1,5,1,3,3,4,4,2]},{"id":"P-079","g":"emp","gender":"Male","gen":"Millennials","dept":"Finance","des":"Assistant","p":[3,2,3,5,4,4,2,2,5,2,3,3,2,4,3,4,3,3,5,2,3,4,3,5]},{"id":"P-080","g":"emp","gender":"Male","gen":"Millennials","dept":"Finance","des":"Assistant","p":[0,3,1,5,1,3,1,3,0,5,3,1,4,5,2,2,2,3,3,2,2,3,2,3]},{"id":"P-081","g":"emp","gender":"Male","gen":"Gen Z","dept":"Logistics","des":"Senior Executive","p":[3,2,1,5,2,0,5,3,5,2,0,1,3,0,1,0,4,4,4,4,3,4,4,0]},{"id":"P-082","g":"emp","gender":"Female","gen":"Gen Z","dept":"Sales","des":"Other (fewer than 5 people)","p":[3,3,5,0,5,1,1,2,4,4,1,3,2,0,0,3,0,5,5,5,1,0,2,5]},{"id":"P-083","g":"emp","gender":"Female","gen":"Millennials","dept":"Finance","des":"Assistant","p":[1,0,2,1,2,4,2,4,3,3,3,2,5,4,3,4,2,1,1,0,5,3,3,4]},{"id":"P-084","g":"emp","gender":"Female","gen":"Gen X","dept":"Human Resources","des":"Assistant","p":[1,0,0,0,4,1,1,5,0,3,5,2,2,5,2,0,5,5,0,1,0,3,4,5]},{"id":"P-085","g":"emp","gender":"Male","gen":"Gen Z","dept":"Other (fewer than 5 people)","des":"Executive","p":[1,1,5,2,5,0,5,2,1,1,3,2,4,4,4,2,4,1,1,2,5,1,0,4]},{"id":"P-086","g":"emp","gender":"Female","gen":"Millennials","dept":"Technology","des":"Executive","p":[0,2,5,5,3,0,3,2,2,2,3,1,0,0,5,0,2,1,1,1,0,5,2,0]},{"id":"P-087","g":"emp","gender":"Female","gen":"Gen Z","dept":"Other (fewer than 5 people)","des":"Assistant","p":[0,5,2,5,5,5,2,2,5,2,2,1,0,2,2,2,2,4,3,4,2,4,3,4]},{"id":"P-088","g":"emp","gender":"Male","gen":"Gen X","dept":"Human Resources","des":"Other (fewer than 5 people)","p":[3,0,3,0,5,0,1,0,0,2,3,0,4,3,0,3,3,5,1,1,0,1,3,2]},{"id":"P-089","g":"emp","gender":"Male","gen":"Gen Z","dept":"Other (fewer than 5 people)","des":"Senior Executive","p":[0,0,0,2,5,0,3,5,4,2,2,4,5,4,1,2,1,5,3,2,1,4,4,5]},{"id":"P-090","g":"emp","gender":"Male","gen":"Gen X","dept":"Technology","des":"Junior Executive","p":[0,0,3,2,0,4,2,0,3,2,2,3,4,5,2,1,0,0,1,0,5,2,1,2]},{"id":"P-091","g":"emp","gender":"Female","gen":"Gen Z","dept":"Operations","des":"Senior Executive","p":[3,1,3,2,2,5,1,5,0,2,3,0,1,0,4,3,0,5,5,2,3,1,3,5]},{"id":"P-092","g":"emp","gender":"Female","gen":"Millennials","dept":"Logistics","des":"Junior Executive","p":[3,0,0,3,0,3,1,3,3,2,3,3,3,0,2,2,4,3,1,1,1,4,3,3]},{"id":"P-093","g":"emp","gender":"Male","gen":"Millennials","dept":"Marketing","des":"Executive","p":[3,3,0,1,0,5,5,3,3,2,4,4,4,3,2,0,2,4,1,1,3,4,4,1]},{"id":"P-094","g":"emp","gender":"Female","gen":"Millennials","dept":"Marketing","des":"Executive","p":[3,3,0,5,5,1,4,2,3,0,1,0,3,1,4,1,0,5,2,4,2,2,2,5]},{"id":"P-095","g":"emp","gender":"Male","gen":"Not recorded","dept":"Other (fewer than 5 people)","des":"Senior Assistant","p":[5,1,1,5,0,0,0,0,3,4,2,2,2,3,3,5,1,4,2,5,5,3,5,2]},{"id":"P-096","g":"emp","gender":"Male","gen":"Millennials","dept":"Customer Service","des":"Executive","p":[3,0,4,2,5,4,1,5,2,2,1,3,2,4,5,1,5,0,3,1,0,4,4,1]},{"id":"P-097","g":"emp","gender":"Female","gen":"Millennials","dept":"Logistics","des":"Assistant","p":[0,2,3,2,2,5,2,2,1,2,0,3,2,1,1,0,0,5,5,4,1,0,2,2]},{"id":"P-098","g":"emp","gender":"Male","gen":"Millennials","dept":"Technology","des":"Assistant","p":[1,0,5,5,4,0,4,0,1,2,4,5,3,4,4,5,0,1,0,1,5,3,2,1]},{"id":"P-099","g":"emp","gender":"Female","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Senior Executive","p":[5,0,3,4,5,2,1,2,1,5,3,4,4,5,0,4,0,2,3,2,4,2,0,3]},{"id":"P-100","g":"emp","gender":"Male","gen":"Gen Z","dept":"Operations","des":"Junior Executive","p":[3,0,3,0,0,0,1,5,5,0,2,4,3,1,2,4,5,4,2,4,4,0,2,1]},{"id":"P-101","g":"emp","gender":"Female","gen":"Not recorded","dept":"Operations","des":"Senior Executive","p":[3,1,3,3,1,0,0,5,1,0,0,0,5,0,4,4,2,0,0,1,3,4,2,5]},{"id":"P-102","g":"emp","gender":"Female","gen":"Not recorded","dept":"Finance","des":"Senior Assistant","p":[2,0,1,3,2,0,3,0,0,4,2,0,4,4,2,2,0,2,1,0,3,2,2,2]},{"id":"P-103","g":"emp","gender":"Male","gen":"Gen Z","dept":"Human Resources","des":"Senior Assistant","p":[5,0,0,4,5,0,1,2,0,2,5,5,2,4,2,0,1,2,1,0,5,4,0,4]},{"id":"P-104","g":"emp","gender":"Female","gen":"Gen X","dept":"Operations","des":"Executive","p":[3,5,5,3,2,5,4,2,3,0,3,1,1,0,2,1,1,0,2,2,5,4,2,2]},{"id":"P-105","g":"emp","gender":"Male","gen":"Millennials","dept":"Operations","des":"Executive","p":[1,1,3,5,5,4,1,3,1,5,3,0,2,4,1,1,1,1,0,2,2,0,2,3]},{"id":"P-106","g":"emp","gender":"Male","gen":"Not recorded","dept":"Logistics","des":"Senior Assistant","p":[3,3,5,5,3,1,5,5,0,0,2,3,2,3,4,5,2,5,4,4,2,4,0,3]},{"id":"P-107","g":"emp","gender":"Female","gen":"Millennials","dept":"Marketing","des":"Assistant","p":[4,5,5,5,3,1,3,2,4,1,5,0,5,4,2,4,0,4,1,1,2,2,2,1]},{"id":"P-108","g":"emp","gender":"Male","gen":"Millennials","dept":"Operations","des":"Assistant","p":[5,1,2,5,5,0,3,2,0,0,3,3,2,3,2,4,4,4,4,1,2,1,0,2]},{"id":"P-109","g":"emp","gender":"Male","gen":"Millennials","dept":"Customer Service","des":"Executive","p":[3,4,3,5,0,2,1,1,3,1,3,4,2,2,4,4,0,2,1,5,1,5,3,2]},{"id":"P-110","g":"emp","gender":"Male","gen":"Gen Z","dept":"Other (fewer than 5 people)","des":"Assistant","p":[2,4,4,5,1,5,1,2,5,3,1,1,1,4,3,0,2,5,4,4,0,4,4,1]},{"id":"P-111","g":"emp","gender":"Female","gen":"Gen Z","dept":"Other (fewer than 5 people)","des":"Senior Assistant","p":[3,0,4,2,3,0,0,0,1,1,3,3,4,3,2,4,2,4,5,2,1,1,2,4]},{"id":"P-112","g":"emp","gender":"Female","gen":"Gen Z","dept":"Other (fewer than 5 people)","des":"Executive","p":[2,4,0,5,1,0,3,5,3,4,0,4,0,5,4,5,1,0,0,3,5,5,5,0]},{"id":"P-113","g":"emp","gender":"Male","gen":"Gen Z","dept":"Technology","des":"Executive","p":[5,2,3,1,3,0,0,0,2,1,1,1,4,4,0,2,0,3,1,3,3,1,2,3]},{"id":"P-114","g":"emp","gender":"Female","gen":"Millennials","dept":"Operations","des":"Executive","p":[5,0,3,0,3,0,1,4,4,4,5,0,3,4,1,0,0,3,3,2,1,5,1,3]},{"id":"P-115","g":"emp","gender":"Female","gen":"Millennials","dept":"Human Resources","des":"Executive","p":[3,4,3,5,3,5,2,4,3,2,3,3,0,0,0,5,0,2,4,4,2,5,4,4]},{"id":"P-116","g":"emp","gender":"Female","gen":"Gen Z","dept":"Other (fewer than 5 people)","des":"Executive","p":[0,1,5,2,5,1,5,5,0,4,1,3,4,1,0,5,5,5,5,5,2,3,5,0]},{"id":"P-117","g":"emp","gender":"Female","gen":"Millennials","dept":"Sales","des":"Executive","p":[3,3,4,0,0,4,5,3,1,4,2,3,4,0,2,4,0,0,5,4,3,5,5,0]},{"id":"P-118","g":"emp","gender":"Female","gen":"Gen Z","dept":"Finance","des":"Assistant","p":[2,0,3,3,0,1,1,2,1,2,2,0,2,2,3,3,4,5,2,2,2,0,5,0]},{"id":"P-119","g":"emp","gender":"Female","gen":"Millennials","dept":"Sales","des":"Senior Executive","p":[3,4,3,3,5,0,1,2,3,1,3,4,0,5,2,3,0,1,1,1,0,5,3,5]},{"id":"P-120","g":"emp","gender":"Male","gen":"Millennials","dept":"Sales","des":"Assistant","p":[3,5,3,5,5,0,3,2,1,5,4,5,2,0,1,2,0,4,2,2,0,4,2,0]},{"id":"P-121","g":"emp","gender":"Male","gen":"Millennials","dept":"Logistics","des":"Senior Executive","p":[3,0,0,5,5,2,1,4,2,3,1,4,2,5,3,2,0,5,0,2,1,0,2,5]},{"id":"P-122","g":"emp","gender":"Male","gen":"Millennials","dept":"Sales","des":"Senior Executive","p":[3,1,2,5,4,4,5,4,3,3,1,1,3,1,2,2,3,1,5,1,0,2,3,3]},{"id":"P-123","g":"emp","gender":"Female","gen":"Millennials","dept":"Technology","des":"Executive","p":[5,4,0,4,2,5,1,2,4,2,4,1,4,0,5,0,0,5,1,4,1,5,2,0]},{"id":"P-124","g":"emp","gender":"Female","gen":"Gen Z","dept":"Sales","des":"Assistant","p":[4,0,3,0,5,4,4,5,0,2,2,3,0,0,2,4,3,5,1,5,5,4,1,3]},{"id":"P-125","g":"emp","gender":"Male","gen":"Millennials","dept":"Customer Service","des":"Senior Assistant","p":[4,0,3,5,5,5,1,3,4,3,3,1,0,4,2,0,2,2,3,2,5,0,4,1]},{"id":"P-126","g":"emp","gender":"Female","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Executive","p":[1,0,0,1,1,0,3,2,5,4,2,1,1,0,1,4,1,5,0,1,2,2,0,0]},{"id":"P-127","g":"emp","gender":"Male","gen":"Gen X","dept":"Finance","des":"Assistant","p":[3,2,1,5,4,1,1,4,4,2,5,2,2,3,5,4,5,4,1,2,1,0,4,3]},{"id":"P-128","g":"emp","gender":"Male","gen":"Millennials","dept":"Operations","des":"Assistant","p":[4,0,3,5,0,0,5,2,3,1,3,3,4,4,5,3,0,3,4,5,2,2,4,3]},{"id":"P-129","g":"emp","gender":"Female","gen":"Gen Z","dept":"Other (fewer than 5 people)","des":"Senior Executive","p":[5,0,4,5,0,5,2,0,3,0,2,3,5,4,2,5,3,5,5,2,0,4,3,1]},{"id":"P-130","g":"emp","gender":"Female","gen":"Gen Z","dept":"Customer Service","des":"Executive","p":[3,0,3,0,5,1,5,0,4,2,2,3,1,0,5,0,2,2,3,1,0,4,2,2]},{"id":"P-131","g":"emp","gender":"Female","gen":"Millennials","dept":"Human Resources","des":"Senior Executive","p":[0,1,5,5,1,0,5,0,3,5,5,5,2,3,5,4,5,5,0,3,3,2,0,2]},{"id":"P-132","g":"emp","gender":"Male","gen":"Millennials","dept":"Finance","des":"Executive","p":[4,1,0,1,5,2,1,5,3,3,3,3,5,4,3,2,5,3,3,1,3,4,4,0]},{"id":"P-133","g":"emp","gender":"Female","gen":"Gen Z","dept":"Marketing","des":"Senior Executive","p":[3,4,0,5,5,3,4,3,1,5,4,5,0,1,4,4,0,4,5,5,0,0,0,2]},{"id":"P-134","g":"emp","gender":"Male","gen":"Millennials","dept":"Finance","des":"Other (fewer than 5 people)","p":[5,2,3,3,2,4,1,2,0,0,4,4,1,0,3,4,2,3,3,4,2,1,1,4]},{"id":"P-135","g":"emp","gender":"Male","gen":"Millennials","dept":"Technology","des":"Senior Assistant","p":[1,0,4,5,5,0,2,2,3,3,4,5,5,1,3,3,3,0,4,4,2,4,2,2]},{"id":"P-136","g":"emp","gender":"Female","gen":"Gen Z","dept":"Finance","des":"Assistant","p":[2,0,3,3,3,1,2,2,3,1,2,5,4,0,0,1,4,0,5,5,4,0,5,3]},{"id":"P-137","g":"emp","gender":"Female","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Senior Assistant","p":[3,3,4,2,5,1,1,1,5,0,1,2,3,3,4,3,0,5,1,2,5,2,0,0]},{"id":"P-138","g":"emp","gender":"Female","gen":"Not recorded","dept":"Sales","des":"Senior Assistant","p":[1,0,0,3,1,3,4,4,3,4,4,1,0,1,4,1,5,3,2,0,3,4,3,4]},{"id":"P-139","g":"emp","gender":"Female","gen":"Gen X","dept":"Customer Service","des":"Executive","p":[3,2,5,0,5,0,4,2,3,4,3,2,3,2,4,4,4,5,3,4,3,1,4,1]},{"id":"P-140","g":"emp","gender":"Female","gen":"Gen Z","dept":"Logistics","des":"Executive","p":[1,0,2,2,5,2,1,4,2,2,2,1,2,3,0,2,1,2,1,4,1,1,0,5]},{"id":"P-141","g":"emp","gender":"Female","gen":"Millennials","dept":"Marketing","des":"Senior Assistant","p":[4,0,5,1,5,4,2,0,2,2,3,3,2,5,5,5,3,3,0,3,2,5,1,0]},{"id":"P-142","g":"emp","gender":"Female","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Executive","p":[3,2,2,3,1,2,1,2,3,2,2,4,2,4,5,1,2,0,1,5,3,0,2,5]},{"id":"P-143","g":"emp","gender":"Male","gen":"Millennials","dept":"Finance","des":"Senior Assistant","p":[2,0,1,5,1,0,0,2,0,2,1,2,2,2,2,4,0,5,1,2,5,1,3,0]},{"id":"P-144","g":"emp","gender":"Female","gen":"Millennials","dept":"Operations","des":"Other (fewer than 5 people)","p":[1,0,3,3,4,0,2,2,2,2,0,5,2,4,2,4,0,5,2,5,2,4,1,0]},{"id":"P-145","g":"emp","gender":"Male","gen":"Millennials","dept":"Sales","des":"Assistant","p":[2,2,3,5,4,1,3,1,3,5,2,0,2,3,4,1,2,4,1,4,4,3,2,2]},{"id":"P-146","g":"emp","gender":"Female","gen":"Millennials","dept":"Sales","des":"Senior Assistant","p":[3,0,0,5,0,0,2,1,0,2,1,2,0,4,2,3,3,0,0,0,4,3,2,0]},{"id":"P-147","g":"emp","gender":"Male","gen":"Millennials","dept":"Marketing","des":"Assistant","p":[1,0,3,0,5,0,4,0,5,4,2,3,0,3,2,5,0,5,1,2,4,4,3,4]},{"id":"P-148","g":"emp","gender":"Female","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Executive","p":[1,2,4,5,5,0,3,5,1,0,1,2,2,4,2,0,0,5,5,2,5,1,0,5]},{"id":"P-149","g":"emp","gender":"Female","gen":"Millennials","dept":"Customer Service","des":"Executive","p":[2,5,1,3,5,1,3,1,0,1,1,5,4,0,0,4,3,5,2,2,1,3,0,0]},{"id":"P-150","g":"emp","gender":"Female","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Assistant","p":[4,4,3,5,3,4,0,5,1,0,5,1,3,2,2,3,0,0,3,5,2,5,0,2]},{"id":"P-151","g":"emp","gender":"Male","gen":"Gen Z","dept":"Finance","des":"Senior Executive","p":[1,5,5,0,0,4,5,2,3,2,4,1,0,4,2,1,2,5,1,0,3,4,5,1]},{"id":"P-152","g":"emp","gender":"Female","gen":"Millennials","dept":"Finance","des":"Senior Executive","p":[3,3,0,0,2,0,1,4,1,2,1,0,1,4,4,4,4,1,5,2,3,1,3,4]},{"id":"P-153","g":"emp","gender":"Male","gen":"Millennials","dept":"Finance","des":"Assistant","p":[1,4,4,5,5,5,5,1,1,5,0,3,3,3,3,1,0,4,3,2,1,2,2,4]},{"id":"P-154","g":"emp","gender":"Male","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Senior Assistant","p":[3,3,4,2,5,4,4,4,3,0,3,3,0,5,5,4,2,5,2,1,5,0,5,5]},{"id":"P-155","g":"emp","gender":"Female","gen":"Gen Z","dept":"Other (fewer than 5 people)","des":"Senior Assistant","p":[4,5,3,0,3,0,4,3,2,4,2,3,2,1,1,2,1,1,3,0,5,2,0,3]},{"id":"P-156","g":"emp","gender":"Female","gen":"Not recorded","dept":"Finance","des":"Senior Assistant","p":[5,0,2,5,5,2,4,1,3,0,3,4,5,3,0,1,0,5,0,5,5,2,2,3]},{"id":"P-157","g":"emp","gender":"Female","gen":"Millennials","dept":"Finance","des":"Senior Assistant","p":[3,0,0,4,2,1,1,2,0,5,0,1,1,4,2,5,0,0,2,0,2,4,3,4]},{"id":"P-158","g":"emp","gender":"Male","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Assistant","p":[4,4,3,5,5,1,4,5,4,0,3,1,2,5,0,2,5,5,2,0,0,0,4,0]},{"id":"P-159","g":"emp","gender":"Female","gen":"Millennials","dept":"Sales","des":"Assistant","p":[1,5,5,0,4,5,0,2,4,5,0,0,3,0,1,3,0,5,0,2,5,4,5,4]},{"id":"P-160","g":"emp","gender":"Female","gen":"Gen Z","dept":"Technology","des":"Other (fewer than 5 people)","p":[3,0,5,0,2,0,1,0,5,3,2,5,5,0,5,2,0,5,1,5,0,0,0,5]},{"id":"P-161","g":"emp","gender":"Female","gen":"Millennials","dept":"Technology","des":"Senior Assistant","p":[3,1,0,4,3,4,5,4,4,0,3,3,1,0,2,5,3,5,1,2,2,4,2,1]},{"id":"P-162","g":"emp","gender":"Female","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Senior Executive","p":[0,0,0,4,2,1,1,3,4,5,3,4,4,5,1,3,4,4,4,1,2,2,3,2]},{"id":"P-163","g":"emp","gender":"Female","gen":"Gen Z","dept":"Customer Service","des":"Junior Executive","p":[1,0,3,0,1,3,3,3,3,1,2,2,2,0,2,4,0,1,2,3,5,2,2,5]},{"id":"P-164","g":"emp","gender":"Female","gen":"Millennials","dept":"Customer Service","des":"Assistant","p":[4,3,1,0,1,2,1,4,0,2,3,5,4,2,1,5,3,1,2,2,2,3,5,2]},{"id":"P-165","g":"emp","gender":"Female","gen":"Gen Z","dept":"Finance","des":"Assistant","p":[5,1,1,3,1,5,1,3,0,3,2,2,3,0,5,5,0,5,1,4,2,4,5,1]},{"id":"P-166","g":"emp","gender":"Female","gen":"Gen Z","dept":"Operations","des":"Assistant","p":[2,5,5,3,5,1,2,1,1,2,1,0,4,3,1,2,3,1,4,1,3,0,2,0]},{"id":"P-167","g":"emp","gender":"Male","gen":"Gen Z","dept":"Marketing","des":"Senior Assistant","p":[3,0,0,4,5,0,5,5,1,3,0,0,3,0,0,0,2,3,3,1,3,4,4,3]},{"id":"P-168","g":"emp","gender":"Female","gen":"Millennials","dept":"Marketing","des":"Assistant","p":[3,1,0,5,5,0,3,5,3,4,3,4,5,3,3,5,1,5,2,1,3,4,4,3]},{"id":"P-169","g":"emp","gender":"Female","gen":"Gen X","dept":"Sales","des":"Assistant","p":[2,1,4,1,5,1,1,4,3,5,4,3,2,5,0,3,3,3,3,2,4,4,2,2]},{"id":"P-170","g":"emp","gender":"Female","gen":"Gen X","dept":"Operations","des":"Junior Executive","p":[5,1,5,5,2,5,1,5,0,1,3,5,5,2,2,5,3,5,4,4,3,4,2,1]},{"id":"P-171","g":"emp","gender":"Female","gen":"Millennials","dept":"Sales","des":"Senior Assistant","p":[3,4,3,5,4,0,1,1,3,2,5,4,0,1,5,4,1,5,4,1,5,4,5,1]},{"id":"P-172","g":"emp","gender":"Female","gen":"Not recorded","dept":"Logistics","des":"Senior Assistant","p":[1,0,4,2,5,4,4,4,5,0,4,3,5,3,0,4,0,0,1,2,3,1,2,2]},{"id":"P-173","g":"emp","gender":"Male","gen":"Millennials","dept":"Operations","des":"Executive","p":[5,5,4,5,0,1,2,0,5,2,3,1,2,2,2,5,2,1,1,5,3,2,2,3]},{"id":"P-174","g":"emp","gender":"Male","gen":"Millennials","dept":"Technology","des":"Other (fewer than 5 people)","p":[4,2,5,0,0,5,3,2,3,3,0,3,1,1,1,3,1,1,3,1,3,4,5,0]},{"id":"P-175","g":"emp","gender":"Male","gen":"Millennials","dept":"Marketing","des":"Executive","p":[3,4,4,5,2,1,4,2,0,5,1,5,2,4,1,2,3,3,5,4,4,4,4,3]},{"id":"P-176","g":"emp","gender":"Male","gen":"Millennials","dept":"Sales","des":"Executive","p":[5,4,4,4,4,0,4,4,0,2,4,4,1,1,5,5,3,0,4,3,4,1,3,2]},{"id":"P-177","g":"emp","gender":"Male","gen":"Millennials","dept":"Operations","des":"Assistant","p":[3,1,4,5,5,4,1,2,3,0,3,3,4,1,4,4,3,2,2,3,1,0,0,5]},{"id":"P-178","g":"emp","gender":"Female","gen":"Millennials","dept":"Sales","des":"Executive","p":[2,2,3,4,1,5,1,0,4,5,5,3,5,3,2,5,4,2,4,3,4,1,4,0]},{"id":"P-179","g":"emp","gender":"Male","gen":"Gen Z","dept":"Technology","des":"Executive","p":[1,1,0,5,4,2,4,4,0,4,3,5,0,5,0,5,2,3,0,0,3,0,0,3]},{"id":"P-180","g":"emp","gender":"Female","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Senior Assistant","p":[1,3,2,5,0,0,0,0,1,4,0,3,2,2,1,1,0,5,5,0,2,2,0,4]},{"id":"P-181","g":"emp","gender":"Male","gen":"Millennials","dept":"Technology","des":"Assistant","p":[3,0,0,5,5,0,1,3,5,4,3,0,0,2,2,4,2,2,0,3,5,0,1,3]},{"id":"P-182","g":"emp","gender":"Female","gen":"Gen Z","dept":"Sales","des":"Senior Assistant","p":[3,3,2,3,5,0,1,1,0,5,4,5,2,5,5,1,0,5,3,4,2,4,5,2]},{"id":"P-183","g":"emp","gender":"Male","gen":"Gen Z","dept":"Customer Service","des":"Senior Assistant","p":[3,0,3,1,4,1,5,2,0,1,1,4,1,5,2,2,5,0,4,2,3,1,1,2]},{"id":"P-184","g":"emp","gender":"Male","gen":"Millennials","dept":"Customer Service","des":"Assistant","p":[3,4,3,4,5,3,5,4,1,2,4,0,1,1,0,1,0,5,4,2,2,3,0,1]},{"id":"P-185","g":"emp","gender":"Female","gen":"Gen Z","dept":"Customer Service","des":"Executive","p":[4,1,3,1,1,5,2,0,1,3,2,3,2,1,0,2,2,5,5,2,1,0,5,1]},{"id":"P-186","g":"emp","gender":"Female","gen":"Millennials","dept":"Other (fewer than 5 people)","des":"Senior Assistant","p":[2,1,4,4,3,5,0,4,1,5,3,1,4,3,1,4,3,5,4,1,2,5,3,5]},{"id":"P-187","g":"emp","gender":"Female","gen":"Gen X","dept":"Customer Service","des":"Assistant","p":[5,2,1,5,5,2,4,0,2,4,3,2,0,3,5,1,1,4,5,3,3,1,5,2]},{"id":"P-188","g":"emp","gender":"Female","gen":"Millennials","dept":"Operations","des":"Assistant","p":[0,0,5,2,3,0,3,2,4,5,3,3,3,3,5,3,3,3,4,2,0,1,2,0]}]};
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const P2 = v => v.toFixed(2) + '%';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const POOL = 'Other (fewer than 5 people)';
+const dn = (key, v) => v === POOL ? (key === 'dept' ? 'Other departments (pooled)' : key === 'des' ? 'Other levels (pooled)' : v) : v;
+
+const FDEF = [
+  { key: 'gender', label: 'Gender' },
+  { key: 'gen', label: 'Generation', order: ['Gen Z', 'Millennials', 'Gen X', 'Not recorded'] },
+  { key: 'des', label: 'Designation level', menu: true, noun: 'levels' },
+  { key: 'dept', label: 'Department', menu: true, noun: 'departments' }
+];
+const PAGES = ['overview', 'people', 'segments', 'insights', 'data'];
+const state = {
+  page: 'overview', sel: 'emp', series: { first: true, second: true }, mcview: 'chart', by: 'gender', combo: 'all',
+  open: null, q: { des: '', dept: '' },
+  f: { gender: new Set(), gen: new Set(), des: new Set(), dept: new Set() }
+};
+const pass = (p, except) => FDEF.every(d => d.key === except || !state.f[d.key].size || state.f[d.key].has(p[d.key]));
+const filtered = except => DATA.participants.filter(p => pass(p, except));
+const anyFilter = () => FDEF.some(d => state.f[d.key].size);
+const mis = parts => parts.length ? compute(DATA, parts).overall : null;
+
+function groupStats(parts) {
+  return GKEYS.map(g => {
+    const rows = parts.filter(p => p.g === g), hidden = rows.length < CIA_CONFIG.minN;
+    const c = compute(DATA, rows, g);
+    return { g, n: rows.length, hidden, mis: hidden ? null : c.overall, second: (!hidden && c.hasColl) ? c.collPct : null, valid: rows.length >= CIA_CONFIG.validN };
+  });
+}
+
+/* Plain reading of each group, used when no filter is applied */
+const REPORT_GROUP_READ = {
+  senior: 'Lowest group score; directional because N < 30.',
+  ops: 'Higher than Senior Leadership; directional because N < 30.',
+  emp: 'Highest group score; stronger descriptive conclusion because N >= 30.'
+};
+/* Findings for the made-up sample, written from its own numbers */
+const CONCLUSION = {
+  "intro": "These points summarise the main findings across the overall, group, single-filter and cross-section views. Conclusions are drawn only where a group has at least 30 people.",
+  "points": [
+    {
+      "t": "Overall misalignment is High at 43.97% (N=188). The strongest gap is in the Employee Sample, which records 45.78% (N=157).",
+      "page": "overview"
+    },
+    {
+      "t": "Employee experience is the main priority. Misalignment rises from Senior Leadership (25.46%) to Operational Staff (38.64%) and is highest among Employees (45.78%). The Senior and Operational results are directional because both groups have fewer than 30 people.",
+      "page": "overview"
+    },
+    {
+      "t": "Female and Male respondents are both in the High band. Female respondents record 43.75% (N=110) and Male respondents 44.28% (N=78), so the difference between them is small next to the overall gap.",
+      "page": "people",
+      "by": "gender"
+    },
+    {
+      "t": "Younger generations show the larger gap. Gen Z records 48.11% (N=53) and Millennials records 42.58% (N=100). Gen X (N=23) cannot support a wider conclusion.",
+      "page": "people",
+      "by": "gen"
+    },
+    {
+      "t": "Department findings are directional only. No department reaches 30 people, so department results should guide follow-up rather than conclusions.",
+      "page": "people",
+      "by": "dept"
+    },
+    {
+      "t": "Executive and Assistant are the priority designation levels. Executive records 49.63% (N=45) and Assistant records 44.47% (N=46), the highest of the levels with at least 30 people.",
+      "page": "people",
+      "by": "des"
+    },
+    {
+      "t": "Cross-sections show the same pattern. Female × Gen Z, Female × Millennials and Male × Millennials all show High misalignment with at least 30 people.",
+      "page": "segments"
+    }
+  ],
+  "message": "The sample organisation’s gap from its leadership benchmark is broad rather than limited to one group. Attention should go first to the everyday employee experience, younger employees and the Executive and Assistant levels."
+};
+
+/* ── small UI atoms (shape + word + colour, never colour alone) ── */
+const bandChip = v => { const b = bandOf(v); return '<span class="band ' + b.k + '"><i aria-hidden="true">' + b.glyph + '</i>' + b.label + '</span>'; };
+const validChip = n => {
+  const v = validOf(n);
+  if (v === 'valid') return '<span class="vchip ok" title="At least 30 respondents">N≥30 · reliable</span>';
+  if (v === 'directional') return '<span class="vchip dir" title="Fewer than 30 respondents: directional only">† directional</span>';
+  return '<span class="vchip hid">hidden · under 5</span>';
+};
+const meter = (v, tick) => {
+  const w = Math.max(0, Math.min(100, v));
+  return '<div class="meter" role="img" aria-label="' + P2(v) + ' on a 0 to 100 scale"><span class="seg lo"></span><span class="seg md"></span><span class="seg hi"></span><i class="mk" style="left:' + w + '%"></i></div>' + (tick === false ? '' : '<div class="meter-ticks"><span style="left:0">0</span><span style="left:20%">20</span><span style="left:40%">40</span><span style="left:100%">100</span></div>');
+};
+
+/* ── tooltip ── */
+const tipEl = () => $('#tip');
+function showTip(html, x, y) {
+  const t = tipEl(); t.innerHTML = html; t.hidden = false;
+  const w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 14)) + 'px';
+  t.style.top = Math.max(8, Math.min(innerHeight - h - 8, y + 14)) + 'px';
+}
+const hideTip = () => { const t = tipEl(); if (t) t.hidden = true; };
+
+/* ── toast + download (hosted viewer blocks anchor downloads → uses the downloads capability) ── */
+const TICON = { success: '✓', warning: '!', danger: '✕', info: 'i' };
+function toast(type, title, body) {
+  const region = $('#toastRegion'); if (!region) return;
+  const t = document.createElement('div'); t.className = 'toast toast-' + type; t.setAttribute('role', 'status');
+  t.innerHTML = '<span class="toast-icon" aria-hidden="true"></span><div class="toast-content"><div class="toast-title"></div><div class="toast-body"></div></div><button class="toast-close" aria-label="Dismiss">✕</button>';
+  $('.toast-icon', t).textContent = TICON[type]; $('.toast-title', t).textContent = title; $('.toast-body', t).textContent = body || '';
+  const kill = () => { if (t.classList.contains('dismissing')) return; t.classList.add('dismissing'); setTimeout(() => t.remove(), 230); };
+  $('.toast-close', t).addEventListener('click', kill); region.appendChild(t); setTimeout(kill, 6500);
+}
+async function getDownloads() {
+  try { if (window.claude && typeof window.claude.use === 'function') return await window.claude.use('downloads'); } catch (e) { /* fall through */ }
+  return null;
+}
+async function deliver(filename, source) {
+  const dl = await getDownloads();
+  if (dl) {
+    let data;
+    if (source.url) {
+      const r = await fetch(source.url);
+      if (!r.ok) throw Object.assign(new Error('The file could not be fetched (HTTP ' + r.status + ').'), { code: 'fetch' });
+      data = await r.arrayBuffer();
+    } else data = source.text;
+    await dl.save({ filename, data });
+    return 'saved';
+  }
+  let href = source.url, revoke = null;
+  if (!href) { href = URL.createObjectURL(new Blob([source.text], { type: source.type || 'text/plain' })); revoke = href; }
+  const a = document.createElement('a'); a.href = href; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
+  document.body.appendChild(a); a.click(); a.remove();
+  if (revoke) setTimeout(() => URL.revokeObjectURL(revoke), 5000);
+  return 'started';
+}
+async function downloadDoc(doc) {
+  try {
+    const r = await deliver(doc.filename, { url: doc.url });
+    toast('success', r === 'saved' ? 'File saved' : 'Download started', doc.filename);
+  } catch (e) {
+    if (e && e.code === 'declined') toast('info', 'Download cancelled', 'Nothing was saved.');
+    else toast('danger', 'Could not download the file', (e && e.message ? e.message : 'The file is unavailable in this view.') + ' Please try again or contact the dashboard owner.');
+  }
+}
+function exportCSV() {
+  const st = groupStats(filtered());
+  const rows = [['Leadership group', 'Participants (N)', 'Reliability', 'First score misalignment %', 'First score band', 'Second score misalignment %', 'Second score band']];
+  st.forEach(s => rows.push([GROUPS[s.g].name, s.n, validOf(s.n) === 'valid' ? 'N>=30' : s.hidden ? 'hidden (<5)' : 'directional (N<30)',
+    s.mis == null ? '' : s.mis.toFixed(2), s.mis == null ? '' : bandOf(s.mis).label, s.second == null ? '' : s.second.toFixed(2), s.second == null ? '' : bandOf(s.second).label]));
+  const tot = filtered(); rows.push(['All filtered participants', tot.length, validOf(tot.length) === 'valid' ? 'N>=30' : tot.length < CIA_CONFIG.minN ? 'hidden (<5)' : 'directional (N<30)', tot.length < CIA_CONFIG.minN ? '' : mis(tot).toFixed(2), tot.length < CIA_CONFIG.minN ? '' : bandOf(mis(tot)).label, '', '']);
+  const filt = FDEF.filter(d => state.f[d.key].size).map(d => d.label + ': ' + Array.from(state.f[d.key]).map(v => dn(d.key, v)).join(' / ')).join('; ') || 'none';
+  rows.push([]); rows.push(['Filters applied', filt]);
+  const text = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  deliver('misalignment-by-group.csv', { text: '﻿' + text, type: 'text/csv;charset=utf-8' })
+    .then(r => toast('success', r === 'saved' ? 'File saved' : 'Download started', 'misalignment-by-group.csv'))
+    .catch(e => toast(e && e.code === 'declined' ? 'info' : 'danger', e && e.code === 'declined' ? 'Download cancelled' : 'Could not download the file', e && e.code === 'declined' ? 'Nothing was saved.' : 'Please try again.'));
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Part 3 · Filters (shared by Overview and Who is affected)
+══════════════════════════════════════════════════════════════════ */
+function optionsFor(def) {
+  const m = {};
+  DATA.participants.forEach(p => { if (!(p[def.key] in m)) m[p[def.key]] = 0; });
+  DATA.participants.filter(p => pass(p, def.key)).forEach(p => { m[p[def.key]]++; });
+  let out = Object.keys(m).map(v => ({ v, n: m[v] }));
+  if (def.order) out.sort((a, b) => def.order.indexOf(a.v) - def.order.indexOf(b.v));
+  else out.sort((a, b) => (a.v === POOL) - (b.v === POOL) || b.n - a.n || a.v.localeCompare(b.v));
+  return out;
+}
+function filterBarHTML() {
+  const rows = filtered(), total = DATA.participants.length, pct = rows.length / total * 100;
+  let h = '<div class="cia-filterbar" role="region" aria-label="Filter participants">';
+  h += '<div class="fb-top"><span class="cia-fb-label">Filter participants</span>' +
+    '<div class="fb-count" aria-live="polite"><b>' + rows.length + '</b> of ' + total + ' participants<span class="fb-meter" aria-hidden="true"><i style="width:' + pct.toFixed(1) + '%"></i></span></div>' +
+    '<button class="btn-pill-ghost btn-sm" type="button" data-act="reset"' + (anyFilter() ? '' : ' disabled') + '>Reset filters</button></div>';
+  h += '<div class="fb-groups">';
+  FDEF.forEach(def => {
+    const opts = optionsFor(def), nsel = state.f[def.key].size;
+    if (!def.menu) {
+      h += '<div class="fb-g" role="group" aria-label="' + def.label + '"><span class="fb-gl">' + def.label + '</span><div class="fb-chips">';
+      opts.forEach(o => {
+        const on = state.f[def.key].has(o.v);
+        h += '<button type="button" class="fchip' + (on ? ' on' : '') + (o.n === 0 && !on ? ' zero' : '') + '" data-act="opt" data-f="' + def.key + '" data-v="' + esc(o.v) + '" aria-pressed="' + on + '">' + esc(dn(def.key, o.v)) + '<em>' + o.n + '</em></button>';
+      });
+      h += '</div></div>';
+    } else {
+      const open = state.open === def.key, q = state.q[def.key].trim().toLowerCase();
+      h += '<div class="fb-g" role="group" aria-label="' + def.label + '"><span class="fb-gl">' + def.label + '</span><div class="cia-ms' + (open ? ' open' : '') + '">' +
+        '<button type="button" class="cia-ms-btn' + (nsel ? ' on' : '') + '" data-act="menu" data-f="' + def.key + '" aria-expanded="' + open + '" aria-haspopup="listbox">' + (nsel ? plural(nsel, 'selected') : 'All ' + def.noun) + '<span class="chev" aria-hidden="true">▾</span></button>';
+      if (open) {
+        h += '<div class="cia-ms-menu"><input class="cia-ms-search" data-f="' + def.key + '" type="search" placeholder="Search ' + def.noun + '…" aria-label="Search ' + def.noun + '" value="' + esc(state.q[def.key]) + '"><div class="cia-ms-list" role="listbox" aria-multiselectable="true">';
+        const shown = opts.filter(o => !q || dn(def.key, o.v).toLowerCase().includes(q));
+        shown.forEach(o => {
+          const on = state.f[def.key].has(o.v);
+          h += '<label class="cia-ms-opt' + (o.n === 0 && !on ? ' zero' : '') + '"><input type="checkbox" data-act="opt" data-f="' + def.key + '" data-v="' + esc(o.v) + '"' + (on ? ' checked' : '') + '><span>' + esc(dn(def.key, o.v)) + '</span><span class="n">' + o.n + '</span></label>';
+        });
+        if (!shown.length) h += '<div class="cia-note" style="padding:10px">No match.</div>';
+        h += '</div><div class="cia-ms-foot"><button type="button" class="cia-link" data-act="clearf" data-f="' + def.key + '">Clear</button><button type="button" class="cia-link" data-act="menu" data-f="' + def.key + '">Done</button></div></div>';
+      }
+      h += '</div></div>';
+    }
+  });
+  h += '</div>';
+  const act = FDEF.filter(d => state.f[d.key].size);
+  h += '<div class="fb-active">';
+  if (!act.length) h += '<span class="cia-note">No filters applied. Showing everyone. Choose a gender, generation, designation or department to focus the charts.</span>';
+  else {
+    act.forEach(d => Array.from(state.f[d.key]).forEach(v => { h += '<button type="button" class="achip" data-act="rm" data-f="' + d.key + '" data-v="' + esc(v) + '" aria-label="Remove filter ' + esc(d.label + ': ' + dn(d.key, v)) + '"><span>' + esc(d.label) + ':</span> ' + esc(dn(d.key, v)) + ' <i aria-hidden="true">×</i></button>'; }));
+    if (rows.length < CIA_CONFIG.minN) h += '<span class="cia-note warn">Fewer than ' + CIA_CONFIG.minN + ' participants match, so results are hidden to protect anonymity.</span>';
+  }
+  h += '</div></div>';
+  return h;
+}
+function renderFilters() {
+  const ae = document.activeElement; let keep = null;
+  if (ae && ae.closest && ae.closest('[data-fb]')) {
+    keep = { cls: ae.className, f: ae.dataset.f, v: ae.dataset.v, act: ae.dataset.act, start: ae.selectionStart, scroll: ($('.cia-ms-list', ae.closest('[data-fb]')) || {}).scrollTop || 0 };
+  }
+  const html = filterBarHTML();
+  $$('[data-fb]').forEach(h => { h.innerHTML = html; });
+  if (keep) {
+    const host = $('.page:not([hidden]) [data-fb]'); if (!host) return;
+    let el = null;
+    if (/cia-ms-search/.test(keep.cls)) el = $('.cia-ms-search', host);
+    else if (keep.act === 'opt') el = $('[data-act="opt"][data-f="' + keep.f + '"][data-v="' + CSS.escape(keep.v) + '"]', host);
+    else if (keep.act === 'menu') el = $('[data-act="menu"][data-f="' + keep.f + '"]', host);
+    else if (keep.act === 'rm' || keep.act === 'reset' || keep.act === 'clearf') el = null;
+    if (el) { el.focus({ preventScroll: true }); if (/cia-ms-search/.test(keep.cls) && keep.start != null) try { el.setSelectionRange(keep.start, keep.start); } catch (e) { /* ignore */ } }
+    const l = $('.cia-ms-list', host); if (l) l.scrollTop = keep.scroll;
+  }
+}
+function scopeText() {
+  const rows = filtered(), total = DATA.participants.length;
+  return anyFilter() ? 'Filtered to ' + rows.length + ' of ' + total + ' participants.' : 'All ' + total + ' participants.';
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Part 4 · Page 1 — Overview (headline, group cards, main chart)
+══════════════════════════════════════════════════════════════════ */
+function heroSentence(rows, v) {
+  const b = bandOf(v);
+  if (!anyFilter()) return b.label + ' misalignment. ' + b.meaning + '. The Employee Sample, the largest group, shows the biggest gap.';
+  return b.label + ' misalignment for the selected participants. ' + b.meaning + '.';
+}
+function renderOverview() {
+  const rows = filtered(), st = groupStats(rows), n = rows.length, org = mis(DATA.participants);
+  const hero = $('#ovHero');
+  if (n < CIA_CONFIG.minN) {
+    hero.innerHTML = '<p class="dark-eyebrow">Overall misalignment</p><div class="empty-dark"><b>' + (n ? 'Results hidden: only ' + plural(n, 'participant') + ' match' : 'No participants match these filters') + '</b>Widen or reset a filter. Groups under ' + CIA_CONFIG.minN + ' people are never shown.</div>';
+  } else {
+    const v = mis(rows), b = bandOf(v), vd = validOf(n);
+    hero.innerHTML =
+      '<p class="dark-eyebrow">' + (anyFilter() ? 'Misalignment for the selected participants' : 'Overall misalignment · respondent-weighted') + '</p>' +
+      '<div class="hero-num"><span class="num">' + v.toFixed(2) + '<small>%</small></span>' + bandChip(v) + '</div>' +
+      '<p class="hero-line">' + esc(heroSentence(rows, v)) + '</p>' +
+      '<div class="hero-meter">' + meter(v) + '</div>' +
+      '<p class="hero-foot"><b>N=' + n + '</b> · ' + (vd === 'valid' ? 'meets the N≥30 reliability rule' : '† fewer than 30 respondents: directional only') +
+      (anyFilter() ? ' · whole organisation: <b>' + P2(org) + '</b> (' + (v - org >= 0 ? '+' : '−') + Math.abs(v - org).toFixed(2) + ' pts)' : '') + '</p>';
+  }
+  $('#ovGroups').innerHTML = st.map(s => {
+    const G = GROUPS[s.g];
+    return '<button type="button" class="gcard' + (state.sel === s.g ? ' sel' : '') + '" data-act="selgroup" data-g="' + s.g + '" aria-pressed="' + (state.sel === s.g) + '">' +
+      '<span class="gc-top"><span class="gc-name">' + G.name + '</span>' + validChip(s.n) + '</span>' +
+      (s.hidden ? '<span class="gc-hidden">' + (s.n ? 'Fewer than ' + CIA_CONFIG.minN + ' participants' : 'No participants match') + '</span>'
+        : '<span class="gc-val num">' + s.mis.toFixed(2) + '<small>%</small></span>' + bandChip(s.mis) + meter(s.mis, false) +
+          '<span class="gc-delta">' + (n >= CIA_CONFIG.minN ? (Math.abs(s.mis - mis(rows)) < 0.005 ? 'Same as the overall result' : Math.abs(s.mis - mis(rows)).toFixed(2) + ' points ' + (s.mis > mis(rows) ? 'above' : 'below') + ' the overall result') : '') + '</span>') +
+      '<span class="gc-n">N=' + s.n + (s.valid ? '' : ' †') + '</span></button>';
+  }).join('');
+  $('#mcSub').textContent = 'Each marker shows the share of answers that sit away from the leadership benchmark. ' + scopeText() + ' Select a group for a plain-words reading.';
+  $$('[data-act="series"]').forEach(b => b.setAttribute('aria-pressed', String(state.series[b.dataset.s])));
+  $$('[data-act="mcview"]').forEach(b => { const on = b.dataset.v === state.mcview; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+  $('#mainChart').hidden = state.mcview !== 'chart'; $('#mainTable').hidden = state.mcview !== 'table';
+  $('#mcLegend').innerHTML =
+    '<span><i class="mk circle fill"></i>First score: each person’s own preferences vs the benchmark</span>' +
+    '<span><i class="mk square fill"></i>Second score: the group’s collective view vs the benchmark (Senior Leadership and Operational Staff only)</span>' +
+    '<span><i class="mk circle fill"></i> filled = N≥30</span><span><i class="mk circle hollow"></i> hollow = N&lt;30, directional †</span>' +
+    '<span class="lg-b low"><i></i>Low 0–20%</span><span class="lg-b mod"><i></i>Medium &gt;20–40%</span><span class="lg-b high"><i></i>High &gt;40%</span>';
+  if (state.mcview === 'chart') renderMainChart(st); else renderMainTable(st);
+  renderGroupDetail(st);
+}
+
+/* “Misalignment % vs Leadership Group”: 0–100 axis, 20/40 colour bands, one marker per score,
+   a First | Second summary box per group. Rebuilt as interactive SVG. */
+function renderMainChart(st) {
+  const host = $('#mainChart'), W = Math.max(300, Math.floor(host.clientWidth || 0));
+  if (!host.clientWidth) return;
+  const narrow = W < 560, H = narrow ? 430 : 450, m = { l: narrow ? 38 : 54, r: narrow ? 8 : 18, t: 8, b: narrow ? 108 : 96 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b, Y = v => m.t + ph * (1 - v / 100), colW = pw / 3;
+  let s = '<svg class="mc-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="group" aria-label="Misalignment percentage by leadership group, with Low, Medium and High bands">';
+  [[0, 20, 'low', narrow ? 'LOW' : 'LOW  0–20%'], [20, 40, 'mod', narrow ? 'MED' : 'MEDIUM  20–40%'], [40, 100, 'high', narrow ? 'HIGH' : 'HIGH  above 40%']].forEach(b => {
+    s += '<rect class="bd ' + b[2] + '" x="' + m.l + '" y="' + Y(b[1]) + '" width="' + pw + '" height="' + (Y(b[0]) - Y(b[1])) + '"/>' +
+      '<text class="bd-l" x="' + (m.l + 8) + '" y="' + (b[2] === 'high' ? Y(b[0]) - 8 : Y(b[1]) + 15) + '">' + b[3] + '</text>';
+  });
+  for (let v = 0; v <= 100; v += 20) s += '<line class="gl' + (v === 20 || v === 40 ? ' th' : '') + '" x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text class="ax" x="' + (m.l - 7) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '%</text>';
+  if (!narrow) s += '<text class="ax-t" transform="translate(13 ' + (m.t + ph / 2) + ') rotate(-90)" text-anchor="middle">Misalignment %</text>';
+  st.forEach((g, i) => {
+    const G = GROUPS[g.g], cx = m.l + colW * (i + .5), sel = state.sel === g.g;
+    s += '<rect class="col' + (sel ? ' sel' : '') + '" x="' + (cx - colW / 2 + 3) + '" y="' + m.t + '" width="' + (colW - 6) + '" height="' + (ph + m.b - 6) + '" rx="10" tabindex="0" role="button" aria-pressed="' + sel + '" aria-label="' + esc(G.name + ': ' + (g.hidden ? 'no result shown' : P2(g.mis) + ' First score') + '. Select for details.') + '" data-act="selgroup" data-g="' + g.g + '"/>';
+    const bw = Math.min(colW - 12, 206), bx = cx - bw / 2, by = m.t + 10, stack = bw < 140;
+    const f1 = g.mis == null ? '—' : g.mis.toFixed(2), f2 = g.second == null ? '—' : g.second.toFixed(2);
+    if (stack) {
+      s += '<g class="strip" pointer-events="none"><rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="44" rx="7"/>' +
+        '<text class="sl" x="' + (bx + 8) + '" y="' + (by + 17) + '">FIRST</text><text class="sv sm" x="' + (bx + bw - 8) + '" y="' + (by + 18) + '" text-anchor="end">' + f1 + '</text>' +
+        '<line x1="' + (bx + 6) + '" x2="' + (bx + bw - 6) + '" y1="' + (by + 22) + '" y2="' + (by + 22) + '"/>' +
+        '<text class="sl" x="' + (bx + 8) + '" y="' + (by + 36) + '">SECOND</text><text class="sv sm" x="' + (bx + bw - 8) + '" y="' + (by + 37) + '" text-anchor="end">' + f2 + '</text></g>';
+    } else {
+    s += '<g class="strip" pointer-events="none"><rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="42" rx="7"/><line x1="' + cx + '" x2="' + cx + '" y1="' + (by + 7) + '" y2="' + (by + 35) + '"/>' +
+      '<text class="sl" x="' + (cx - bw / 4) + '" y="' + (by + 15) + '" text-anchor="middle">FIRST</text><text class="sl" x="' + (cx + bw / 4) + '" y="' + (by + 15) + '" text-anchor="middle">SECOND</text>' +
+      '<text class="sv" x="' + (cx - bw / 4) + '" y="' + (by + 34) + '" text-anchor="middle">' + f1 + '</text><text class="sv" x="' + (cx + bw / 4 - (g.second != null && g.mis != null ? 6 : 0)) + '" y="' + (by + 34) + '" text-anchor="middle">' + f2 + '</text>' +
+      (g.second != null && g.mis != null ? '<text class="sd" x="' + (cx + bw / 4 + 24) + '" y="' + (by + 34) + '">' + (g.second <= g.mis ? '▼' : '▲') + '</text>' : '') + '</g>';
+    }
+    if (g.hidden) {
+      s += '<text class="nodata" x="' + cx + '" y="' + Y(50) + '" text-anchor="middle">' + (g.n ? 'Fewer than ' + CIA_CONFIG.minN : 'No participants') + '</text><text class="nodata" x="' + cx + '" y="' + (Y(50) + 16) + '" text-anchor="middle">' + (g.n ? 'participants: hidden' : 'match the filters') + '</text>';
+    } else {
+      const items = [];
+      if (state.series.first) items.push({ k: 'first', v: g.mis });
+      if (state.series.second && g.second != null) items.push({ k: 'second', v: g.second });
+      const close = items.length === 2 && Math.abs(Y(items[0].v) - Y(items[1].v)) < 22;
+      items.forEach((it, j) => {
+        const x = cx + (close ? (it.k === 'first' ? -14 : 14) : 0), y = Y(it.v), band = bandOf(it.v).k, hollow = !g.valid;
+        const tip = '<b>' + (it.k === 'first' ? 'First score' : 'Second score') + '</b><br>Leadership group: ' + esc(G.name) + '<br>Misalignment: <b>' + P2(it.v) + '</b> (' + bandOf(it.v).label + ')<br>N=' + g.n + (g.valid ? ' · reliable (N≥30)' : ' · † directional (N&lt;30)') +
+          '<br><span class="tt-d">' + (it.k === 'first' ? 'Each person’s own preferences vs the benchmark.' : 'The group’s collective view vs the benchmark.') + '</span>';
+        const label = (it.k === 'first' ? 'First score' : 'Second score') + ' for ' + G.name + ': ' + P2(it.v) + ', ' + bandOf(it.v).label + ', N=' + g.n + (g.valid ? '' : ', directional');
+        s += it.k === 'first'
+          ? '<circle class="dot ' + band + (hollow ? ' hollow' : '') + '" cx="' + x + '" cy="' + y + '" r="9.5" tabindex="0" role="img" aria-label="' + esc(label) + '" data-tip="' + esc(tip) + '"/>'
+          : '<rect class="dot ' + band + (hollow ? ' hollow' : '') + '" x="' + (x - 8) + '" y="' + (y - 8) + '" width="16" height="16" rx="2.5" tabindex="0" role="img" aria-label="' + esc(label) + '" data-tip="' + esc(tip) + '"/>';
+        const ly = close && it.k === 'second' ? y + 16 : close ? y - 4 : y + 5;
+        s += '<text class="dl" x="' + (x + 17) + '" y="' + ly + '" pointer-events="none">' + it.v.toFixed(2) + '</text>';
+      });
+    }
+    const words = G.name.split(' '), ly0 = m.t + ph + 22;
+    s += '<text class="xl" x="' + cx + '" y="' + ly0 + '" text-anchor="middle" pointer-events="none">' + (narrow ? '<tspan x="' + cx + '">' + words[0] + '</tspan><tspan x="' + cx + '" dy="14">' + words.slice(1).join(' ') + '</tspan>' : G.name) + '</text>' +
+      '<text class="xn" x="' + cx + '" y="' + (ly0 + (narrow ? 32 : 18)) + '" text-anchor="middle" pointer-events="none">N=' + g.n + (g.valid ? '' : ' †') + '</text>' +
+      '<text class="xv ' + validOf(g.n) + '" x="' + cx + '" y="' + (ly0 + (narrow ? 46 : 33)) + '" text-anchor="middle" pointer-events="none">' + (g.valid ? 'reliable' : g.hidden ? 'hidden' : 'directional') + '</text>';
+  });
+  s += '<text class="ax-t" x="' + (m.l + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">Leadership group</text></svg>';
+  host.innerHTML = s;
+}
+function renderMainTable(st) {
+  let h = '<table class="table ft"><caption class="sr-only">Misalignment by leadership group</caption><thead><tr><th class="l">Leadership group</th><th class="r">N</th><th class="l">Reliability</th><th class="r">First score</th><th class="l">Band</th><th class="r">Second score</th><th class="l">Band</th></tr></thead><tbody>';
+  st.forEach(s => { h += '<tr><td class="l"><b>' + GROUPS[s.g].name + '</b></td><td class="r">' + s.n + '</td><td class="l">' + validChip(s.n) + '</td><td class="r">' + (s.mis == null ? '—' : P2(s.mis)) + '</td><td class="l">' + (s.mis == null ? '—' : bandChip(s.mis)) + '</td><td class="r">' + (s.second == null ? '—' : P2(s.second)) + '</td><td class="l">' + (s.second == null ? '—' : bandChip(s.second)) + '</td></tr>'; });
+  $('#mainTable').innerHTML = h + '</tbody></table>';
+}
+function renderGroupDetail(st) {
+  const s = st.find(x => x.g === state.sel) || st[2], G = GROUPS[s.g], box = $('#groupDetail');
+  if (s.hidden) { box.innerHTML = '<h3>' + G.name + '</h3><p class="cia-p">' + (s.n ? 'Only ' + plural(s.n, 'participant') + ' match, so the result is hidden to protect anonymity.' : 'No participants match the current filters.') + ' Widen or reset a filter.</p>'; return; }
+  const b = bandOf(s.mis), others = st.filter(o => o.g !== s.g && !o.hidden);
+  let p = '<b>' + plural(s.n, 'participant') + '</b> in ' + G.word + ' record <b>' + P2(s.mis) + '</b> misalignment, a <b>' + b.label + '</b> result. ' + b.meaning + '.';
+  const cmp = others.map(o => { const d = s.mis - o.mis; return Math.abs(d).toFixed(2) + ' points ' + (d >= 0 ? 'above' : 'below') + ' ' + GROUPS[o.g].name; });
+  if (cmp.length) p += ' That is ' + cmp.join(' and ') + '.';
+  const rel = s.valid
+    ? 'Because N=' + s.n + ' is above the minimum of 30, this supports a stronger descriptive management conclusion.'
+    : 'Because N=' + s.n + ' is below 30, treat this as a directional signal rather than a firm conclusion.';
+  let q = '';
+  if (s.second != null) q = '<p class="cia-p"><b>Second score ' + P2(s.second) + ' (' + bandOf(s.second).label + ').</b> The group’s collective view sits ' + (s.second <= s.mis ? 'closer to' : 'further from') + ' the benchmark than individuals’ own preferences (' + P2(s.mis) + '). It is supplied for this group and does not change with the filters.</p>';
+  else q = '<p class="cia-note">No Second score: a collective profile was not supplied for ' + G.word + '.</p>';
+  box.innerHTML = '<div class="gd-head"><h3>' + G.name + '</h3>' + bandChip(s.mis) + validChip(s.n) + '</div><p class="cia-p">' + p + ' ' + rel + '</p>' + q +
+    (!anyFilter() ? '<p class="cia-quote"><span>Reading</span>“' + esc(REPORT_GROUP_READ[s.g]) + '”</p>' : '');
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Part 5 · Page 2 — Who is affected
+══════════════════════════════════════════════════════════════════ */
+function barRowHTML(o) {
+  const hid = o.n < CIA_CONFIG.minN, pooled = o.pooled, vd = validOf(o.n);
+  const w = hid ? 0 : Math.min(100, o.v / o.max * 100);
+  return '<' + (o.act ? 'button type="button" data-act="' + o.act + '" ' + o.attrs : 'div') + ' class="bar-row' + (o.sel ? ' sel' : '') + (vd === 'valid' && !pooled ? '' : ' soft') + '"' + (o.act ? ' aria-pressed="' + !!o.sel + '"' : '') + '>' +
+    '<span class="br-name"><b>' + esc(o.name) + '</b>' + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</span>' +
+    '<span class="br-track" aria-hidden="true"><span class="tz lo" style="width:' + (20 / o.max * 100) + '%"></span><span class="tz md" style="width:' + (20 / o.max * 100) + '%"></span><span class="tz hi"></span>' +
+    (hid ? '' : '<span class="br-fill ' + bandOf(o.v).k + (vd === 'valid' && !pooled ? '' : ' dir') + '" style="width:' + w.toFixed(2) + '%"></span>') +
+    '<span class="tk" style="left:' + (20 / o.max * 100) + '%"></span><span class="tk" style="left:' + (40 / o.max * 100) + '%"></span></span>' +
+    '<span class="br-val">' + (hid ? '<b>hidden</b>' : '<b class="num">' + P2(o.v) + '</b>' + bandChip(o.v)) + '<small>N=' + o.n + (pooled ? ' · pooled' : vd === 'valid' ? ' · reliable' : vd === 'directional' ? ' † directional' : '') + '</small></span>' +
+    '</' + (o.act ? 'button' : 'div') + '>';
+}
+const barAxis = max => '<div class="bar-axis" aria-hidden="true"><span></span><span class="ba-track"><em style="left:' + (20 / max * 100) + '%">20%</em><em style="left:' + (40 / max * 100) + '%">40%</em></span><span></span></div>';
+function renderPeople() {
+  const def = FDEF.find(d => d.key === state.by);
+  $('#ppTabs').innerHTML = FDEF.map(d => '<button type="button" class="tab-pill' + (d.key === state.by ? ' active' : '') + '" data-act="by" data-by="' + d.key + '" aria-pressed="' + (d.key === state.by) + '">' + d.label + '</button>').join('');
+  $('#ppBy').textContent = def.label.toLowerCase();
+  const rows = filtered(def.key), map = {};
+  rows.forEach(p => (map[p[def.key]] = map[p[def.key]] || []).push(p));
+  const cats = Object.keys(map).map(v => ({ v, n: map[v].length, val: map[v].length >= CIA_CONFIG.minN ? mis(map[v]) : null }));
+  state.f[def.key].forEach(v => { if (!map[v]) cats.push({ v, n: 0, val: null }); });
+  cats.sort((a, b) => (a.v === POOL) - (b.v === POOL) || ((b.val == null ? -1 : b.val) - (a.val == null ? -1 : a.val)));
+  const mx = Math.min(100, Math.max(60, Math.ceil(Math.max(0, ...cats.map(c => c.val || 0)) / 10) * 10 + 10));
+  let h = barAxis(mx);
+  if (!cats.length) h += '<div class="empty"><b>No participants match</b>Reset a filter to compare groups.</div>';
+  cats.forEach(c => { h += barRowHTML({ name: dn(def.key, c.v), sub: def.key === 'dept' && c.v !== POOL ? '' : '', v: c.val, n: c.n, max: mx, pooled: c.v === POOL, sel: state.f[def.key].has(c.v), act: 'barpick', attrs: 'data-f="' + def.key + '" data-v="' + esc(c.v) + '" ' }); });
+  $('#ppBars').innerHTML = h;
+  $('#ppLegend').innerHTML = '<span><i class="sw solid"></i>Solid bar: N≥30, reliable</span><span><i class="sw stripe"></i>Striped bar: N&lt;30 †, directional or pooled</span><span class="lg-b low"><i></i>Low</span><span class="lg-b mod"><i></i>Medium</span><span class="lg-b high"><i></i>High</span>' +
+    (state.by === 'dept' ? '<span class="cia-note" style="flex-basis:100%">No single department reaches 30 respondents, so department results guide follow-up only.</span>' : '');
+
+  /* individual view (replaces the old “Individual alignment” and “Who differs?” panels) */
+  const all = filtered(), bands = ps => { const c = compute(DATA, ps); const t = { low: 0, mod: 0, high: 0 }; (c.indivPct || []).forEach(x => t[bandOf(x).k]++); return t; };
+  const groups = [{ name: 'All selected participants', ps: all }].concat(GKEYS.map(g => ({ name: GROUPS[g].name, ps: all.filter(p => p.g === g) })));
+  $('#spread').innerHTML = groups.map(g => {
+    const n = g.ps.length; if (n < CIA_CONFIG.minN) return '<div class="sp-row"><span class="sp-name"><b>' + g.name + '</b><small>' + (n ? 'hidden · under ' + CIA_CONFIG.minN : 'no participants') + '</small></span><span class="sp-hidden">Not shown</span></div>';
+    const t = bands(g.ps), pc = k => t[k] / n * 100;
+    const seg = (k, lab) => t[k] ? '<span class="sp-seg ' + k + '" style="flex:' + t[k] + '" data-tip="' + esc('<b>' + lab + '</b><br>' + plural(t[k], 'person') + ' (' + pc(k).toFixed(0) + '%) of ' + g.name) + '">' + (pc(k) >= 9 ? pc(k).toFixed(0) + '%' : '') + '</span>' : '';
+    return '<div class="sp-row"><span class="sp-name"><b>' + g.name + '</b><small>N=' + n + (validOf(n) === 'valid' ? '' : ' †') + '</small></span><span class="sp-bar" role="img" aria-label="' + esc(g.name + ': Low ' + t.low + ', Medium ' + t.mod + ', High ' + t.high + ' of ' + n + ' people') + '">' + seg('low', 'Low band individuals') + seg('mod', 'Medium band individuals') + seg('high', 'High band individuals') + '</span>' +
+      '<span class="sp-txt"><span class="band low"><i aria-hidden="true">✓</i>Low ' + t.low + '</span><span class="band mod"><i aria-hidden="true">!</i>Medium ' + t.mod + '</span><span class="band high"><i aria-hidden="true">✕</i>High ' + t.high + '</span></span></div>';
+  }).join('');
+  const nAll = all.length;
+  if (nAll >= CIA_CONFIG.minN) { const t = bands(all); $('#spreadNote').textContent = t.high + ' of ' + nAll + ' people (' + (t.high / nAll * 100).toFixed(0) + '%) individually sit in the High band, and ' + (t.low + t.mod) + ' (' + ((t.low + t.mod) / nAll * 100).toFixed(0) + '%) in the Low or Medium bands. ' + (t.high / nAll >= .5 ? 'A large share of people are individually far from the benchmark, which fits a broad rather than isolated gap.' : 'Most people are individually within the Low or Medium bands.'); }
+  else $('#spreadNote').textContent = '';
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Part 6 · Page 3 — Priority segments (replaces “Who differs?”)
+══════════════════════════════════════════════════════════════════ */
+const COMBOS = [
+  { id: 'all', label: 'All combinations' },
+  { id: 'gender|gen', label: 'Gender × Generation', a: 'gender', b: 'gen' },
+  { id: 'gender|des', label: 'Gender × Designation', a: 'gender', b: 'des' },
+  { id: 'gen|des', label: 'Generation × Designation', a: 'gen', b: 'des' }
+];
+function allSegments() {
+  const out = [], skip = v => v === 'Not recorded' || v === POOL;
+  COMBOS.filter(c => c.a).forEach(c => {
+    const m = {};
+    DATA.participants.forEach(p => { if (skip(p[c.a]) || skip(p[c.b])) return; const k = p[c.a] + '\u0001' + p[c.b]; (m[k] = m[k] || []).push(p); });
+    Object.keys(m).forEach(k => { const ps = m[k]; if (ps.length < CIA_CONFIG.minN) return; const [x, y] = k.split('\u0001'); out.push({ combo: c.id, kind: c.label, name: x + ' × ' + y, f: { [c.a]: x, [c.b]: y }, n: ps.length, v: mis(ps) }); });
+  });
+  return out.sort((a, b) => b.v - a.v);
+}
+function renderSegments() {
+  $('#sgTabs').innerHTML = COMBOS.map(c => '<button type="button" class="tab-pill' + (c.id === state.combo ? ' active' : '') + '" data-act="combo" data-c="' + c.id + '" aria-pressed="' + (c.id === state.combo) + '">' + c.label + '</button>').join('');
+  const segs = allSegments().filter(s => state.combo === 'all' || s.combo === state.combo), valid = segs.filter(s => s.n >= CIA_CONFIG.validN), small = segs.filter(s => s.n < CIA_CONFIG.validN);
+  const org = mis(DATA.participants), hi = valid.filter(s => s.v > CIA_CONFIG.bandHigh).length;
+  $('#sgSub').textContent = valid.length ? (hi === valid.length ? (valid.length === 1 ? 'The one reliable segment is' : 'All ' + valid.length + ' reliable segments are') + ' in the High band.' : hi + ' of the ' + valid.length + ' reliable segments are in the High band.') + ' Whole organisation: ' + P2(org) + '.' : 'No segment in this combination reaches 30 respondents.';
+  const mx = Math.min(100, Math.max(60, Math.ceil(Math.max(0, ...segs.map(s => s.v)) / 10) * 10 + 10));
+  const row = s => barRowHTML({ name: s.name, sub: s.kind + ' · ' + (s.v - org >= 0 ? '+' : '−') + Math.abs(s.v - org).toFixed(1) + ' pts vs organisation', v: s.v, n: s.n, max: mx, act: 'segpick', attrs: 'data-f=\'' + esc(JSON.stringify(s.f)) + '\' ' });
+  $('#sgList').innerHTML = valid.length ? barAxis(mx) + valid.map(row).join('') : '<div class="empty"><b>Nothing to rank</b>No segment here has 30 or more respondents.</div>';
+  $('#sgSmallSum').textContent = 'Smaller segments, directional only (' + small.length + ')';
+  $('#sgSmallWrap').hidden = !small.length;
+  $('#sgSmall').innerHTML = small.length ? barAxis(mx) + small.map(row).join('') : '';
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Part 7 · Page 4 — Centralised insights
+══════════════════════════════════════════════════════════════════ */
+function renderInsights() {
+  const org = mis(DATA.participants), st = groupStats(DATA.participants);
+  $('#ciMessage').innerHTML = '<p class="dark-eyebrow">Main management message · sample data</p><p class="ci-big">' + esc(CONCLUSION.message) + '</p>' +
+    '<div class="ci-stats"><div><b class="num">' + org.toFixed(2) + '%</b><span>overall misalignment</span></div><div><b class="num">' + st[2].mis.toFixed(2) + '%</b><span>Employee Sample (N=' + st[2].n + ')</span></div><div><b class="num">' + DATA.participants.length + '</b><span>respondents</span></div></div>';
+  $('#ciIntro').textContent = CONCLUSION.intro;
+  $('#ciList').innerHTML = CONCLUSION.points.map((p, i) => {
+    const k = p.t.indexOf('. '), lead = k > 0 ? p.t.slice(0, k + 1) : p.t, rest = k > 0 ? p.t.slice(k + 2) : '';
+    return '<li><span class="ci-n" aria-hidden="true">' + (i + 1) + '</span><div class="min0"><p class="ci-lead">' + esc(lead) + '</p>' + (rest ? '<p class="ci-rest">' + esc(rest) + '</p>' : '') +
+      '<button type="button" class="cia-link" data-act="goto" data-page="' + p.page + '"' + (p.by ? ' data-by="' + p.by + '"' : '') + '>See the evidence →</button></div></li>';
+  }).join('');
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Part 8 · Page 5 — About the data
+══════════════════════════════════════════════════════════════════ */
+function renderData() {
+  $('#assump').innerHTML = [
+    '<b>Made-up data.</b> Every person, answer, benchmark and finding on this page is invented to show how the dashboard works. It describes no real organisation.',
+    '<b>Bands and reliability rule:</b> Low 0–20%, Medium above 20–40%, High above 40%, and N≥30 for a management conclusion.',
+    '<b>Privacy floor of 5.</b> Departments and designation levels with fewer than 5 people are pooled, and any view under 5 people is hidden.',
+    '<b>Second score</b> exists only for Senior Leadership and Operational Staff (a collective profile was supplied for them). It is shown as supplied and does not change with filters.',
+    '<b>Integration dependencies:</b> this page embeds an anonymised snapshot. In Calybrate it needs a feed of participant scores, the benchmark, collective profiles and demographics, role-based access, and the same anonymisation.'
+  ].filter(Boolean).map(t => '<li>' + t + '</li>').join('');
+  $('#docs').innerHTML =
+    CIA_CONFIG.documents.map(d => '<div class="doc"><div><b>' + esc(d.title) + '</b><span>' + esc(d.note) + '</span></div><button class="btn-pill-ghost btn-sm" type="button" data-act="doc" data-id="' + d.id + '"><span aria-hidden="true">↓&nbsp;</span>Download</button></div>').join('') +
+    '<div class="doc"><div><b>Main chart numbers (CSV)</b><span>Group results for the current filters</span></div><button class="btn-pill-ghost btn-sm" type="button" data-act="csv"><span aria-hidden="true">↓&nbsp;</span>Download</button></div>';
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Part 9 · Pages, events, theme, init
+══════════════════════════════════════════════════════════════════ */
+function renderPage() {
+  renderFilters();
+  ({ overview: renderOverview, people: renderPeople, segments: renderSegments, insights: renderInsights, data: renderData }[state.page])();
+}
+function go(page, opts) {
+  if (!PAGES.includes(page)) page = 'overview';
+  const changed = page !== state.page || !$('.page:not([hidden])');
+  state.page = page; state.open = null; hideTip();
+  $$('.page').forEach(s => { s.hidden = s.dataset.page !== page; });
+  $$('[data-page-link].nav-link').forEach(a => { const on = a.dataset.pageLink === page; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  renderPage();
+  if (changed || (opts && opts.focus)) { window.scrollTo(0, 0); const h = $('#page-' + page + ' h1'); if (h) h.focus({ preventScroll: true }); }
+  try { if (location.hash !== '#' + page) location.hash = page; } catch (e) { /* hash unavailable */ }
+}
+function setFilter(k, v, on) { on ? state.f[k].add(v) : state.f[k].delete(v); }
+function act(el) {
+  const a = el.dataset.act;
+  if (a === 'opt') { const on = el.type === 'checkbox' ? el.checked : !state.f[el.dataset.f].has(el.dataset.v); setFilter(el.dataset.f, el.dataset.v, on); renderPage(); }
+  else if (a === 'rm') { setFilter(el.dataset.f, el.dataset.v, false); renderPage(); }
+  else if (a === 'menu') { state.open = state.open === el.dataset.f ? null : el.dataset.f; renderPage(); const s = $('.page:not([hidden]) .cia-ms-search'); if (s) s.focus(); }
+  else if (a === 'clearf') { state.f[el.dataset.f].clear(); renderPage(); }
+  else if (a === 'reset') { FDEF.forEach(d => { state.f[d.key].clear(); state.q[d.key] = ''; }); state.open = null; renderPage(); toast('info', 'Filters reset', 'Showing all participants.'); }
+  else if (a === 'series') { const s = el.dataset.s, other = s === 'first' ? 'second' : 'first'; if (state.series[s] && !state.series[other]) { toast('info', 'Keep one score visible', 'The chart needs at least one score.'); return; } state.series[s] = !state.series[s]; renderPage(); }
+  else if (a === 'mcview') { state.mcview = el.dataset.v; renderPage(); }
+  else if (a === 'selgroup') { state.sel = el.dataset.g; renderPage(); }
+  else if (a === 'by') { state.by = el.dataset.by; renderPage(); }
+  else if (a === 'combo') { state.combo = el.dataset.c; renderPage(); }
+  else if (a === 'barpick') { const k = el.dataset.f, v = el.dataset.v; setFilter(k, v, !state.f[k].has(v)); renderPage(); toast('info', state.f[k].has(v) ? 'Filter added' : 'Filter removed', FDEF.find(d => d.key === k).label + ': ' + dn(k, v) + '. Filters apply to the Overview and Who is affected pages.'); }
+  else if (a === 'segpick') { const f = JSON.parse(el.dataset.f); FDEF.forEach(d => state.f[d.key].clear()); Object.keys(f).forEach(k => state.f[k].add(f[k])); go('overview', { focus: true }); toast('success', 'Segment shown on the main chart', Object.values(f).join(' × ') + '. Use Reset filters to clear.'); }
+  else if (a === 'goto') { if (el.dataset.by) state.by = el.dataset.by; go(el.dataset.page, { focus: true }); }
+  else if (a === 'doc') downloadDoc(CIA_CONFIG.documents.find(d => d.id === el.dataset.id));
+  else if (a === 'csv') exportCSV();
+  else if (a === 'theme') setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+}
+function setTheme(t, save) {
+  document.documentElement.setAttribute('data-theme', t); const i = $('#icon'); if (i) i.textContent = t === 'dark' ? '◐' : '☾';
+  if (save) { try { localStorage.setItem('calybrate-theme', t); } catch (e) { /* storage unavailable */ } }
+}
+function initTheme() {
+  let t = document.documentElement.getAttribute('data-theme'), s = null;
+  try { s = localStorage.getItem('calybrate-theme'); } catch (e) { /* ignore */ }
+  if (t !== 'dark' && t !== 'light') t = (s === 'dark' || s === 'light') ? s : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  setTheme(t, false);
+}
+function init() {
+  initTheme();
+  document.addEventListener('click', e => {
+    const pl = e.target.closest('[data-page-link]');
+    if (pl) { e.preventDefault(); go(pl.dataset.pageLink, { focus: true }); return; }
+    const el = e.target.closest('[data-act]');
+    if (el && el.tagName !== 'INPUT' && !(el.tagName === 'LABEL')) act(el);
+    if (state.open && !e.target.closest('.cia-ms')) { state.open = null; renderPage(); }
+  });
+  document.addEventListener('change', e => { const el = e.target; if (el.dataset && el.dataset.act === 'opt' && el.type === 'checkbox') act(el); });
+  document.addEventListener('input', e => { const el = e.target; if (el.classList && el.classList.contains('cia-ms-search')) { state.q[el.dataset.f] = el.value; renderPage(); } });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { hideTip(); if (state.open) { const k = state.open; state.open = null; renderPage(); const b = $('.page:not([hidden]) [data-act="menu"][data-f="' + k + '"]'); if (b) b.focus(); } }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('svg [role="button"][data-act]')) { e.preventDefault(); act(e.target); }
+  });
+  /* tooltips: pointer + keyboard focus */
+  document.addEventListener('pointermove', e => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t) showTip(t.dataset.tip, e.clientX, e.clientY); else hideTip(); });
+  document.addEventListener('pointerdown', e => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t && e.pointerType !== 'mouse') showTip(t.dataset.tip, e.clientX, e.clientY); });
+  document.addEventListener('focusin', e => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t) { const r = t.getBoundingClientRect(); showTip(t.dataset.tip, r.right, r.top); } });
+  document.addEventListener('focusout', hideTip);
+  window.addEventListener('scroll', hideTip, { passive: true });
+  window.addEventListener('hashchange', () => { const p = location.hash.replace('#', ''); if (PAGES.includes(p) && p !== state.page) go(p, { focus: true }); });
+  let raf = 0; const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (state.page === 'overview' && state.mcview === 'chart') renderMainChart(groupStats(filtered())); }); };
+  window.addEventListener('resize', redraw);
+  if (window.ResizeObserver) new ResizeObserver(redraw).observe($('#mainChart'));
+  let start = 'overview'; try { const h = location.hash.replace('#', ''); if (PAGES.includes(h)) start = h; } catch (e) { /* ignore */ }
+  go(start, { focus: false });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+</script>
+</body>
+</html>
