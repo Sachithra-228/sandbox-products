@@ -1,0 +1,1670 @@
+<title>Calybrate Me Organisation Insights</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+try{var s=localStorage.getItem('calybrate-theme');
+document.documentElement.setAttribute('data-theme',s||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){}
+</script>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  /* ── Primary purple */
+  --p-300: #9B5FE0;
+  --p-400: #7B2FBF;
+  --p-500: #500085;
+  --p-600: #3d0063;
+  --p-700: #260040;
+
+  /* ── Secondary / Info blue */
+  --s-300: #47a1ff;
+  --s-400: #1a7ee0;
+  --s-500: #0060a8;
+  --s-600: #004d87;
+  --s-700: #003d6e;
+
+  /* ── Success green */
+  --g-300: #4ade80;
+  --g-400: #22c55e;
+  --g-500: #16a34a;
+  --g-600: #15803d;
+  --g-700: #166534;
+
+  /* ── Warning amber */
+  --w-300: #fcd34d;
+  --w-400: #fbbf24;
+  --w-500: #d97706;
+  --w-600: #b45309;
+  --w-700: #92400e;
+
+  /* ── Danger red */
+  --d-300: #f87171;
+  --d-400: #ef4444;
+  --d-500: #dc2626;
+  --d-600: #b91c1c;
+  --d-700: #991b1b;
+
+  /* ── Neutral extension */
+  --n-50:  #faf9fc;
+  --n-100: #f2eff6;
+  --n-200: #e6e0ed;
+  --n-300: #d2c9dc;
+  --n-400: #b8adc7;
+  --n-500: #968aa8;
+  --n-600: #756b86;
+  --n-700: #564f63;
+  --n-800: #3b3646;
+
+  /* ── Surfaces */
+  --surface-base:       #f9f9f9;
+  --surface-low:        #f3f3f3;
+  --surface-lowest:     #ffffff;
+  --surface-high:       #e8e8e8;
+  --on-surface:         #1a1c1c;
+  --on-surface-variant: #49454e;
+  --on-surface-dim:     #8a8a8a;
+
+  /* ── Ghost border */
+  --outline-variant: #cfc2d5;
+  --ghost:           rgba(207,194,213,0.22);
+
+  /* ── Chip tones */
+  --chip-active-bg:    #ede0ff;
+  --chip-active-text:  #500085;
+  --chip-neutral-bg:   #ece8f0;
+  --chip-neutral-text: #49454e;
+
+  /* ── Semantic surface tones */
+  --info-bg:      rgba(71,161,255,0.09);
+  --info-text:    #0060a8;
+  --info-border:  rgba(71,161,255,0.25);
+  --success-bg:   rgba(22,163,74,0.09);
+  --success-text: #15803d;
+  --success-border:rgba(22,163,74,0.25);
+  --warning-bg:   rgba(217,119,6,0.09);
+  --warning-text: #b45309;
+  --warning-border:rgba(217,119,6,0.25);
+  --danger-bg:    rgba(220,38,38,0.09);
+  --danger-text:  #b91c1c;
+  --danger-border:rgba(220,38,38,0.25);
+
+  /* ── Shadows */
+  --shadow-float: 0px 20px 40px rgba(26,28,28,0.07);
+  --shadow-card:  0 1px 3px rgba(26,28,28,0.04), 0 8px 24px rgba(26,28,28,0.06);
+  --shadow-chip:  0 1px 4px rgba(26,28,28,0.06);
+
+  /* ── Dark card */
+  --dark-surface:  #11101a;
+  --dark-surface2: #18162a;
+
+  /* ── Glass */
+  --glass-bg:     rgba(255,255,255,0.70);
+  --glass-border: rgba(255,255,255,0.88);
+
+  /* ── Navbar */
+  --nav-bg:     rgba(249,249,249,0.80);
+  --nav-border: rgba(255,255,255,0.92);
+  --nav-shadow: 0 1px 2px rgba(26,28,28,0.04), 0 4px 18px rgba(26,28,28,0.07);
+
+  /* ── Type & Radius */
+  --f: 'Inter', sans-serif;
+  --r-xs:   0.5rem;
+  --r-sm:   0.75rem;
+  --r-md:   1.5rem;
+  --r-lg:   2rem;
+  --r-xl:   3rem;
+  --r-full: 9999px;
+}
+
+[data-theme="dark"] {
+  --surface-base:       #0f0e16;
+  --surface-low:        #17152a;
+  --surface-lowest:     #1e1b30;
+  --surface-high:       #2a2740;
+  --on-surface:         #e6e1ec;
+  --on-surface-variant: #9e99a8;
+  --on-surface-dim:     #5e5a6a;
+  --outline-variant:    #3a3448;
+  --ghost:              rgba(255,255,255,0.07);
+  --chip-active-bg:     rgba(155,95,224,0.15);
+  --chip-active-text:   #b482ff;
+  --chip-neutral-bg:    rgba(255,255,255,0.07);
+  --chip-neutral-text:  #9e99a8;
+  --shadow-float:  0px 20px 40px rgba(0,0,0,0.45);
+  --shadow-card:   0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.4);
+  --shadow-chip:   0 2px 8px rgba(0,0,0,0.35);
+  --glass-bg:     rgba(30,27,48,0.72);
+  --glass-border: rgba(255,255,255,0.07);
+  --nav-bg:     rgba(15,14,22,0.82);
+  --nav-border: rgba(255,255,255,0.07);
+  --nav-shadow: 0 1px 2px rgba(0,0,0,0.35), 0 4px 20px rgba(0,0,0,0.5);
+  --dark-surface:  #0b0a12;
+  --dark-surface2: #12101e;
+  /* semantic overrides */
+  --info-bg:      rgba(71,161,255,0.12);
+  --info-text:    #47a1ff;
+  --info-border:  rgba(71,161,255,0.22);
+  --success-bg:   rgba(74,222,128,0.12);
+  --success-text: #4ade80;
+  --success-border:rgba(74,222,128,0.22);
+  --warning-bg:   rgba(251,191,36,0.12);
+  --warning-text: #fcd34d;
+  --warning-border:rgba(251,191,36,0.22);
+  --danger-bg:    rgba(248,113,113,0.12);
+  --danger-text:  #f87171;
+  --danger-border:rgba(248,113,113,0.22);
+}
+
+
+/* ═══════════════════════════════════
+   DASHBOARD ALIASES  (map the dashboard's roles onto the Calybrate tokens above)
+═══════════════════════════════════ */
+:root {
+  --bg: var(--surface-base);
+  --surface: var(--surface-lowest);
+  --callout: var(--surface-low);
+  --soft: var(--surface-low);
+  --ink: var(--on-surface);
+  --ink2: var(--on-surface-variant);
+  --line: var(--ghost);
+  --accent: var(--p-500);
+  --on-accent: #ffffff;
+  --accent-text: var(--p-500);
+  --focus: var(--p-400);
+
+  /* status */
+  --d-red: var(--d-500);
+  --d-amber: var(--w-500);
+  --d-green: var(--g-500);
+  --red: var(--danger-text);       --red-bg: var(--danger-bg);
+  --amber: var(--warning-text);    --amber-bg: var(--warning-bg);
+  --green: var(--success-text);    --green-bg: var(--success-bg);
+
+  /* chart series */
+  --bar-ink: var(--p-500);   --on-ink: #ffffff;
+  --bar-ash: var(--n-300);   --on-ash: var(--on-surface);
+  --bar-blue: var(--s-500);  --on-blue: #ffffff;
+  --scrim: rgba(26,28,28,.45);
+}
+[data-theme="dark"] {
+  --soft: var(--surface-high);
+  --accent: var(--p-400);
+  --accent-text: var(--p-300);
+  --focus: var(--p-300);
+  --d-red: var(--d-400);
+  --d-amber: var(--w-400);
+  --d-green: var(--g-400);
+  --bar-ink: var(--p-400);
+  --bar-ash: var(--n-700);   --on-ash: #e6e1ec;
+  --bar-blue: var(--s-300);  --on-blue: #0f0e16;
+  --scrim: rgba(0,0,0,.62);
+}
+
+/* ═══════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════ */
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-padding-top: 96px; }
+body {
+  font-family: var(--f); font-size: 14px; line-height: 1.5;
+  background: var(--surface-base); color: var(--on-surface);
+  min-height: 100vh; -webkit-font-smoothing: antialiased;
+  transition: background .3s, color .3s;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.wrap {
+  max-width: 1160px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* ═══════════════════════════════════
+   NAVBAR  (floating glass pill)
+═══════════════════════════════════ */
+.navbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; padding-top: 14px; }
+.nav-pill {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 10px 8px 10px; border-radius: var(--r-full);
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--nav-border), inset 0 -1px 0 rgba(0,0,0,.06), var(--nav-shadow);
+  transition: background .3s, box-shadow .3s;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.logo {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+  background: #ffffff; display: block;
+  box-shadow: 0 0 0 1px rgba(80,0,133,.10), 0 2px 8px rgba(80,0,133,.14);
+}
+.logo img { width: 100%; height: 100%; display: block; object-fit: cover; transform: scale(1.3); }
+.brand-name { display: flex; align-items: center; gap: 7px; }
+.brand b { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; color: var(--on-surface); white-space: nowrap; }
+.brand-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--p-500); flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(80,0,133,.7); animation: logopulse 2.8s ease-in-out infinite;
+}
+[data-theme="dark"] .brand-dot { background: #b482ff; box-shadow: 0 0 6px rgba(180,130,255,.8); }
+@keyframes logopulse { 0%,100% { box-shadow: 0 0 5px rgba(80,0,133,.7); } 50% { box-shadow: 0 0 12px rgba(80,0,133,1), 0 0 4px rgba(80,0,133,.4); } }
+.brand span.sub {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--on-surface-dim); padding-left: 12px; margin-left: 2px; border-left: 1px solid var(--outline-variant);
+  white-space: nowrap;
+}
+.tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.tool {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 18px; border: none; border-radius: var(--r-full);
+  background: var(--p-500); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.22), 0 2px 10px rgba(80,0,133,.28), 0 1px 3px rgba(0,0,0,.18);
+  transition: transform .13s ease, box-shadow .13s, background .13s;
+}
+.tool:hover { background: var(--p-400); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.22), 0 8px 22px rgba(80,0,133,.36), 0 2px 5px rgba(0,0,0,.18); }
+.tool:active { transform: translateY(1px); background: var(--p-600); }
+.tool b {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-full);
+  background: #fff; color: var(--p-500); font-size: 10px; font-weight: 800; letter-spacing: 0;
+  display: inline-flex; align-items: center; justify-content: center; margin: 0;
+}
+#helpBtn { width: 36px; padding: 0; font-size: 14px; letter-spacing: 0; }
+.nav-toggle {
+  width: 36px; height: 36px; border-radius: var(--r-full); border: none; cursor: pointer; font-size: 15px;
+  background: rgba(26,28,28,.06); color: var(--on-surface);
+  display: flex; align-items: center; justify-content: center; transition: background .2s, transform .18s;
+}
+[data-theme="dark"] .nav-toggle { background: rgba(255,255,255,.08); }
+.nav-toggle:hover { background: rgba(26,28,28,.10); transform: scale(1.07); }
+[data-theme="dark"] .nav-toggle:hover { background: rgba(255,255,255,.13); }
+
+/* ═══════════════════════════════════
+   HERO  (dark promo card)
+═══════════════════════════════════ */
+.hero { margin-top: 20px; }
+.herocard {
+  --d-red: var(--d-400); --d-amber: var(--w-400); --d-green: var(--g-400);
+  background: var(--dark-surface); color: #fff; border-radius: var(--r-xl);
+  padding: 40px 44px; position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center;
+  box-shadow: 0 4px 28px rgba(0,0,0,.55), 0 1px 4px rgba(0,0,0,.3);
+}
+.herocard::before {
+  content: ''; position: absolute; top: -80px; right: -80px; width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(80,0,133,.30) 0%, transparent 68%); pointer-events: none;
+}
+.herocard::after {
+  content: ''; position: absolute; bottom: -70px; left: -50px; width: 240px; height: 240px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,96,168,.18) 0%, transparent 70%); pointer-events: none;
+}
+.herocard > * { position: relative; z-index: 1; }
+.hero h1 { font-size: 30px; line-height: 1.12; margin: 0 0 12px; font-weight: 800; letter-spacing: -0.03em; color: #fff; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: #b482ff; }
+.hero p { margin: 0 0 20px; color: rgba(255,255,255,.62); max-width: 52ch; font-size: 14px; line-height: 1.68; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.stats span {
+  display: block; min-width: 108px; padding: 14px 16px; border-radius: var(--r-md);
+  background: rgba(255,255,255,.06); box-shadow: inset 0 1px 0 rgba(255,255,255,.10);
+  color: rgba(255,255,255,.55); font-size: 8.5px; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase;
+}
+.stats b { display: block; color: #fff; font-size: 28px; font-weight: 900; letter-spacing: -0.05em; line-height: 1.1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.donutbox { display: flex; align-items: center; gap: 24px; justify-content: center; flex-wrap: wrap; }
+.donutbox svg { width: 170px; height: 170px; flex: 0 0 auto; }
+.dl { display: grid; gap: 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,.82); }
+.dl div {
+  display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 10px; border-radius: var(--r-full);
+  background: rgba(255,255,255,.06); box-shadow: inset 0 1px 0 rgba(255,255,255,.10);
+}
+.dl i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.dl b { font-size: 14px; font-weight: 800; min-width: 20px; letter-spacing: 0; font-variant-numeric: tabular-nums; color: #fff; }
+
+/* ═══════════════════════════════════
+   LAYOUT & HEADINGS
+═══════════════════════════════════ */
+main.wrap { padding-block: 44px 72px; }
+h2.sec { font-size: 22px; margin: 0 0 20px; font-weight: 800; letter-spacing: -0.03em; color: var(--on-surface); }
+
+/* ═══════════════════════════════════
+   BUTTONS
+═══════════════════════════════════ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 36px; padding: 0 16px; border: none; border-radius: var(--r-full);
+  font-family: var(--f); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--p-500); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.22), 0 2px 10px rgba(80,0,133,.28), 0 1px 3px rgba(0,0,0,.18);
+  transition: transform .13s ease, box-shadow .13s, background .13s, border-color .13s;
+}
+.btn:hover { background: var(--p-400); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.22), 0 8px 22px rgba(80,0,133,.36), 0 2px 5px rgba(0,0,0,.18); }
+.btn:active { transform: translateY(1px); background: var(--p-600); box-shadow: inset 0 1px 4px rgba(0,0,0,.24); }
+.btn.y { background: var(--p-500); color: #fff; }
+.btn.ghost {
+  background: transparent; color: var(--p-500); border: 1.5px solid var(--ghost); box-shadow: none;
+}
+[data-theme="dark"] .btn.ghost { color: var(--p-300); border-color: rgba(155,95,224,.2); }
+.btn.ghost:hover { border-color: rgba(80,0,133,.35); background: rgba(80,0,133,.06); box-shadow: 0 4px 14px rgba(80,0,133,.08); }
+[data-theme="dark"] .btn.ghost:hover { border-color: rgba(155,95,224,.35); background: rgba(155,95,224,.07); }
+.btn[disabled] {
+  background: var(--chip-neutral-bg); color: var(--on-surface-variant); box-shadow: none; cursor: default; transform: none; opacity: 1;
+}
+
+/* ═══════════════════════════════════
+   ACT-FIRST CARDS
+═══════════════════════════════════ */
+.hot3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
+.hot {
+  background: var(--surface-lowest); border-radius: var(--r-xl); padding: 26px 26px 24px;
+  box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  transition: background .3s, box-shadow .3s;
+}
+.hot .where {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 13px 5px 9px; border-radius: var(--r-full);
+  font-size: 8.5px; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase; line-height: 1.4;
+  color: rgba(185,28,28,.9); background: rgba(220,38,38,.09);
+  box-shadow: inset 0 1px 0 rgba(220,38,38,.18), inset 0 -1px 0 rgba(0,0,0,.10);
+}
+[data-theme="dark"] .hot .where { color: rgba(248,113,113,.9); background: rgba(220,38,38,.14); }
+.hot .where::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; background: var(--d-400);
+  box-shadow: 0 0 4px rgba(220,38,38,.9); animation: tagpulse 2.4s ease-in-out infinite;
+}
+@keyframes tagpulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .6; transform: scale(1.3); } }
+.hot h3 { font-size: 20px; line-height: 1.15; margin: 0; font-weight: 800; letter-spacing: -0.03em; color: var(--on-surface); text-wrap: balance; }
+.hot p { margin: 0; font-size: 13px; line-height: 1.68; color: var(--on-surface-variant); }
+.hot .row, .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
+
+/* ═══════════════════════════════════
+   JUMP LINKS  (pill chips)
+═══════════════════════════════════ */
+.jump { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+.jump button {
+  border: none; border-radius: var(--r-full); padding: 9px 18px;
+  background: var(--chip-neutral-bg); color: var(--chip-neutral-text);
+  font-size: 12px; font-weight: 600; letter-spacing: -0.01em;
+  transition: background .18s, color .18s, transform .13s;
+}
+.jump button:hover { background: var(--chip-active-bg); color: var(--chip-active-text); transform: translateY(-1px); }
+
+/* ═══════════════════════════════════
+   CARDS
+═══════════════════════════════════ */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface-lowest); border-radius: var(--r-xl); padding: 32px 30px;
+  box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 16px; min-width: 0;
+  scroll-margin-top: 96px; transition: background .3s, box-shadow .3s;
+}
+.card.wide { grid-column: 1 / -1; }
+.card h3 { font-size: 22px; line-height: 1.15; margin: 0; font-weight: 800; letter-spacing: -0.03em; color: var(--on-surface); text-wrap: balance; }
+.card .sub { margin: -6px 0 0; color: var(--on-surface-variant); font-size: 13px; line-height: 1.68; letter-spacing: -0.005em; max-width: 80ch; }
+
+/* legends and rows */
+.lgd { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 11px; font-weight: 600; color: var(--on-surface-variant); }
+.lgd span { display: inline-flex; align-items: center; gap: 7px; }
+.lgd i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1px solid transparent; }
+.sw-ink { background: var(--bar-ink); } .sw-ash { background: var(--bar-ash); } .sw-y { background: var(--bar-blue); }
+.rows { display: grid; gap: 6px; }
+.r { display: grid; grid-template-columns: 150px minmax(0, 1fr) 96px; gap: 12px; align-items: center; padding: 8px 10px; border-left: 4px solid transparent; border-radius: var(--r-sm); }
+.r.act { background: var(--danger-bg); border-left-color: var(--d-red); }
+.r .u { font-weight: 700; font-size: 13px; line-height: 1.25; letter-spacing: -0.01em; color: var(--on-surface); }
+.r .u small { display: block; font-weight: 400; color: var(--on-surface-dim); font-size: 11px; letter-spacing: 0; margin-top: 1px; }
+.r .muted { color: var(--on-surface-variant); font-size: 12.5px; background: var(--soft); padding: 9px 14px; border-radius: var(--r-full); }
+
+/* status pills */
+.st {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: var(--r-full);
+  font-size: 8px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; justify-self: end;
+}
+.st[data-s="Red"] { background: var(--danger-bg); color: var(--danger-text); } .r.act .st[data-s="Red"] { background: var(--surface-lowest); }
+.st[data-s="Amber"] { background: var(--warning-bg); color: var(--warning-text); }
+.st[data-s="Green"] { background: var(--success-bg); color: var(--success-text); }
+.st[data-s="Not shown"] { background: var(--chip-neutral-bg); color: var(--chip-neutral-text); }
+
+/* stacked bars */
+.stack { display: flex; gap: 2px; height: 28px; border-radius: var(--r-full); overflow: hidden; }
+.stack > div { min-width: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+.stack .sw-ink { color: var(--on-ink); } .stack .sw-ash { color: var(--on-ash); } .stack .sw-y { color: var(--on-blue); }
+.stack .tiny { background-image: repeating-linear-gradient(135deg, rgba(128,128,128,.55) 0 2px, transparent 2px 5px); }
+.ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--on-surface-variant); font-weight: 600; margin-bottom: 2px; padding-left: 170px; padding-right: 94px; }
+
+/* style matrix */
+.mx { overflow-x: auto; }
+.mxg { display: grid; grid-template-columns: 150px repeat(6, minmax(64px, 1fr)) 96px; gap: 4px 6px; align-items: center; min-width: 640px; }
+.mxg .h { text-align: center; font-size: 11px; font-weight: 700; line-height: 1.2; padding-bottom: 4px; color: var(--on-surface); letter-spacing: -0.01em; }
+.mxg .h small { display: block; font-weight: 400; color: var(--on-surface-dim); font-size: 10px; letter-spacing: 0; margin-top: 2px; }
+.mxg .u { font-weight: 700; font-size: 13px; padding: 8px 10px; border-left: 4px solid transparent; letter-spacing: -0.01em; color: var(--on-surface); }
+.mxg .u small { display: block; font-weight: 400; color: var(--on-surface-dim); font-size: 11px; letter-spacing: 0; }
+.mxg .c { display: flex; justify-content: center; align-items: center; height: 58px; }
+.mxg .c .bub { width: var(--d, 30px); height: var(--d, 30px); border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 13px; box-shadow: 0 2px 8px rgba(80,0,133,.25); }
+.mxg .c .bub.none { background: transparent; border: 2px dashed var(--on-surface-dim); color: var(--on-surface-dim); width: 30px; height: 30px; font-weight: 500; box-shadow: none; }
+.mxg .rowbg { grid-column: 1 / -1; height: 0; }
+.mxg .actcell { background: var(--danger-bg); }
+.mxg .u.actcell { border-radius: var(--r-sm) 0 0 var(--r-sm); }
+.mxg .stc.actcell { border-radius: 0 var(--r-sm) var(--r-sm) 0; padding-right: 8px; }
+.mxg .stc { display: flex; justify-content: flex-end; align-self: stretch; align-items: center; }
+.mxg .stc.actcell .st[data-s="Red"] { background: var(--surface-lowest); }
+
+/* callout */
+.mean { background: var(--callout); border-radius: var(--r-md); border-left: 4px solid var(--accent); padding: 18px 20px; display: grid; gap: 5px; }
+.mean .eyebrow { font-size: 8px; font-weight: 700; letter-spacing: 0.20em; text-transform: uppercase; color: var(--on-surface-dim); margin-bottom: 3px; }
+.mean b { font-size: 15px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; color: var(--on-surface); }
+.mean p { margin: 0; color: var(--on-surface-variant); font-size: 13px; line-height: 1.6; }
+.mean .nx { font-size: 13px; color: var(--on-surface); } .mean .also { font-size: 12px; color: var(--on-surface-dim); }
+.mean .row { padding-top: 8px; }
+.ok { color: var(--success-text) !important; font-weight: 700; }
+
+/* teamwork map */
+.map svg { width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; }
+.map text { font-family: var(--f); }
+.pl { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 13px; color: var(--on-surface); }
+.pl li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.pl .st { justify-self: start; margin-top: 1px; }
+.pl small { display: block; color: var(--on-surface-variant); font-size: 12px; line-height: 1.55; }
+
+/* themes */
+.chipsel { display: flex; flex-wrap: wrap; gap: 6px; }
+.chipsel button {
+  background: var(--chip-neutral-bg); color: var(--chip-neutral-text); border: none; border-radius: var(--r-full);
+  padding: 8px 16px; font-size: 12px; font-weight: 600; letter-spacing: -0.01em; transition: background .18s, color .18s, box-shadow .18s;
+}
+.chipsel button:hover { color: var(--on-surface); }
+.chipsel button[aria-pressed="true"] { background: var(--chip-active-bg); color: var(--chip-active-text); box-shadow: inset 0 0 0 1.5px rgba(80,0,133,.28); }
+.th { display: grid; gap: 10px; }
+.th .t { display: grid; grid-template-columns: minmax(130px, 220px) 1fr 80px; gap: 14px; align-items: center; font-size: 13px; font-weight: 600; color: var(--on-surface); }
+.th .bar { display: block; height: 10px; border-radius: var(--r-full); background: var(--surface-high); overflow: hidden; }
+[data-theme="dark"] .th .bar { background: rgba(255,255,255,.08); }
+.th .fill { height: 100%; border-radius: var(--r-full); background: var(--accent); box-shadow: 0 0 6px rgba(80,0,133,.22); }
+.th .n { color: var(--on-surface-dim); font-size: 12px; font-weight: 500; text-align: right; }
+
+/* footer note */
+.foot {
+  margin-top: 28px; padding: 22px 28px; border-radius: var(--r-lg); background: var(--surface-lowest);
+  border: 1px solid var(--ghost); font-size: 11px; line-height: 1.6; color: var(--on-surface-variant);
+  display: flex; flex-wrap: wrap; gap: 6px 22px;
+}
+.foot b { color: var(--on-surface); font-weight: 700; }
+
+/* ═══════════════════════════════════
+   SIDE PANEL  (modal surface)
+═══════════════════════════════════ */
+.scrim { position: fixed; inset: 0; background: var(--scrim); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 20; }
+aside.panel {
+  position: fixed; top: 12px; right: 12px; bottom: 12px; width: min(440px, calc(100% - 24px)); z-index: 21; overflow-y: auto;
+  background: var(--surface-lowest); border-radius: var(--r-xl); padding: 26px 28px 28px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.22), 0 4px 16px rgba(0,0,0,.12);
+  display: flex; flex-direction: column; gap: 16px;
+}
+[data-theme="dark"] aside.panel { background: var(--surface-low); box-shadow: 0 28px 72px rgba(0,0,0,.65), 0 6px 20px rgba(0,0,0,.4); }
+.ph { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ph small { color: var(--on-surface-dim); font-size: 9px; font-weight: 700; letter-spacing: 0.20em; text-transform: uppercase; }
+.x {
+  width: 32px; height: 32px; border-radius: var(--r-full); border: none; background: var(--surface-high);
+  display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; color: var(--on-surface-variant);
+  transition: background .14s, color .14s;
+}
+.x:hover { background: var(--outline-variant); color: var(--on-surface); }
+[data-theme="dark"] .x { background: rgba(255,255,255,.08); } [data-theme="dark"] .x:hover { background: rgba(255,255,255,.14); }
+.panel h2 { font-size: 22px; line-height: 1.15; margin: 0; font-weight: 800; letter-spacing: -0.03em; color: var(--on-surface); }
+.panel .why { margin: 0; color: var(--on-surface-variant); font-size: 14px; line-height: 1.65; }
+.tag { font-size: 8px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border-radius: var(--r-full); padding: 4px 10px; background: var(--chip-neutral-bg); color: var(--chip-neutral-text); }
+.plist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.plist li { background: var(--surface-low); border-radius: var(--r-md); padding: 16px 18px; display: grid; grid-template-columns: 1fr; gap: 8px; }
+[data-theme="dark"] .plist li { background: var(--surface-lowest); }
+.plist b { font-size: 13.5px; font-weight: 700; color: var(--on-surface); } .plist small { color: var(--on-surface-dim); font-size: 12px; }
+.plist .pt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.plist .isdone .pt b { color: var(--on-surface-dim); text-decoration: line-through; text-decoration-thickness: 1px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 5px; margin-top: 2px; background: var(--surface-high); border-radius: var(--r-full); }
+[data-theme="dark"] .steps { background: rgba(255,255,255,.07); }
+.stp { border: none; border-radius: var(--r-full); background: transparent; padding: 8px 2px; font-size: 11px; font-weight: 600; letter-spacing: -0.01em; color: var(--on-surface-variant); transition: background .18s, color .18s, box-shadow .18s; }
+.stp.on { background: var(--chip-active-bg); color: var(--chip-active-text); }
+.stp.cur { background: var(--p-500); color: #fff; font-weight: 700; box-shadow: 0 1px 4px rgba(26,28,28,.10), 0 2px 8px rgba(80,0,133,.28); }
+[data-theme="dark"] .stp.cur { background: var(--p-400); }
+.stp:hover:not(.on):not(.cur) { color: var(--on-surface); background: rgba(80,0,133,.06); }
+.stephelp { font-size: 12px; color: var(--on-surface-variant); }
+.dn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dn .dnote { font-size: 12px; color: var(--on-surface-variant); flex: 1 1 auto; }
+.prow { display: flex; justify-content: flex-end; }
+.lnk { background: transparent; border: 0; color: var(--on-surface-dim); font-size: 12px; text-decoration: underline; padding: 2px 0; }
+.lnk:hover { color: var(--on-surface); }
+.help { display: grid; gap: 14px; } .help p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--on-surface-variant); } .help p b { color: var(--on-surface); }
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
+@media (max-width: 860px) {
+  .herocard { grid-template-columns: 1fr; padding: 32px 26px; }
+  .hot3, .cards { grid-template-columns: 1fr; }
+  .brand span.sub { display: none; }
+  .r { grid-template-columns: 1fr auto; } .r .b { grid-column: 1 / -1; grid-row: 2; }
+  .ends { padding-left: 8px; padding-right: 8px; }
+  .th .t { grid-template-columns: 1fr 70px; } .th .bar { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 600px) {
+  .wrap { padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+  .nav-pill { padding: 6px; }
+  .brand b { font-size: 14px; }
+  .tool:not(#helpBtn) { padding: 0 14px; }
+  .mxg { min-width: 0; grid-template-columns: 82px repeat(6, minmax(0, 1fr)) 34px; gap: 4px 2px; }
+  .mxg .h { writing-mode: vertical-rl; transform: rotate(180deg); height: 84px; font-size: 11px; text-align: left; padding: 0; white-space: nowrap; margin: 0 auto; }
+  .mxg .h small { display: none; }
+  .mxg .u { font-size: 12px; padding: 4px; } .mxg .u small { font-size: 10.5px; }
+  .mxg .c { height: 44px; } .mxg .c .bub { width: min(var(--d, 30px), 34px); height: min(var(--d, 30px), 34px); font-size: 12px; } .mxg .c .bub.none { width: 24px; height: 24px; }
+  .mxg .stc .w { display: none; } .mxg .stc .st { padding: 3px 7px; }
+  .card { padding: 22px 18px; border-radius: var(--r-lg); }
+  .hot { border-radius: var(--r-lg); padding: 22px 20px; }
+  .herocard { border-radius: var(--r-lg); }
+  .hero h1 { font-size: 25px; }
+  .foot { padding: 18px 20px; }
+}
+@media (prefers-reduced-motion: no-preference) { aside.panel { animation: slide .18s ease-out; } @keyframes slide { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } } }
+@media (prefers-reduced-motion: reduce) { .brand-dot, .hot .where::before { animation: none; } }
+
+
+/* ═══════════════════════════════════
+   EXECUTIVE VIEW (built only from the tokens above)
+═══════════════════════════════════ */
+html { scroll-padding-top: 96px; }
+button.u, button.hmc, select { font-family: var(--f); }
+
+/* toolbar: tabs + department dropdown */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 16px; }
+.seg2 { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 5px; background: var(--surface-high); border-radius: var(--r-full); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg2::-webkit-scrollbar { display: none; }
+[data-theme="dark"] .seg2 { background: rgba(255,255,255,.07); }
+.seg2 .stp { padding: 9px 20px; font-size: 12px; white-space: nowrap; }
+.dd { display: flex; align-items: center; gap: 12px; }
+.dd label { font-size: 8.5px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; color: var(--on-surface-dim); white-space: nowrap; }
+.dd select {
+  appearance: none; -webkit-appearance: none; min-width: 240px; padding: 11px 46px 11px 20px; cursor: pointer;
+  font-size: 13px; font-weight: 700; letter-spacing: -.01em; color: var(--on-surface);
+  background: var(--surface-lowest) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237B2FBF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center;
+  border: 1.5px solid var(--outline-variant); border-radius: var(--r-full); box-shadow: var(--shadow-chip);
+}
+.dd select:hover { border-color: var(--p-400); }
+.dd select option { background: var(--surface-lowest); color: var(--on-surface); }
+
+/* hero */
+.scopepill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--r-full); background: rgba(255,255,255,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.10); color: rgba(255,255,255,.78); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
+.scopepill i { width: 6px; height: 6px; border-radius: 50%; background: #b482ff; box-shadow: 0 0 6px rgba(180,130,255,.9); }
+.hero .stats { margin-top: 4px; }
+
+/* headings */
+main.wrap { padding-block: 32px 64px; }
+.secthead { margin: 0 0 18px; }
+.secthead + .hot3, .secthead + .cards { margin-top: 0; }
+.blockgap { margin-top: 44px; }
+h2.sec { margin: 0 0 6px; }
+.secsub { color: var(--on-surface-variant); font-size: 14px; line-height: 1.6; max-width: 70ch; }
+.hot3 { margin-bottom: 0; }
+.cards { gap: 16px; }
+
+/* insight cards */
+.srcs { display: flex; flex-wrap: wrap; gap: 6px; }
+.src { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--r-full); font-size: 8.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: var(--chip-active-bg); color: var(--chip-active-text); }
+.hot .where.amber { color: var(--warning-text); background: var(--warning-bg); box-shadow: inset 0 1px 0 var(--warning-border); }
+.hot .where.amber::before { background: var(--d-amber); box-shadow: 0 0 4px rgba(217,119,6,.8); }
+[data-theme="dark"] .hot .where.amber { color: var(--w-300); }
+.hot .do { color: var(--on-surface); font-weight: 600; font-size: 13.5px; line-height: 1.5; margin-top: auto; padding-top: 6px; }
+.hot .do i { font-style: normal; color: var(--accent-text); margin-right: 6px; }
+.calm { grid-column: 1 / -1; }
+
+/* signals strip */
+.signals { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 18px; }
+.signals .lab { font-size: 8.5px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; color: var(--on-surface-dim); margin-right: 4px; }
+.sig { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: var(--r-full); font-size: 12px; font-weight: 600; background: var(--chip-active-bg); color: var(--chip-active-text); }
+.sig::before { content: '✓'; font-size: 11px; font-weight: 800; }
+.sig.soon { background: transparent; color: var(--on-surface-dim); border: 1.5px dashed var(--outline-variant); font-weight: 500; }
+.sig.soon::before { content: '+'; }
+
+/* heat map and map tables */
+.hm { overflow-x: auto; }
+.hmr { display: grid; grid-template-columns: 180px repeat(var(--cols, 6), minmax(0, 1fr)); gap: 6px; align-items: center; padding: 6px 8px; border-radius: var(--r-sm); min-width: 680px; }
+.hmr.sel { background: var(--chip-active-bg); }
+.hmr.dim { opacity: .5; }
+.hmr.head { padding-bottom: 2px; }
+.hmr .h { text-align: center; font-size: 11px; font-weight: 700; line-height: 1.2; color: var(--on-surface); letter-spacing: -.01em; }
+.hmr .h small { display: block; font-weight: 400; color: var(--on-surface-dim); font-size: 10px; letter-spacing: 0; margin-top: 2px; }
+button.u { background: transparent; border: 0; text-align: left; border-radius: var(--r-sm); padding: 6px 8px; }
+button.u:hover { background: var(--ghost); }
+.hmr .u { font-weight: 700; font-size: 13px; line-height: 1.25; letter-spacing: -.01em; color: var(--on-surface); }
+.hmr .u small { display: block; font-weight: 400; color: var(--on-surface-dim); font-size: 11px; letter-spacing: 0; margin-top: 1px; }
+.hmc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 100%; min-height: 36px; padding: 6px 8px; border: 0; border-radius: var(--r-full); font-size: 11px; font-weight: 700; letter-spacing: -.005em; line-height: 1.2; text-align: center; transition: transform .12s, box-shadow .12s; }
+.hmc .row1 { display: inline-flex; align-items: center; gap: 6px; }
+.hmc small { font-size: 9.5px; font-weight: 500; opacity: .85; }
+button.hmc:hover { transform: translateY(-1px); box-shadow: var(--shadow-chip); }
+.hmc[data-s="Red"] { background: var(--danger-bg); color: var(--danger-text); box-shadow: inset 0 0 0 1.5px var(--danger-border); }
+.hmc[data-s="Amber"] { background: var(--warning-bg); color: var(--warning-text); box-shadow: inset 0 0 0 1.5px var(--warning-border); }
+.hmc[data-s="Green"] { background: var(--success-bg); color: var(--success-text); box-shadow: inset 0 0 0 1.5px var(--success-border); }
+.hmc[data-s="Info1"] { background: var(--chip-active-bg); color: var(--chip-active-text); }
+.hmc[data-s="Info2"] { background: var(--p-400); color: #fff; }
+[data-theme="dark"] .hmc[data-s="Info2"] { background: var(--p-500); }
+.hmc[data-s="Even"] { background: var(--chip-neutral-bg); color: var(--chip-neutral-text); }
+.hmc.ns { background: var(--chip-neutral-bg); color: var(--chip-neutral-text); font-weight: 600; cursor: default; }
+.hmc .g { font-size: 9px; }
+.legendrow { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 11px; font-weight: 600; color: var(--on-surface-variant); }
+.legendrow .st { justify-self: auto; }
+
+/* takeaway line under every chart */
+.take { display: grid; gap: 3px; border-left: 4px solid var(--accent); padding: 4px 0 4px 16px; }
+.take b { font-size: 15px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; color: var(--on-surface); }
+.take b.ok { color: var(--success-text); }
+.take span { font-size: 13px; color: var(--on-surface-variant); line-height: 1.5; }
+.take span i { font-style: normal; color: var(--accent-text); font-weight: 800; margin-right: 6px; }
+.badge { align-self: flex-start; font-size: 8px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: var(--r-full); padding: 4px 10px; background: var(--chip-neutral-bg); color: var(--chip-neutral-text); }
+.chead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+
+/* donut cards */
+.dwrap { display: flex; align-items: center; justify-content: center; gap: 26px; flex-wrap: wrap; padding: 6px 0; }
+.dwrap svg { width: 168px; height: 168px; flex: 0 0 auto; }
+.dwrap svg text { font-family: var(--f); }
+.lg { display: grid; gap: 10px; min-width: 170px; }
+.lg div { display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; font-size: 12.5px; color: var(--on-surface-variant); line-height: 1.3; }
+.lg i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.lg b { color: var(--on-surface); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* radar */
+.rwrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.rwrap svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+.rwrap svg text { font-family: var(--f); }
+.rside { display: grid; gap: 16px; }
+.sb { display: grid; grid-template-columns: minmax(110px, 160px) 1fr 84px; gap: 14px; align-items: center; font-size: 13px; }
+.sb .nm { font-weight: 700; color: var(--on-surface); letter-spacing: -.01em; line-height: 1.25; }
+.sb .nm small { display: block; font-weight: 400; color: var(--on-surface-dim); font-size: 11px; letter-spacing: 0; }
+.sb .tr { display: block; height: 14px; border-radius: var(--r-full); background: var(--surface-high); overflow: hidden; }
+[data-theme="dark"] .sb .tr { background: rgba(255,255,255,.08); }
+.sb .tr i { display: block; height: 100%; border-radius: var(--r-full); background: var(--accent); }
+.sb .n { text-align: right; color: var(--on-surface-dim); font-size: 12px; font-weight: 500; }
+.keyline { font-size: 11px; color: var(--on-surface-dim); display: flex; gap: 14px; flex-wrap: wrap; }
+.keyline span { display: inline-flex; align-items: center; gap: 6px; }
+.keyline i { width: 18px; height: 0; border-top: 3px solid var(--accent); display: block; }
+.keyline i.d { border-top: 2px dashed var(--on-surface-dim); }
+
+/* trait meters */
+.meters { display: grid; gap: 22px; }
+.meter { display: grid; gap: 10px; }
+.meter + .meter { border-top: 1px solid var(--ghost); padding-top: 20px; }
+.mt { font-size: 14px; font-weight: 800; letter-spacing: -.02em; color: var(--on-surface); }
+.poles { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; font-weight: 600; color: var(--on-surface-variant); }
+.stack.big { height: 36px; }
+.stack.tall { height: 36px; }
+.stack .sw-ink { color: var(--on-ink); }
+
+/* alignment factors */
+.facs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.fac { background: var(--surface-lowest); border-radius: var(--r-xl); padding: 24px 24px 22px; box-shadow: var(--shadow-card); display: grid; gap: 10px; align-content: start; min-width: 0; }
+.fac .ft { font-size: 8.5px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; color: var(--on-surface-dim); }
+.fac .fb { font-size: 26px; line-height: 1.1; font-weight: 900; letter-spacing: -.04em; color: var(--on-surface); }
+.fac .fb small { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--on-surface-variant); margin-top: 4px; }
+.fac .stack { height: 12px; }
+.fac p { margin: 0; font-size: 12.5px; color: var(--on-surface-variant); line-height: 1.5; }
+.fit .hmc small { display: block; }
+.fitc { min-height: 52px; }
+
+.th .t { grid-template-columns: minmax(130px, 220px) 1fr 80px; }
+.foot { margin-top: 36px; }
+
+@media (max-width: 1000px) { .facs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rwrap { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .sb { grid-template-columns: 1fr 70px; } .sb .tr { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 760px) {
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .dd { justify-content: space-between; } .dd select { flex: 1; min-width: 0; }
+  .seg2 { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; } .seg2 .stp { padding: 9px 6px; font-size: 11px; }
+}
+@media (max-width: 600px) {
+  .facs { grid-template-columns: 1fr; }
+  .hmr { grid-template-columns: 96px repeat(var(--cols, 6), minmax(0, 1fr)); gap: 4px; min-width: 0; padding: 6px 4px; }
+  .hmr.head .h { writing-mode: vertical-rl; transform: rotate(180deg); height: 100px; font-size: 11px; text-align: left; padding: 0; white-space: nowrap; margin: 0 auto; }
+  .hmr .h small { display: none; }
+  .hmr .u { font-size: 12px; } .hmr .u small { font-size: 10px; }
+  .hmc { min-height: 34px; padding: 4px; } .hmc .w, .hmc small { display: none; } .hmc.ns { font-size: 0; } .hmc.ns::after { content: '–'; font-size: 12px; }
+  .fitc .w, .hmc.txt .w { display: inline; font-size: 9.5px; } .hmc.txt { border-radius: var(--r-sm); }
+  .fit .fitc { font-size: 9px; } .fit .fitc .row1 .w { display: none; } .fit .fitc small { display: none; }
+  .fit .hmc[data-s="Even"] .w { display: none; }
+  .dwrap { gap: 16px; }
+}
+</style>
+
+<header class="navbar"><div class="wrap">
+  <div class="nav-pill">
+    <div class="brand">
+      <span class="logo"><img src="data:image/png;base64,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" alt="Calybrate logo"></span>
+      <div class="brand-name"><b>Calybrate Me</b><span class="brand-dot"></span></div>
+      <span class="sub">Organisation insights</span>
+    </div>
+    <div class="tools">
+      <button class="nav-toggle" id="toggle" aria-label="Toggle theme"><span id="icon">☾</span></button>
+    </div>
+  </div>
+</div></header>
+<div class="wrap"><div class="toolbar" id="toolbar"></div></div>
+<div id="heroMount"></div>
+<main class="wrap" id="main"></main>
+
+<script>/* Calybrate Me mock-up core: synthetic organisation + the specification's tile rules.
+   Dashboard layer holds categories only (spec section 3.1). */
+(function (root) {
+  const STYLES = ['Commanding', 'Visionary', 'Affiliative', 'Democratic', 'Pace-setting', 'Coaching'];
+  const STYLE_DESC = {
+    'Commanding': 'Sets direction firmly and expects it to be followed',
+    'Visionary': 'Moves people toward a shared long-term picture',
+    'Affiliative': 'Builds bonds and keeps relationships steady',
+    'Democratic': 'Seeks people’s input before deciding',
+    'Pace-setting': 'Sets high standards by example and expects the same',
+    'Coaching': 'Develops people for the future',
+  };
+  const DIRECTING = ['Commanding', 'Pace-setting'];
+  const PEOPLE = ['Affiliative', 'Democratic', 'Coaching'];
+  const THEMES = ['Delegation', 'Difficult conversations', 'Involving others in decisions', 'Developing others',
+    'Setting direction', 'Managing under pressure', 'Adapting plans', 'Closing decisions',
+    'Receptiveness to others', 'Letting go of detail'];
+
+  function rng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const MIN_GROUP = 5;
+
+  // ---- unit definitions (planted patterns; spec section 10)
+  const UNITS = [
+    { id: 'ops', expect: { 1: 'Red', 2: 'Red', 3: 'Amber', 4: 'Green', 5: 'Green' }, name: 'Operations', n: 32, leaders: 13, seed: 11,
+      lead: { 'Commanding': 5, 'Pace-setting': 4, 'Democratic': 1 }, pFlat: 0.08, pNone: 0,
+      pLR: 0.66, lrStyles: ['Affiliative', 'Coaching'], pHB: 0.12, hbStyles: ['Democratic'],
+      press: [0.4, 0.45, 0.15], tf4: [0.42, 0.36], settle: 0.3, open: 0.3, method: [0.5, 0.3],
+      sn1: [0.6, 0.2], sn5: [0.55, 0.25],
+      themes: [3, 4, 2, 2, 1, 4, 1, 1, 2, 3] },
+    { id: 'fin', expect: { 1: 'Amber', 2: 'Green', 3: 'Red', 4: 'Amber', 5: 'Green' }, name: 'Finance', n: 18, leaders: 8, seed: 23,
+      lead: { 'Commanding': 3, 'Pace-setting': 4, 'Democratic': 2, 'Visionary': 1, 'Affiliative': 1, 'Coaching': 1.4 }, pFlat: 0.05, pNone: 0,
+      pLR: 0.12, lrStyles: ['Coaching', 'Affiliative'], pHB: 0.08, hbStyles: ['Visionary'],
+      press: [0.2, 0.68, 0.12], tf4: [0.2, 0.56], settle: 0.3, open: 0.3, method: [0.55, 0.25],
+      sn1: [0.5, 0.3], sn5: [0.5, 0.3],
+      themes: [2, 4, 4, 1, 1, 3, 1, 2, 4, 1] },
+    { id: 'sal', expect: { 1: 'Amber', 2: 'Green', 3: 'Green', 4: 'Green', 5: 'Amber' }, name: 'Sales', n: 26, leaders: 10, seed: 37,
+      lead: { 'Visionary': 3, 'Commanding': 3, 'Democratic': 1.5, 'Coaching': 1.2, 'Affiliative': 1.4, 'Pace-setting': 1.2 }, pFlat: 0.05, pNone: 0,
+      pLR: 0.1, lrStyles: ['Pace-setting', 'Democratic'], pHB: 0.1, hbStyles: ['Coaching'],
+      press: [0.55, 0.25, 0.2], tf4: [0.4, 0.4], settle: 0.52, open: 0.2, method: [0.5, 0.25],
+      sn1: [0.25, 0.55], sn5: [0.52, 0.28],
+      themes: [1, 2, 2, 3, 2, 2, 3, 3, 1, 3] },
+    { id: 'tec', expect: { 1: 'Amber', 2: 'Amber', 3: 'Green', 4: 'Green', 5: 'Amber' }, name: 'Technology', n: 24, leaders: 9, seed: 41,
+      lead: { 'Visionary': 3, 'Democratic': 3, 'Coaching': 2, 'Pace-setting': 1.2, 'Commanding': 1.2, 'Affiliative': 1.2 }, pFlat: 0.05, pNone: 0,
+      pLR: 0.05, lrStyles: ['Commanding'], pHB: 0.35, hbStyles: ['Visionary', 'Commanding'],
+      press: [0.5, 0.22, 0.28], tf4: [0.42, 0.34], settle: 0.15, open: 0.52, method: [0.18, 0.62],
+      sn1: [0.08, 0.72], sn5: [0.08, 0.72],
+      themes: [3, 2, 1, 1, 4, 1, 1, 3, 2, 3] },
+    { id: 'cc', cover: true, expect: { 1: 'Green', 2: 'Green', 3: 'Green', 4: 'Green', 5: 'Green' }, name: 'Customer Care', n: 14, leaders: 7, seed: 53,
+      lead: { 'Affiliative': 3, 'Coaching': 3, 'Democratic': 2, 'Pace-setting': 2, 'Commanding': 1, 'Visionary': 1 }, pFlat: 0.0, pNone: 0,
+      pLR: 0.06, lrStyles: ['Commanding'], pHB: 0.06, hbStyles: ['Democratic'],
+      press: [0.5, 0.2, 0.3], tf4: [0.28, 0.52], settle: 0.3, open: 0.3, method: [0.6, 0.2],
+      sn1: [0.74, 0.08], sn5: [0.72, 0.1],
+      themes: [2, 3, 1, 1, 2, 4, 1, 2, 1, 2] },
+    { id: 'pc', cover: true, expect: { 1: 'Green', 2: 'Green', 3: 'Green', 4: 'Green', 5: 'Green' }, name: 'People and Culture', n: 10, leaders: 5, seed: 67,
+      lead: { 'Coaching': 2, 'Visionary': 2, 'Democratic': 2, 'Affiliative': 2, 'Commanding': 1, 'Pace-setting': 1 }, pFlat: 0.0, pNone: 0,
+      pLR: 0.05, lrStyles: ['Commanding'], pHB: 0.05, hbStyles: ['Visionary'],
+      press: [0.5, 0.25, 0.25], tf4: [0.3, 0.3], settle: 0.3, open: 0.3, method: [0.35, 0.35],
+      sn1: [0.4, 0.4], sn5: [0.4, 0.4],
+      themes: [1, 2, 2, 2, 2, 1, 2, 1, 2, 1] },
+    { id: 'leg', name: 'Legal', n: 4, leaders: 2, seed: 79,
+      lead: { 'Pace-setting': 2, 'Commanding': 1, 'Democratic': 1 }, pFlat: 0, pNone: 0,
+      pLR: 0.2, lrStyles: ['Coaching'], pHB: 0.2, hbStyles: ['Visionary'],
+      press: [0.5, 0.3, 0.2], tf4: [0.5, 0.25], settle: 0.5, open: 0.1, method: [0.5, 0.25],
+      sn1: [0.5, 0.25], sn5: [0.5, 0.25],
+      themes: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
+  ];
+
+  // invited counts (incomplete sets are returned to the participant and never enter the layer)
+  const INVITED = { ops: 36, fin: 20, sal: 29, tec: 26, cc: 17, pc: 10, leg: 5 };
+  const INCOMPLETE = { ops: 2, fin: 1, sal: 2, tec: 1, cc: 2, pc: 0, leg: 1 };
+
+  function pick(r, pA, pB) { const x = r(); return x < pA ? 'A' : (x < pA + pB ? 'B' : 'N'); }
+  function wchoice(r, items, weights) {
+    const tot = weights.reduce((a, b) => a + b, 0); let x = r() * tot;
+    for (let i = 0; i < items.length; i++) { x -= weights[i]; if (x < 0) return items[i]; }
+    return items[items.length - 1];
+  }
+
+  function makePerson(u, idx, isLeader, r) {
+    const p = { ref: u.id + '-' + (idx + 1), unit: u.id, scenario: isLeader ? 2 : 1 };
+    // facet reads: 'A' first pole countable, 'B' second pole countable, 'N' not countable
+    p.tf4 = pick(r, u.tf4[0], u.tf4[1]);          // A = candour (truth), B = harmony
+    const rs = r();                               // posture
+    const jp3 = rs < u.settle ? 'A' : (rs < u.settle + u.open ? 'B' : (r() < 0.5 ? 'A' : 'B'));
+    p.jp3 = jp3;
+    p.posture = rs < u.settle ? 'settle' : (rs < u.settle + u.open ? 'open' : 'neither');
+    p.sn4 = pick(r, u.method[0], u.method[1]);    // A = established method, B = own approach
+    p.sn1 = pick(r, u.sn1[0], u.sn1[1]);          // A = concrete, B = abstract
+    p.sn5 = pick(r, u.sn5[0], u.sn5[1]);          // A = literal, B = figurative
+    // themes
+    const pool = THEMES.slice(), w = u.themes.slice(), th = [];
+    for (let k = 0; k < 3; k++) {
+      const t = wchoice(r, pool, w); const i = pool.indexOf(t);
+      th.push(t); pool.splice(i, 1); w.splice(i, 1);
+    }
+    p.themes = th;
+    if (!isLeader) return p;
+    // leadership block
+    const q = r();
+    p.shape = q < u.pFlat ? 'Flat' : (q < u.pFlat + 0.25 ? 'Lightly differentiated' : 'Differentiated');
+    p.ordering = r() < u.pNone ? 'none' : 'groups';
+    const names = Object.keys(u.lead), wts = names.map((n) => u.lead[n]);
+    if (p.shape === 'Flat' || p.ordering === 'none') p.leading = [];
+    else if (u.cover) { p.leading = [STYLES[idx % 6], STYLES[(idx + 3) % 6]]; }
+    else {
+      p.leading = [wchoice(r, names, wts)];
+      if (r() < 0.4) { const rest = names.filter((n) => !p.leading.includes(n)); if (rest.length) p.leading.push(wchoice(r, rest, rest.map((n) => u.lead[n]))); }
+    }
+    // classification: at most two gaps
+    p.cls = {}; STYLES.forEach((s) => { p.cls[s] = p.leading.includes(s) ? 'AH' : 'AL'; });
+    let gaps = 0;
+    if (r() < u.pLR && gaps < 2) { const s = u.lrStyles[Math.floor(r() * u.lrStyles.length)]; p.cls[s] = 'LR'; gaps++; }
+    if (r() < u.pLR * 0.35 && gaps < 2) { const c = u.lrStyles.filter((s) => p.cls[s] !== 'LR'); if (c.length) { p.cls[c[0]] = 'LR'; gaps++; } }
+    if (r() < u.pHB && gaps < 2) { const c = u.hbStyles.filter((s) => p.cls[s] !== 'LR'); if (c.length) { p.cls[c[Math.floor(r() * c.length)]] = 'HB'; gaps++; } }
+    if (r() < 0.03) { const s = STYLES[Math.floor(r() * 6)]; if (p.cls[s] === 'AL') p.cls[s] = 'SUP'; }
+    const y = r();
+    p.pressure = y < u.press[0] ? 'hold' : (y < u.press[0] + u.press[1] ? 'dir' : 'ppl');
+    return p;
+  }
+
+  function buildOrg() {
+    const people = [];
+    UNITS.forEach((u) => {
+      let best = null;
+      for (let tries = 0; tries < 3000; tries++) {
+        const r = rng(u.seed + tries * 101);
+        const grp = [];
+        for (let i = 0; i < u.n; i++) grp.push(makePerson(u, i, i < u.leaders, r));
+        if (!best) best = grp;
+        if (!u.expect) break;
+        const res = computeUnit(u, grp);
+        if (Object.keys(u.expect).every((k) => res.tiles[k].status === u.expect[k])) { best = grp; break; }
+      }
+      best.forEach((p) => people.push(p));
+    });
+    return people;
+  }
+
+  // ---- helpers
+  const cnt = (n) => (n === 1 || n === 2 ? 'fewer than 3' : String(n));
+  const cntNum = (n) => (n === 0 ? 'none' : cnt(n));
+  const evidence = (n) => (n >= 10 ? 'Firm' : (n >= MIN_GROUP ? 'Indicative' : 'Not shown'));
+  const quant = (s) => (s >= 0.75 ? 'Nearly all' : s >= 0.5 ? 'Most' : s >= 0.25 ? 'Some' : 'Few');
+  const join = (a) => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+  const lc = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+
+  const THREE = (s, a, b) => (s < a ? 'Green' : (s < b ? 'Amber' : 'Red'));
+
+  const CONSEQ = {
+    'Coaching': 'so development conversations may depend on individual initiative',
+    'Visionary': 'so a shared long-term picture may depend on individual initiative',
+    'Affiliative': 'so building team cohesion may depend on individual initiative',
+    'Democratic': 'so seeking input before deciding may depend on individual initiative',
+    'Commanding': 'so firm direction in a crisis may need to come from outside the leadership group',
+    'Pace-setting': 'so standards set by example may depend on people outside the leadership group',
+  };
+  const PRIORITY = ['Coaching', 'Visionary', 'Affiliative', 'Democratic', 'Commanding', 'Pace-setting'];
+
+
+  // ---- short copy for the glance view: headline, why it matters, one-line action
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function decorate(out, u) {
+    const t = out.tiles;
+    const T1 = t[1];
+    if (T1.status !== 'Not shown') {
+      if (T1.uncovered.length) {
+        const f = PRIORITY.filter((s) => T1.uncovered.includes(s));
+        T1.head = f.length === 1 ? `No leader leads with ${f[0]}` : (f.length === 2 ? `No leader leads with ${f[0]} or ${f[1]}` : `${f.length} of 6 styles have no leader`);
+        T1.why = cap(CONSEQ[f[0]].replace(/^so /, '')) + '.';
+        T1.act = `Pair with ${/^[AEIOU]/.test(f[0]) ? 'an' : 'a'} ${f[0]} leader elsewhere`;
+      } else { T1.head = 'All six styles are covered'; T1.why = 'Leadership range is broad.'; T1.act = 'Keep as is'; }
+    }
+    const T2 = t[2];
+    if (T2.status !== 'Not shown') {
+      const lead = (k) => T2.lrLeaders !== undefined ? 0 : 0;
+      const leaders = out.leaderList || [];
+      T2.lrN = leaders.filter((p) => STYLES.some((s) => p.cls[s] === 'LR')).length;
+      T2.hbN = leaders.filter((p) => STYLES.some((s) => p.cls[s] === 'HB')).length;
+      if (T2.status === 'Green') { T2.head = 'Little gap between instinct and practice'; T2.why = 'Most leaders work in line with their instinct.'; T2.act = 'Keep as is'; }
+      else if (T2.lrN >= T2.hbN) { T2.head = `${cap(cnt(T2.lrN))} leaders stretch beyond instinct`; T2.why = 'Stretch costs effort and is the first thing to go under strain.'; T2.act = 'Protect workload; add peer support'; }
+      else { T2.head = `${cap(cnt(T2.hbN))} leaders hold back a strength`; T2.why = 'A style they are built for is going unused.'; T2.act = 'Create openings for that style'; }
+    }
+    const T3 = t[3];
+    if (T3.status !== 'Not shown') {
+      const sd = T3.dir / T3.eligible, sp = T3.ppl / T3.eligible;
+      if (sd >= 0.25) { T3.head = `${quant(sd)} leaders shift to directing under pressure`; T3.why = 'Expect quieter dissent in busy periods.'; T3.act = T3.status === 'Green' ? 'Keep as is' : 'Agree a pressure protocol'; }
+      else if (sp >= 0.25) { T3.head = `${quant(sp)} leaders move toward people under pressure`; T3.why = 'Decisions may slow while they check in.'; T3.act = 'Keep as is'; }
+      else { T3.head = 'Leaders hold steady under pressure'; T3.why = 'Their approach stays the same when stakes rise.'; T3.act = 'Keep as is'; }
+    }
+    const T4 = t[4];
+    if (T4.status !== 'Not shown') {
+      if (T4.status === 'Green') { T4.head = 'No strong lean on disagreement'; T4.why = 'How it is handled depends on who is in the room.'; T4.act = 'Keep as is'; }
+      else if (T4.side === 'harmony') { T4.head = 'Disagreement will surface late'; T4.why = 'Problems tend to be raised privately.'; T4.act = 'Add a devil’s-advocate role'; }
+      else { T4.head = 'Disagreement will be open, and blunt'; T4.why = 'Quieter voices may not be heard.'; T4.act = 'Agree how directly feedback is given'; }
+    }
+    const T5 = t[5];
+    if (T5.status !== 'Not shown') {
+      if (T5.status === 'Green') { T5.head = 'Mixed approach to decisions'; T5.why = 'A change plan will suit some and strain others.'; T5.act = 'Keep as is'; }
+      else if (T5.side === 'settle') { T5.head = 'Decides early and prefers a plan'; T5.why = 'Open-ended change may feel slow.'; T5.act = 'Give change plans clear milestones'; }
+      else { T5.head = 'Keeps options open'; T5.why = 'A tightly planned change may feel rigid.'; T5.act = 'Give change plans more runway'; }
+    }
+    const T7 = t[7];
+    if (T7.status !== 'Not shown') {
+      const a = T7.top[0].theme;
+      T7.head = `Top theme: ${lc(a)}`; T7.why = `Also recurring: ${join(T7.top.slice(1).map((x) => lc(x.theme)))}.`; T7.act = `Offer a programme on ${lc(a)}`;
+    }
+  }
+
+  function computeUnit(u, all) {
+    const ppl = all.filter((p) => p.unit === u.id);
+    const leaders = ppl.filter((p) => p.scenario === 2);
+    const out = { unit: u, n: ppl.length, leadersN: leaders.length, leaderList: leaders, tiles: {} };
+    const GREEN_ACTION = 'No change needed now. Re-check at the next assessment.';
+
+    // ---- evidence strip (tile 8)
+    const elig1 = leaders.filter((p) => p.shape !== 'Flat' && p.ordering !== 'none');
+    out.evidence = {
+      invited: INVITED[u.id], complete: ppl.length, incomplete: INCOMPLETE[u.id],
+      leaders: leaders.length, eligible1: elig1.length,
+      flat: leaders.filter((p) => p.shape === 'Flat').length,
+      noOrder: leaders.filter((p) => p.ordering === 'none').length,
+      suppressed: leaders.reduce((a, p) => a + STYLES.filter((s) => p.cls[s] === 'SUP').length, 0),
+      labels: { 1: evidence(elig1.length), 2: evidence(leaders.length), 3: evidence(leaders.length), 4: evidence(ppl.length), 5: evidence(ppl.length), 7: evidence(ppl.length) },
+    };
+
+    // ---- tile 1
+    {
+      const T = { id: 1, label: out.evidence.labels[1], eligible: elig1.length };
+      if (T.label === 'Not shown') T.status = 'Not shown';
+      else {
+        T.counts = {}; STYLES.forEach((s) => { T.counts[s] = elig1.filter((p) => p.leading.includes(s)).length; });
+        T.uncovered = STYLES.filter((s) => T.counts[s] === 0);
+        T.concentrated = STYLES.filter((s) => T.counts[s] >= 0.9 * elig1.length);
+        T.status = T.uncovered.length === 0 ? 'Green' : (T.uncovered.length === 1 ? 'Amber' : 'Red');
+        const top = STYLES.slice().sort((a, b) => T.counts[b] - T.counts[a]).slice(0, 2);
+        const first = PRIORITY.find((s) => T.uncovered.includes(s));
+        if (T.uncovered.length) {
+          T.insight = `Most leaders in ${u.name} lead with ${join(top.map((s) => s.toLowerCase()))} styles. None has ${join(T.uncovered)} among their leading styles, ${CONSEQ[first]}.`;
+          T.action = first === 'Coaching'
+            ? 'Run a coaching-skills cohort, or pair leaders with a colleague in another unit whose leading styles include Coaching. Re-check at the next assessment.'
+            : `Pair leaders with a colleague in another unit whose leading styles include ${first}, and offer a short development session on it. Re-check at the next assessment.`;
+        } else {
+          T.insight = `Every one of the six styles is among the leading styles of at least one leader in ${u.name}.`;
+          T.action = GREEN_ACTION;
+        }
+        T.owner = 'Learning and development lead, with the unit head';
+      }
+      out.tiles[1] = T;
+    }
+
+    // ---- tile 2
+    {
+      const T = { id: 2, label: out.evidence.labels[2], eligible: leaders.length };
+      if (T.label === 'Not shown') T.status = 'Not shown';
+      else {
+        T.lr = {}; T.hb = {}; T.al = {};
+        STYLES.forEach((s) => {
+          T.lr[s] = leaders.filter((p) => p.cls[s] === 'LR').length;
+          T.hb[s] = leaders.filter((p) => p.cls[s] === 'HB').length;
+          T.al[s] = leaders.filter((p) => p.cls[s] === 'AH' || p.cls[s] === 'AL').length;
+        });
+        T.gapLeaders = leaders.filter((p) => STYLES.some((s) => p.cls[s] === 'LR' || p.cls[s] === 'HB')).length;
+        const share = T.gapLeaders / leaders.length; T.share = share;
+        T.status = THREE(share, 0.25, 0.5);
+        const lrTop = STYLES.slice().sort((a, b) => T.lr[b] - T.lr[a])[0];
+        const hbTop = STYLES.slice().sort((a, b) => T.hb[b] - T.hb[a])[0];
+        const lrAll = STYLES.filter((s) => T.lr[s] >= 3);
+        const parts = [];
+        if (T.lr[lrTop] > 0) {
+          const nm = lrAll.length ? lrAll : [lrTop];
+          parts.push(`${cnt(Math.max(...nm.map((s) => T.lr[s]))).replace(/^./, (c) => c.toUpperCase())} leaders in ${u.name} show learned range in ${join(nm.map((s) => s.toLowerCase()))}. This range costs them effort and is likely to be the first thing to go under strain.`);
+        }
+        if (T.hb[hbTop] > 0) parts.push(`${cnt(T.hb[hbTop]).replace(/^./, (c) => c.toUpperCase())} leaders hold back ${hbTop.toLowerCase()}, a style they are built for.`);
+        if (!parts.length) parts.push(`No leader in ${u.name} shows a notable gap between instinct and practice.`);
+        T.insight = parts.join(' ');
+        T.action = T.status === 'Green' ? GREEN_ACTION
+          : 'Learned range: protect these leaders’ workload in peak periods, add peer support and name the effort. Held back: create openings that use the held-back style, such as inviting the leader to run a visioning session.';
+        T.owner = 'Unit head and HR business partner';
+      }
+      out.tiles[2] = T;
+    }
+
+    // ---- tile 3
+    {
+      const T = { id: 3, label: out.evidence.labels[3], eligible: leaders.length };
+      if (T.label === 'Not shown') T.status = 'Not shown';
+      else {
+        T.hold = leaders.filter((p) => p.pressure === 'hold').length;
+        T.dir = leaders.filter((p) => p.pressure === 'dir').length;
+        T.ppl = leaders.filter((p) => p.pressure === 'ppl').length;
+        const sd = T.dir / leaders.length, sp = T.ppl / leaders.length; T.shareDir = sd;
+        T.status = THREE(sd, 0.25, 0.5);
+        if (sd >= 0.25) T.insight = `${quant(sd)} leaders in ${u.name} shift toward directing under pressure. Expect quieter dissent during close and busy periods.`;
+        else if (sp >= 0.25) T.insight = `${quant(sp)} leaders in ${u.name} move toward people-oriented styles under pressure. Decisions may slow while they check in with others.`;
+        else T.insight = `Most leaders in ${u.name} hold their approach under pressure.`;
+        T.action = T.status === 'Green' ? GREEN_ACTION
+          : 'Agree a pressure protocol before the busy period: a named challenger in key meetings, a short pause before decisions, and a check-in with the people the leader is least likely to hear from.';
+        T.owner = 'Unit head';
+      }
+      out.tiles[3] = T;
+    }
+
+    // ---- tile 4
+    {
+      const T = { id: 4, label: out.evidence.labels[4], eligible: ppl.length };
+      if (T.label === 'Not shown') T.status = 'Not shown';
+      else {
+        T.truth = ppl.filter((p) => p.tf4 === 'A').length;
+        T.harm = ppl.filter((p) => p.tf4 === 'B').length;
+        T.unres = ppl.length - T.truth - T.harm;
+        const c = T.truth + T.harm; const sT = T.truth / c, sH = T.harm / c; const mx = Math.max(sT, sH);
+        T.status = mx < 0.6 ? 'Green' : (mx < 0.8 ? 'Amber' : 'Red');
+        T.side = sH > sT ? 'harmony' : 'candour';
+        if (mx < 0.6) { T.insight = `People in ${u.name} split between saying it straight and keeping harmony. How disagreement is handled is likely to depend on who is in the room.`; T.action = GREEN_ACTION; }
+        else if (T.side === 'harmony') {
+          T.insight = `${quant(sH)} people in ${u.name} lean toward keeping harmony when they disagree. Problems are likely to be raised privately and late.`;
+          T.action = 'Set decision norms: written pre-reads, a rotating devil’s-advocate role, and a standing review question, “what would make us wrong?”.';
+        } else {
+          T.insight = `${quant(sT)} people in ${u.name} lean toward saying it straight when they disagree. Disagreement is likely to be open and sometimes blunt.`;
+          T.action = 'Agree how directly feedback is given, and add a short pause before replies in contested meetings so quieter voices are heard.';
+        }
+        T.owner = 'Unit head with the HR business partner';
+      }
+      out.tiles[4] = T;
+    }
+
+    // ---- tile 5
+    {
+      const T = { id: 5, label: out.evidence.labels[5], eligible: ppl.length };
+      T.settle = ppl.filter((p) => p.posture === 'settle').length;
+      T.open = ppl.filter((p) => p.posture === 'open').length;
+      T.neither = ppl.length - T.settle - T.open;
+      T.est = ppl.filter((p) => p.sn4 === 'A').length;
+      T.own = ppl.filter((p) => p.sn4 === 'B').length;
+      T.nomethod = ppl.length - T.est - T.own;
+      const c = T.settle + T.open;
+      if (T.label === 'Not shown' || c < MIN_GROUP) T.status = 'Not shown';
+      else {
+        const sS = T.settle / c, sO = T.open / c; const mx = Math.max(sS, sO);
+        T.status = mx < 0.6 ? 'Green' : (mx < 0.8 ? 'Amber' : 'Red');
+        T.side = sS > sO ? 'settle' : 'open';
+        if (mx < 0.6) { T.insight = `${u.name} is mixed between settling decisions early and keeping options open. Change plans are likely to suit some people and strain others.`; T.action = GREEN_ACTION; }
+        else if (T.side === 'settle') {
+          T.insight = `${quant(sS)} people in ${u.name} settle decisions early and prefer planned change. A change that leaves options open may feel slow to them.`;
+          T.action = 'Give change plans clear milestones and early closure points here. Name one person to speak for the keep-options-open view.';
+        } else {
+          T.insight = `${quant(sO)} people in ${u.name} keep options open and adapt as they go. A tightly planned change may feel rigid to them.`;
+          T.action = 'Give change plans more runway and room to adjust here. Name one person to hold the group to dates.';
+        }
+        T.owner = 'Change lead, with the unit head';
+      }
+      out.tiles[5] = T;
+    }
+
+    // ---- tile 7
+    {
+      const T = { id: 7, label: out.evidence.labels[7], eligible: ppl.length };
+      if (T.label === 'Not shown') T.status = 'Not shown';
+      else {
+        const c = {}; THEMES.forEach((t) => { c[t] = 0; });
+        ppl.forEach((p) => p.themes.forEach((t) => { c[t]++; }));
+        T.top = THEMES.slice().sort((a, b) => c[b] - c[a] || THEMES.indexOf(a) - THEMES.indexOf(b)).slice(0, 3).map((t) => ({ theme: t, n: c[t] }));
+        T.status = 'None';
+        const _t = join(T.top.slice(0, 2).map((x) => lc(x.theme))); T.insight = `${_t.charAt(0).toUpperCase() + _t.slice(1)} recur most often in the reports from ${u.name}.`;
+        T.action = `Commission or select a programme on ${lc(T.top[0].theme)}, and offer it as a development opportunity rather than a requirement.`;
+        T.owner = 'Learning and development lead';
+      }
+      out.tiles[7] = T;
+    }
+    decorate(out, u);
+    return out;
+  }
+
+  // ---- interfaces (tile 6)
+  const PAIRS = [
+    ['tec', 'cc', 'releases and fixes passed to support'],
+    ['sal', 'ops', 'sold work passed to delivery'],
+    ['ops', 'fin', 'delivery data passed into month-end'],
+    ['sal', 'leg', 'contracts passed for review'],
+  ];
+  const REG = {
+    sn1: { A: 'concrete detail', B: 'concepts and patterns' },
+    sn5: { A: 'literal wording', B: 'images and analogies' },
+  };
+  function lean(ppl, key) {
+    const a = ppl.filter((p) => p[key] === 'A').length, b = ppl.filter((p) => p[key] === 'B').length, c = a + b;
+    if (c < MIN_GROUP) return null;
+    if (a / c > 0.5) return 'A'; if (b / c > 0.5) return 'B'; return null;
+  }
+  function computePairs(all) {
+    const byId = Object.fromEntries(UNITS.map((u) => [u.id, u]));
+    return PAIRS.map(([up, down, what]) => {
+      const U = byId[up], D = byId[down];
+      const pu = all.filter((p) => p.unit === up), pd = all.filter((p) => p.unit === down);
+      const R = { up: U, down: D, what, id: up + '-' + down };
+      if (pu.length < MIN_GROUP || pd.length < MIN_GROUP) { R.status = 'Not shown'; R.note = `${pu.length < MIN_GROUP ? U.name : D.name} is below the minimum group size of five.`; return R; }
+      R.facets = ['sn1', 'sn5'].map((k) => {
+        const a = lean(pu, k), b = lean(pd, k);
+        return { key: k, up: a, down: b, opposed: !!(a && b && a !== b) };
+      });
+      const o = R.facets.filter((f) => f.opposed).length;
+      R.status = o === 0 ? 'Green' : (o === 1 ? 'Amber' : 'Red');
+      const PH = { sn1: { A: 'work from concrete detail', B: 'work from concepts and patterns' }, sn5: { A: 'use literal wording', B: 'use images and analogies' } };
+      const sideTxt = (who) => R.facets.filter((f) => f.opposed).map((f) => PH[f.key][f[who]]).join(', and ');
+      if (o) {
+        R.insight = `${U.name} tends to ${sideTxt('up')}. ${D.name} tends to ${sideTxt('down')}. A brief that reads clearly in one register may read as vague or over-specified in the other.`;
+        R.action = 'Introduce a one-page handoff template with an example and a measurable outcome, and a short shared-glossary session at the start of each project.';
+      } else {
+        R.insight = `${U.name} and ${D.name} lean the same way, or neither leans clearly, on how they communicate.`;
+        R.action = GREEN_ACTION;
+      }
+      R.owner = `Heads of ${U.name} and ${D.name}`;
+      R.head = o === 2 ? `${U.name} and ${D.name} work in different registers` : (o === 1 ? 'Partly different working registers' : 'Similar working registers');
+      R.why = o ? 'Briefs may read as vague, and questions as resistance.' : 'Handoffs should read the same way on both sides.';
+      R.act = o ? 'Use a one-page handoff template' : 'Keep as is';
+      return R;
+    });
+  }
+  const GREEN_ACTION = 'No change needed now. Re-check at the next assessment.';
+
+  const api = { STYLES, STYLE_DESC, DIRECTING, PEOPLE, THEMES, UNITS, MIN_GROUP, buildOrg, computeUnit, computePairs, cnt, cntNum, evidence, REG };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CORE = api;
+})(typeof window !== 'undefined' ? window : globalThis);</script>
+<script>
+(function () {
+  'use strict';
+  var C = window.CORE, cnt = C.cnt, ST = C.STYLES, MIN = C.MIN_GROUP;
+  var ALL = C.buildOrg(), PAIRS = C.computePairs(ALL);
+  var DEPTS = C.UNITS, DEPT = {}; DEPTS.forEach(function (u) { DEPT[u.id] = u; });
+  var F = { tab: 'overview', dept: 'all' };
+  var TABS = [['overview', 'Overview'], ['leadership', 'Leadership'], ['personality', 'Personality'], ['alignment', 'Alignment']];
+
+  var WORD = { Red: 'Act soon', Amber: 'Discuss', Green: 'On track', 'Not shown': 'Too few' };
+  var GL = { Red: '▲', Amber: '◆', Green: '●' };
+  var KEYS = ['styles', 'strain', 'pressure', 'disagree', 'decide', 'fit'];
+  var CHK = { styles: 'Leadership range', strain: 'Natural style', pressure: 'Under pressure', disagree: 'Disagreement', decide: 'Decisions', fit: 'Leader–team fit' };
+  var STYLE_SHORT = { 'Commanding': 'Firm direction', 'Visionary': 'Shared vision', 'Affiliative': 'Builds bonds', 'Democratic': 'Asks for input', 'Pace-setting': 'High standards', 'Coaching': 'Grows people' };
+  var CONSEQ = {
+    'Coaching': 'so development conversations may depend on individual initiative',
+    'Visionary': 'so a shared long-term picture may depend on individual initiative',
+    'Affiliative': 'so building team cohesion may depend on individual initiative',
+    'Democratic': 'so seeking input before deciding may depend on individual initiative',
+    'Commanding': 'so firm direction in a crisis may need to come from outside the leadership group',
+    'Pace-setting': 'so standards set by example may depend on people outside the leadership group'
+  };
+  var PRIORITY = ['Coaching', 'Visionary', 'Affiliative', 'Democratic', 'Commanding', 'Pace-setting'];
+
+  /* ---------- helpers ---------- */
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function join(a) { return a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  function art(w) { return /^[AEIOU]/.test(w) ? 'an' : 'a'; }
+  function quant(s) { return s >= 0.75 ? 'Nearly all' : s >= 0.5 ? 'Most' : s >= 0.25 ? 'Some' : 'Few'; }
+  function thr(s, a, b) { return s < a ? 'Green' : (s < b ? 'Amber' : 'Red'); }
+  function evid(n) { return n >= 10 ? 'Firm' : (n >= MIN ? 'Indicative' : 'Not shown'); }
+  function pill(s) { return '<span class="st" data-s="' + s + '">' + (GL[s] ? '<span aria-hidden="true">' + GL[s] + '</span>' : '') + '<span class="w">' + WORD[s] + '</span></span>'; }
+  function peopleOf(d) { return d === 'all' ? ALL : ALL.filter(function (p) { return p.unit === d; }); }
+  function leadersOf(d) { return peopleOf(d).filter(function (p) { return p.scenario === 2; }); }
+  function teamOf(d) { return peopleOf(d).filter(function (p) { return p.scenario === 1; }); }
+  function scopeName() { return F.dept === 'all' ? 'the organisation' : DEPT[F.dept].name; }
+  function scopeLabel() { return F.dept === 'all' ? 'Whole organisation' : DEPT[F.dept].name; }
+  function badge(R) { return R && R.label === 'Indicative' ? '<span class="badge">Small group</span>' : ''; }
+
+  /* ---------- checks, for any group of people ---------- */
+  function cStyles(L) {
+    var el = L.filter(function (p) { return p.shape !== 'Flat' && p.ordering !== 'none'; }), R = { n: el.length, leaders: L.length, label: evid(el.length) };
+    if (R.label === 'Not shown') { R.status = 'Not shown'; return R; }
+    R.counts = {}; ST.forEach(function (s) { R.counts[s] = el.filter(function (p) { return p.leading.indexOf(s) >= 0; }).length; });
+    R.unc = ST.filter(function (s) { return R.counts[s] === 0; });
+    R.status = R.unc.length === 0 ? 'Green' : (R.unc.length === 1 ? 'Amber' : 'Red');
+    function has(g) { return el.filter(function (p) { return p.leading.some(function (s) { return g.indexOf(s) >= 0; }); }).length; }
+    R.dir = has(C.DIRECTING); R.ppl = has(C.PEOPLE); R.vis = has(['Visionary']); R.inUse = 6 - R.unc.length;
+    R.lean = R.dir >= R.ppl * 1.25 ? 'dir' : (R.ppl >= R.dir * 1.25 ? 'ppl' : 'bal');
+    return R;
+  }
+  function cStrain(L) {
+    var R = { n: L.length, label: evid(L.length) };
+    if (R.label === 'Not shown') { R.status = 'Not shown'; return R; }
+    var lr = function (p) { return ST.some(function (s) { return p.cls[s] === 'LR'; }); }, hb = function (p) { return ST.some(function (s) { return p.cls[s] === 'HB'; }); };
+    R.lr = L.filter(lr).length; R.hb = L.filter(function (p) { return !lr(p) && hb(p); }).length; R.ok = L.length - R.lr - R.hb;
+    R.status = thr((R.lr + R.hb) / L.length, 0.25, 0.5); return R;
+  }
+  function cPressure(L) {
+    var R = { n: L.length, label: evid(L.length) };
+    if (R.label === 'Not shown') { R.status = 'Not shown'; return R; }
+    R.hold = L.filter(function (p) { return p.pressure === 'hold'; }).length;
+    R.dir = L.filter(function (p) { return p.pressure === 'dir'; }).length;
+    R.ppl = L.filter(function (p) { return p.pressure === 'ppl'; }).length;
+    R.status = thr(R.dir / L.length, 0.25, 0.5); return R;
+  }
+  function cDisagree(P) {
+    var R = { n: P.length, label: evid(P.length) };
+    R.truth = P.filter(function (p) { return p.tf4 === 'A'; }).length; R.harm = P.filter(function (p) { return p.tf4 === 'B'; }).length; R.unres = P.length - R.truth - R.harm;
+    var c = R.truth + R.harm;
+    if (R.label === 'Not shown' || c < MIN) { R.status = 'Not shown'; return R; }
+    var sT = R.truth / c, sH = R.harm / c, mx = Math.max(sT, sH);
+    R.status = mx < 0.6 ? 'Green' : (mx < 0.8 ? 'Amber' : 'Red'); R.side = sH > sT ? 'harmony' : 'candour'; R.share = mx; return R;
+  }
+  function cDecide(P) {
+    var R = { n: P.length, label: evid(P.length) };
+    R.settle = P.filter(function (p) { return p.posture === 'settle'; }).length; R.open = P.filter(function (p) { return p.posture === 'open'; }).length; R.neither = P.length - R.settle - R.open;
+    var c = R.settle + R.open;
+    if (R.label === 'Not shown' || c < MIN) { R.status = 'Not shown'; return R; }
+    var sS = R.settle / c, sO = R.open / c, mx = Math.max(sS, sO);
+    R.status = mx < 0.6 ? 'Green' : (mx < 0.8 ? 'Amber' : 'Red'); R.side = sS > sO ? 'settle' : 'open'; R.share = mx; return R;
+  }
+  function cInfo(P) {
+    var R = { n: P.length, label: evid(P.length) };
+    R.a = P.filter(function (p) { return p.sn1 === 'A'; }).length; R.b = P.filter(function (p) { return p.sn1 === 'B'; }).length; R.u = P.length - R.a - R.b;
+    var c = R.a + R.b;
+    if (R.label === 'Not shown' || c < MIN) { R.status = 'Not shown'; return R; }
+    R.status = 'Info'; R.side = R.a / c >= 0.6 ? 'detail' : (R.b / c >= 0.6 ? 'big' : 'mixed'); R.share = Math.max(R.a, R.b) / c; return R;
+  }
+  function cThemes(P) {
+    var R = { n: P.length, label: evid(P.length) };
+    if (R.label === 'Not shown') { R.status = 'Not shown'; return R; }
+    var c = {}; C.THEMES.forEach(function (t) { c[t] = 0; }); P.forEach(function (p) { p.themes.forEach(function (t) { c[t]++; }); });
+    R.top = C.THEMES.slice().sort(function (a, b) { return c[b] - c[a] || C.THEMES.indexOf(a) - C.THEMES.indexOf(b); }).slice(0, 6).map(function (t) { return { theme: t, n: c[t] }; });
+    R.status = 'Info'; return R;
+  }
+
+  /* leader–team fit: do leaders and their own team lean the same way on three working traits? */
+  var TR = [
+    { k: 'dis', name: 'Disagreement', get: function (p) { return p.tf4; }, A: 'say it straight', B: 'keep the peace', a: 'Says it straight', b: 'Keeps the peace', act: 'Agree how disagreement is raised and heard.' },
+    { k: 'dec', name: 'Decisions', get: function (p) { return p.posture === 'settle' ? 'A' : (p.posture === 'open' ? 'B' : 'N'); }, A: 'settle decisions early', B: 'keep options open', a: 'Plans early', b: 'Keeps options open', act: 'Agree milestones, and where plans are allowed to flex.' },
+    { k: 'inf', name: 'Information', get: function (p) { return p.sn1; }, A: 'start from detail', B: 'start from the big picture', a: 'Detail first', b: 'Big picture', act: 'Pair every strategy with a worked example.' }
+  ];
+  function lean3(P, get) {
+    var a = P.filter(function (p) { return get(p) === 'A'; }).length, b = P.filter(function (p) { return get(p) === 'B'; }).length, c = a + b;
+    if (P.length < MIN || c < 3) return null;
+    return a / c >= 0.6 ? 'A' : (b / c >= 0.6 ? 'B' : 'M');
+  }
+  function cFit(d) {
+    var L = leadersOf(d), Tm = teamOf(d), R = { nL: L.length, nT: Tm.length, label: evid(Math.min(L.length, Tm.length)) };
+    if (R.label === 'Not shown') { R.status = 'Not shown'; return R; }
+    R.traits = TR.map(function (t) {
+      var l = lean3(L, t.get), m = lean3(Tm, t.get), rel = (l === 'A' || l === 'B') && (m === 'A' || m === 'B') ? (l === m ? 'aligned' : 'different') : 'unclear';
+      return { t: t, l: l, m: m, rel: rel };
+    });
+    R.diff = R.traits.filter(function (x) { return x.rel === 'different'; }).length;
+    R.same = R.traits.filter(function (x) { return x.rel === 'aligned'; }).length;
+    R.status = R.diff === 0 ? 'Green' : (R.diff === 1 ? 'Amber' : 'Red'); return R;
+  }
+
+  var DR = {};
+  DEPTS.forEach(function (d) {
+    var L = leadersOf(d.id), P = peopleOf(d.id);
+    DR[d.id] = { styles: cStyles(L), strain: cStrain(L), pressure: cPressure(L), disagree: cDisagree(P), decide: cDecide(P), fit: cFit(d.id) };
+  });
+  function inScope(d) { return F.dept === 'all' || F.dept === d.id; }
+  function VD() { return F.dept === 'all' ? DEPTS : DEPTS.filter(function (d) { return d.id === F.dept; }); }
+  function shownDepts() { return DEPTS.filter(function (d) { return inScope(d) && peopleOf(d.id).length >= MIN; }); }
+
+  /* ---------- plain-language copy ---------- */
+  function T(k, R, name) {
+    if (R.status === 'Not shown') return { head: 'Too few to show', act: '' };
+    if (k === 'styles') {
+      var first = PRIORITY.filter(function (s) { return R.unc.indexOf(s) >= 0; })[0];
+      var leanTxt = R.lean === 'dir' ? 'Leadership leans toward direction' : (R.lean === 'ppl' ? 'Leadership leans toward people' : 'Leadership is balanced between direction and people');
+      return {
+        lean: leanTxt,
+        head: R.unc.length ? (R.unc.length === 1 ? 'Nobody leads in a ' + lc(R.unc[0]) + ' way' : R.unc.length + ' of 6 leadership styles are missing') : leanTxt,
+        why: R.unc.length ? cap(CONSEQ[first].replace(/^so /, '')) + '.' : '',
+        act: R.unc.length ? 'Pair with ' + art(first) + ' ' + first + ' leader from another department.' : 'Keep as is.'
+      };
+    }
+    if (k === 'strain') {
+      var big = R.lr >= R.hb, g = R.status === 'Green';
+      return { head: g ? 'Leaders mostly work in line with their natural style' : (big ? cap(cnt(R.lr)) + ' leaders are stretching beyond their natural style' : cap(cnt(R.hb)) + ' leaders are not using a strength'),
+        act: g ? 'Keep as is.' : (big ? 'Protect their workload and add peer support.' : 'Create openings that use that strength.') };
+    }
+    if (k === 'pressure') {
+      var sd = R.dir / R.n, sp = R.ppl / R.n;
+      return { head: sd >= 0.25 ? quant(sd) + ' leaders get more directive under pressure' : (sp >= 0.25 ? quant(sp) + ' leaders focus more on people under pressure' : 'Leaders hold steady under pressure'),
+        act: R.status === 'Green' ? 'Keep as is.' : 'Agree a pressure protocol, with a named challenger in key meetings.' };
+    }
+    if (k === 'disagree') {
+      if (R.status === 'Green') return { head: 'No strong pattern in how people disagree', act: 'Keep as is.' };
+      if (R.side === 'harmony') return { head: 'Disagreement tends to be kept quiet', act: 'Add a rotating devil’s-advocate role in key decisions.' };
+      return { head: 'Disagreement tends to be blunt', act: 'Agree how directly feedback is given.' };
+    }
+    if (k === 'decide') {
+      if (R.status === 'Green') return { head: 'A mix of planners and improvisers', act: 'Keep as is.' };
+      if (R.side === 'settle') return { head: 'Decisions are made early, by plan', act: 'Give change plans clear milestones.' };
+      return { head: 'Options are kept open, plans stay flexible', act: 'Give change plans more runway.' };
+    }
+    if (k === 'info') {
+      if (R.side === 'detail') return { head: 'Most people start from concrete detail', act: 'Pair big-picture plans with worked examples.' };
+      if (R.side === 'big') return { head: 'Most people start from the big picture', act: 'Ask for concrete steps and measures in every plan.' };
+      return { head: 'People split between detail and big picture', act: 'Pair detail-minded and big-picture colleagues.' };
+    }
+  }
+  function takeOf(k, R) {
+    if (R.status === 'Not shown') return '<div class="take"><b>Too few people to show</b><span>Fewer than five people are in this view, so nothing is shown.</span></div>';
+    var t = T(k, R, scopeName()), g = R.status === 'Green', claim = t.head, act = t.act;
+    var others = F.dept !== 'all' || !DR[DEPTS[0].id][k] ? [] : DEPTS.filter(function (d) { var s = DR[d.id][k].status; return s === 'Red' || s === 'Amber'; }).map(function (d) { return d.name; });
+    if (k === 'styles' && g) { claim = t.lean; act = others.length ? 'Close the gaps in ' + join(others) + '.' : 'Keep as is.'; }
+    else if (g && others.length) act = 'Fine overall. Look closer at ' + join(others) + '.';
+    return '<div class="take"><b' + (g && k !== 'styles' ? ' class="ok"' : '') + '>' + esc(claim) + '</b><span><i>→</i>' + esc(act) + '</span></div>';
+  }
+  function hmLabel(k, R) {
+    if (k === 'styles') return R.unc.length ? R.unc.length + ' missing' : 'Full range';
+    if (k === 'strain') return R.status === 'Green' ? 'In line' : (R.status === 'Amber' ? 'Some stretch' : 'Widespread');
+    if (k === 'pressure') { var sd = R.dir / R.n, sp = R.ppl / R.n; return sd >= 0.5 ? 'Turns directive' : (sd >= 0.25 ? 'Some turn directive' : (sp >= 0.25 ? 'Leans to people' : 'Holds steady')); }
+    if (k === 'disagree') return R.status === 'Green' ? 'Mixed' : (R.side === 'harmony' ? 'Keeps the peace' : 'Speaks bluntly');
+    if (k === 'decide') return R.status === 'Green' ? 'Mixed' : (R.side === 'settle' ? 'Plans early' : 'Keeps options open');
+    return R.status === 'Green' ? 'Aligned' : (R.diff === 1 ? '1 trait differs' : R.diff + ' traits differ');
+  }
+
+  /* ---------- central insights: signals that talk to each other ---------- */
+  function central() {
+    var out = [];
+    DEPTS.forEach(function (d) {
+      if (!inScope(d) || peopleOf(d.id).length < MIN) return;
+      var r = DR[d.id], w = peopleOf(d.id).length, n = d.name;
+      if ((r.pressure.status === 'Red' || r.pressure.status === 'Amber') && (r.disagree.status === 'Red' || r.disagree.status === 'Amber') && r.disagree.side === 'harmony')
+        out.push({ sev: (r.pressure.status === 'Red' || r.disagree.status === 'Red') ? 0 : 1, w: w, key: d.id, where: n, head: n + ': leaders push harder under pressure while people stay quiet', why: 'Problems may reach leaders late, when it matters most.', act: 'Name a challenger in key meetings and agree a pressure protocol.', src: ['Leadership', 'Personality'] });
+      if (r.styles.status !== 'Not shown' && r.styles.unc && r.styles.unc.length && (r.strain.status === 'Red' || r.strain.status === 'Amber'))
+        out.push({ sev: (r.styles.status === 'Red' && r.strain.status === 'Red') ? 0 : 1, w: w, key: d.id, where: n, head: n + ': missing leadership styles are being covered by stretched leaders', why: 'Stretching costs effort and is the first thing to slip under strain.', act: 'Add peer support and bring the missing style in from another department.', src: ['Leadership', 'Personality'] });
+      if (r.fit.status !== 'Not shown') r.fit.traits.forEach(function (x) {
+        if (x.rel !== 'different') return;
+        out.push({ sev: 1, w: w, key: d.id, where: n, head: n + ': leaders ' + x.t[x.l] + ' while their team tends to ' + x.t[x.m], why: 'Plans and expectations may be read differently by leaders and their teams.', act: x.t.act, src: ['Alignment'], small: r.fit.label === 'Indicative' });
+      });
+    });
+    PAIRS.forEach(function (P) {
+      if (P.status !== 'Red' && P.status !== 'Amber') return;
+      if (F.dept !== 'all' && P.up.id !== F.dept && P.down.id !== F.dept) return;
+      out.push({ sev: P.status === 'Red' ? 0 : 1, w: peopleOf(P.up.id).length + peopleOf(P.down.id).length, key: 'p' + P.id, where: P.up.name + ' → ' + P.down.name, head: P.head, why: P.why, act: P.act + '.', src: ['Alignment', 'Between departments'] });
+    });
+    out.sort(function (a, b) { return a.sev - b.sev || b.w - a.w; });
+    var pick = [], used = {};
+    out.forEach(function (e) { if (pick.length < 3 && !used[e.key]) { pick.push(e); used[e.key] = 1; } });
+    out.forEach(function (e) { if (pick.length < 3 && pick.indexOf(e) < 0) pick.push(e); });
+    return pick;
+  }
+
+  /* ---------- chart pieces ---------- */
+  function seg(n, cls) { if (n <= 0) return ''; var tiny = n < 3; return '<div class="' + cls + (tiny ? ' tiny' : '') + '" style="flex:' + (tiny ? 1.2 : n) + ' 1 0" title="' + (tiny ? 'fewer than 3' : n) + '">' + (tiny ? '' : n) + '</div>'; }
+  function legend(items) { return '<div class="lgd">' + items.map(function (i) { return '<span><i class="' + i[0] + '"></i>' + i[1] + '</span>'; }).join('') + '</div>'; }
+  function card(id, title, sub, body, wide, R) { return '<article class="card' + (wide ? ' wide' : '') + '" id="' + id + '"><div class="chead"><h3>' + title + '</h3>' + badge(R) + '</div>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + body + '</article>'; }
+  function donut(segs, big, small, size) {
+    var Rr = 56, L = 2 * Math.PI * Rr, tot = 0, off = 0, arcs = '';
+    segs.forEach(function (s) { s.d = s.v <= 0 ? 0 : (s.v < 3 ? 1.2 : s.v); tot += s.d; });
+    segs.forEach(function (s) { if (!s.d) return; var len = s.d / tot * L; arcs += '<circle cx="85" cy="85" r="' + Rr + '" fill="none" stroke="' + s.c + '" stroke-width="24" stroke-dasharray="' + Math.max(0, len - 2.5) + ' ' + (L - len + 2.5) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 85 85)"><title>' + esc(s.l) + ': ' + (s.v < 3 ? 'fewer than 3' : s.v) + '</title></circle>'; off += len; });
+    return '<div class="dwrap"><svg viewBox="0 0 170 170" role="img" aria-label="' + esc(segs.map(function (s) { return s.l + ' ' + (s.v < 3 ? 'fewer than 3' : s.v); }).join(', ')) + '"><circle cx="85" cy="85" r="' + Rr + '" fill="none" stroke="var(--surface-high)" stroke-width="24"></circle>' + arcs + '<text x="85" y="87" text-anchor="middle" fill="var(--on-surface)" font-size="30" font-weight="800">' + big + '</text><text x="85" y="106" text-anchor="middle" fill="var(--on-surface-dim)" font-size="11">' + small + '</text></svg>' +
+      '<div class="lg">' + segs.map(function (s) { return '<div><i style="background:' + s.c + '"></i><span>' + esc(s.l) + '</span><b>' + (s.v < 3 && s.v > 0 ? '&lt;3' : s.v) + '</b></div>'; }).join('') + '</div></div>';
+  }
+  function radar(vals, over, labels, titles) {
+    var cx = 190, cy = 160, R = 108, n = vals.length, mx = Math.max(0.5, Math.max.apply(null, vals.concat(over || [0])));
+    function pt(i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * v / mx, cy + Math.sin(a) * R * v / mx]; }
+    function poly(arr) { return arr.map(function (v, i) { return pt(i, v).map(function (x) { return x.toFixed(1); }).join(','); }).join(' '); }
+    var s = '<svg viewBox="0 0 380 320" role="img" aria-label="Leadership styles in use: ' + esc(titles.join('; ')) + '">';
+    [0.25, 0.5, 0.75, 1].forEach(function (g) { s += '<polygon points="' + poly(vals.map(function () { return g * mx; })) + '" fill="none" stroke="var(--outline-variant)" stroke-width="1"' + (g === 1 ? '' : ' opacity=".6"') + '></polygon>'; });
+    vals.forEach(function (v, i) { var p = pt(i, mx); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="var(--outline-variant)" stroke-width="1" opacity=".6"></line>'; });
+    if (over) s += '<polygon points="' + poly(over) + '" fill="none" stroke="var(--on-surface-dim)" stroke-width="2" stroke-dasharray="5 4"></polygon>';
+    s += '<polygon points="' + poly(vals) + '" fill="var(--accent)" fill-opacity=".22" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"></polygon>';
+    vals.forEach(function (v, i) { var p = pt(i, v); s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.5" fill="var(--accent)" stroke="var(--surface-lowest)" stroke-width="2"><title>' + esc(titles[i]) + '</title></circle>'; });
+    labels.forEach(function (l, i) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n, x = cx + Math.cos(a) * (R + 16), y = cy + Math.sin(a) * (R + 16), anc = Math.abs(Math.cos(a)) < 0.2 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
+      s += '<text x="' + x.toFixed(1) + '" y="' + (y + (Math.sin(a) > 0.5 ? 12 : (Math.sin(a) < -0.5 ? -2 : 4))).toFixed(1) + '" text-anchor="' + anc + '" font-size="12" font-weight="700" fill="var(--on-surface)">' + l + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function stackOf(segs, big) { return '<div class="stack' + (big ? ' big' : '') + '">' + segs.map(function (x) { return seg(x[0], x[1]); }).join('') + '</div>'; }
+
+  /* ---------- toolbar and hero ---------- */
+  function toolbar() {
+    return '<div class="seg2" role="tablist" aria-label="Views">' + TABS.map(function (t) { return '<button class="stp' + (F.tab === t[0] ? ' cur' : '') + '" role="tab" aria-selected="' + (F.tab === t[0]) + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="dd"><label for="deptSel">Department</label><select id="deptSel"><option value="all"' + (F.dept === 'all' ? ' selected' : '') + '>All departments (' + ALL.length + ' people)</option>' + DEPTS.map(function (d) { return '<option value="' + d.id + '"' + (F.dept === d.id ? ' selected' : '') + '>' + esc(d.name) + ' (' + peopleOf(d.id).length + ')</option>'; }).join('') + '</select></div>';
+  }
+  function counts() {
+    var c = { Red: 0, Amber: 0, Green: 0 };
+    DEPTS.forEach(function (d) { if (!inScope(d)) return; KEYS.forEach(function (k) { var s = DR[d.id][k].status; if (c[s] !== undefined) c[s]++; }); });
+    PAIRS.forEach(function (p) { if (F.dept !== 'all' && p.up.id !== F.dept && p.down.id !== F.dept) return; if (c[p.status] !== undefined) c[p.status]++; });
+    return c;
+  }
+  var PUR = { Red: '#E0CCFF', Amber: '#A877EB', Green: '#6A2FB0' };
+  function hero() {
+    var c = counts(), tot = c.Red + c.Amber + c.Green, Rr = 62, L = 2 * Math.PI * Rr, off = 0, arcs = '';
+    [['Red', PUR.Red], ['Amber', PUR.Amber], ['Green', PUR.Green]].forEach(function (k) {
+      var len = tot ? c[k[0]] / tot * L : 0; if (!len) return;
+      arcs += '<circle cx="85" cy="85" r="' + Rr + '" fill="none" stroke="' + k[1] + '" stroke-width="22" stroke-dasharray="' + Math.max(0, len - 2) + ' ' + (L - len + 2) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 85 85)"></circle>'; off += len;
+    });
+    var people = peopleOf(F.dept), leaders = leadersOf(F.dept), small = people.length < MIN, h1, p;
+    var SRs = cStyles(leaders);
+    if (small) { h1 = '<em>' + esc(scopeLabel()) + '</em> is too small to show'; p = 'Fewer than five people took part, so no detail is shown. This protects individuals. Choose another department, or view the whole organisation.'; }
+    else {
+      h1 = c.Red ? '<em>' + c.Red + (c.Red === 1 ? ' area' : ' areas') + '</em> ' + (c.Red === 1 ? 'needs' : 'need') + ' action now' + (c.Amber ? ', and ' + c.Amber + ' more ' + (c.Amber === 1 ? 'is' : 'are') + ' worth a conversation' : '') : '<em>Nothing</em> needs urgent action' + (c.Amber ? ', and ' + c.Amber + ' ' + (c.Amber === 1 ? 'area is' : 'areas are') + ' worth a conversation' : '');
+      var ce = central();
+      p = ce.length ? esc(ce[0].head) + '.' : 'Leaders and teams are working in step.';
+    }
+    var inUse = SRs.status === 'Not shown' ? '–' : SRs.inUse + ' of 6';
+    return '<section class="hero"><div class="wrap"><div class="herocard"><div><div class="scopepill"><i></i>' + esc(scopeLabel()) + ' · ' + people.length + ' people</div><h1>' + h1 + '</h1><p>' + p + '</p><div class="stats"><span><b>' + people.length + '</b>people took part</span><span><b>' + leaders.length + '</b>leaders</span><span><b>' + inUse + '</b>leadership styles in use</span></div></div>' +
+      '<div class="donutbox"><svg viewBox="0 0 170 170" role="img" aria-label="' + c.Red + ' act soon, ' + c.Amber + ' discuss, ' + c.Green + ' on track">' + (tot ? arcs : '<circle cx="85" cy="85" r="62" fill="none" stroke="#333" stroke-width="22"></circle>') + '<text x="85" y="84" text-anchor="middle" fill="#fff" font-size="30" font-weight="700" font-family="Inter, sans-serif">' + tot + '</text><text x="85" y="103" text-anchor="middle" fill="#BDBDBD" font-size="11" font-family="Inter, sans-serif">checks made</text></svg>' +
+      '<div class="dl"><div><i style="background:' + PUR.Red + '"></i><b>' + c.Red + '</b>act soon</div><div><i style="background:' + PUR.Amber + '"></i><b>' + c.Amber + '</b>worth a conversation</div><div><i style="background:' + PUR.Green + '"></i><b>' + c.Green + '</b>on track</div></div></div></div></div></section>';
+  }
+
+  /* ---------- OVERVIEW ---------- */
+  function ovCentral() {
+    var E = central();
+    var h = '<div class="secthead"><h2 class="sec">Central insights</h2><p class="secsub">Findings where personality, leadership and alignment point the same way. These are the ones to act on.</p></div><div class="hot3">';
+    if (!E.length) h += '<div class="mean calm"><span class="eyebrow">All clear</span><b class="ok">Nothing in this view needs action now.</b></div>';
+    E.forEach(function (e) {
+      h += '<article class="hot"><div class="where' + (e.sev === 1 ? ' amber' : '') + '">' + esc(e.where) + '</div><div class="srcs">' + e.src.map(function (s) { return '<span class="src">' + s + '</span>'; }).join('') + (e.small ? '<span class="badge">Small group</span>' : '') + '</div><h3>' + esc(e.head) + '</h3><p>' + esc(e.why) + '</p><p class="do"><i>→</i>' + esc(e.act) + '</p></article>';
+    });
+    h += '</div><div class="signals"><span class="lab">Built from</span><span class="sig">Personality reports</span><span class="sig">Leadership reports</span><span class="sig">Leader–team alignment</span><span class="sig soon">180 / 360 feedback</span><span class="sig soon">Culture survey</span></div>';
+    return h;
+  }
+  function heatCell(d, k) {
+    var R = DR[d.id][k];
+    if (R.status === 'Not shown') return '<span class="hmc ns" title="Too few people to show"><span class="w">Too few</span></span>';
+    var go = k === 'fit' ? 'alignment' : (k === 'styles' || k === 'strain' || k === 'pressure' ? 'leadership' : 'personality');
+    return '<button class="hmc" data-s="' + R.status + '" data-jump="' + go + '|' + d.id + '" aria-label="' + esc(d.name + ', ' + CHK[k] + ': ' + hmLabel(k, R) + '. Open ' + go) + '"><span class="row1"><span class="g" aria-hidden="true">' + GL[R.status] + '</span><span class="w">' + hmLabel(k, R) + '</span></span></button>';
+  }
+  var SUBS = { styles: 'Styles in use', strain: 'Stretch vs instinct', pressure: 'How leaders act', disagree: 'How people differ', decide: 'How people plan', fit: 'Leaders vs team' };
+  function ovHeat() {
+    var heads = '<div class="hmr head" style="--cols:6"><div></div>' + KEYS.map(function (k) { return '<div class="h">' + CHK[k] + '<small>' + SUBS[k] + '</small></div>'; }).join('') + '</div>';
+    var rows = DEPTS.map(function (d) {
+      var sel = F.dept === d.id, dim = F.dept !== 'all' && !sel;
+      return '<div class="hmr' + (sel ? ' sel' : '') + (dim ? ' dim' : '') + '" style="--cols:6"><button class="u" data-dept="' + d.id + '">' + esc(d.name) + '<small>' + peopleOf(d.id).length + ' people · ' + leadersOf(d.id).length + ' leaders</small></button>' + KEYS.map(function (k) { return heatCell(d, k); }).join('') + '</div>';
+    }).join('');
+    var tally = DEPTS.filter(function (d) { return peopleOf(d.id).length >= MIN; }).map(function (d) { var rs = KEYS.map(function (k) { return DR[d.id][k].status; }); return { d: d, red: rs.filter(function (s) { return s === 'Red'; }).length, amber: rs.filter(function (s) { return s === 'Amber'; }).length, n: peopleOf(d.id).length }; });
+    var worst = tally.slice().sort(function (a, b) { return b.red - a.red || b.amber - a.amber || b.n - a.n; })[0];
+    var clear = tally.filter(function (x) { return x.red === 0 && x.amber === 0; }).map(function (x) { return x.d.name; });
+    var take = '<div class="take"><b>' + esc(worst.d.name) + ' needs the most attention</b><span><i>→</i>' + worst.red + ' red and ' + worst.amber + ' amber' + (clear.length ? '. ' + esc(join(clear)) + (clear.length === 1 ? ' is' : ' are') + ' on track across the board.' : '.') + '</span></div>';
+    var lg = '<div class="legendrow"><span class="st" data-s="Red"><span aria-hidden="true">▲</span> Act soon</span><span class="st" data-s="Amber"><span aria-hidden="true">◆</span> Discuss</span><span class="st" data-s="Green"><span aria-hidden="true">●</span> On track</span><span>Departments under 5 people are not broken down.</span></div>';
+    return '<div class="secthead blockgap"><h2 class="sec">Every department at a glance</h2><p class="secsub">Tap a department to focus the page on it, or a coloured chip to open that view.</p></div><div class="cards">' + card('glance', 'Which departments need a closer look?', '', '<div class="hm">' + heads + rows + '</div>' + lg + take, true) + '</div>';
+  }
+
+  /* ---------- LEADERSHIP (leaders only) ---------- */
+  function banner(title, sub) { return '<div class="secthead"><h2 class="sec">' + title + '</h2><p class="secsub">' + sub + '</p></div>'; }
+  function tabLeadership() {
+    var L = leadersOf(F.dept), S = cStyles(L), St = cStrain(L), Pr = cPressure(L);
+    var h = banner('How our leaders lead', 'From leaders’ leadership reports only. Showing ' + esc(scopeLabel()) + ' · ' + L.length + ' leaders.');
+    // fingerprint
+    var body;
+    if (S.status === 'Not shown') body = '<div class="take"><b>Too few leaders to show</b><span>Fewer than five leaders have a clear ordering in this view.</span></div>';
+    else {
+      var vals = ST.map(function (s) { return S.counts[s] / S.n; }), titles = ST.map(function (s) { return s + ': ' + (S.counts[s] < 3 ? 'fewer than 3' : S.counts[s]) + ' leaders'; });
+      var org = F.dept !== 'all' ? cStyles(leadersOf('all')) : null, over = org && org.status !== 'Not shown' ? ST.map(function (s) { return org.counts[s] / org.n; }) : null;
+      var bar = function (name, small, n) { return '<div class="sb"><div class="nm">' + name + '<small>' + small + '</small></div><span class="tr"><i style="width:' + (n === 0 ? 0 : Math.max(n / S.n * 100, 5)) + '%"></i></span><span class="n">' + cnt(n) + ' leaders</span></div>'; };
+      body = '<div class="rwrap"><div>' + radar(vals, over, ST, titles) + '<div class="keyline"><span><i></i>' + esc(scopeLabel()) + '</span>' + (over ? '<span><i class="d"></i>Whole organisation</span>' : '') + '</div></div>' +
+        '<div class="rside"><div class="eyebrow2" style="font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--on-surface-dim)">Leaders by way of leading</div>' + bar('Direction', 'Firm direction, high standards', S.dir) + bar('People', 'Bonds, input, coaching', S.ppl) + bar('Vision', 'A shared long-term picture', S.vis) + takeOf('styles', S) + '</div></div>';
+    }
+    h += '<div class="cards">' + card('lead-fp', 'Our leadership fingerprint', 'Which of the six leadership styles our leaders lean on. A wide, even shape means a broad range.', body, true, S) +
+      card('lead-strain', 'Are leaders working against their natural style?', 'Some leaders lead in ways that do not come naturally. It works, but it costs effort.',
+        (St.status === 'Not shown' ? '' : donut([{ v: St.lr, c: 'var(--bar-ink)', l: 'Stretching beyond natural style' }, { v: St.hb, c: 'var(--bar-blue)', l: 'Not using a strength' }, { v: St.ok, c: 'var(--bar-ash)', l: 'In line with natural style' }], St.n, 'leaders')) + takeOf('strain', St), false, St) +
+      card('lead-press', 'How do leaders act when pressure rises?', 'Whether leaders hold their approach, get more directive, or turn toward people.',
+        (Pr.status === 'Not shown' ? '' : donut([{ v: Pr.dir, c: 'var(--bar-ink)', l: 'Get more directive' }, { v: Pr.ppl, c: 'var(--bar-blue)', l: 'Focus more on people' }, { v: Pr.hold, c: 'var(--bar-ash)', l: 'Stay the same' }], Pr.n, 'leaders')) + takeOf('pressure', Pr), false, Pr) +
+      styleMatrix() + '</div>';
+    return h;
+  }
+  function styleMatrix() {
+    var h = '<div class="mx"><div class="mxg"><div></div>' + ST.map(function (s) { return '<div class="h">' + s + '<small>' + STYLE_SHORT[s] + '</small></div>'; }).join('') + '<div></div>';
+    VD().forEach(function (d) {
+      var T1 = DR[d.id].styles, act = T1.status === 'Red', sel = F.dept === d.id, dm = F.dept !== 'all' && !sel ? ' dim' : '';
+      if (T1.status === 'Not shown') { h += '<button class="u' + dm + '" data-dept="' + d.id + '">' + esc(d.name) + '<small>' + leadersOf(d.id).length + ' leaders</small></button><div style="grid-column: 2 / 8; color: var(--on-surface-variant); font-size: 12.5px; background: var(--soft); padding: 9px 14px; border-radius: var(--r-full);">Too few leaders to show</div>'; return; }
+      h += '<button class="u' + (act ? ' actcell' : '') + (sel ? ' sel' : '') + dm + '" data-dept="' + d.id + '" style="' + (act && !sel ? 'border-left-color:var(--d-red)' : '') + '">' + esc(d.name) + '<small>' + T1.n + ' leaders' + (T1.label === 'Indicative' ? ' · small group' : '') + '</small></button>';
+      ST.forEach(function (s) {
+        var n = T1.counts[s], dd = Math.min(54, 24 + 5 * n);
+        h += '<div class="c' + (act ? ' actcell' : '') + dm + '">' + (n === 0 ? '<span class="bub none" title="No leader leads this way">–</span>' : '<span class="bub" style="--d:' + (n < 3 ? 22 : dd) + 'px' + (n < 3 ? ';opacity:.7' : '') + '" title="' + (n < 3 ? 'Fewer than 3 leaders' : n + ' leaders') + '">' + (n < 3 ? '' : n) + '</span>') + '</div>';
+      });
+      h += '<div class="stc' + (act ? ' actcell' : '') + dm + '">' + pill(T1.status) + '</div>';
+    });
+    h += '</div></div><div class="lgd"><span><i style="background:var(--accent);width:14px;height:14px"></i> Bigger circle = more leaders who mainly lead this way</span><span><i style="background:var(--accent);opacity:.7"></i> Small circle = fewer than 3</span><span><i style="border:2px dashed var(--on-surface-dim);background:transparent"></i> None</span></div>';
+    var worst = VD().filter(function (d) { return DR[d.id].styles.status === 'Red' || DR[d.id].styles.status === 'Amber'; }).sort(function (a, b) { return (DR[a.id].styles.status === 'Red' ? 0 : 1) - (DR[b.id].styles.status === 'Red' ? 0 : 1); });
+    var m = worst.length ? '<div class="take"><b>' + esc(worst[0].name) + ' is missing ' + DR[worst[0].id].styles.unc.length + ' of 6 leadership styles</b><span><i>→</i>' + esc(T('styles', DR[worst[0].id].styles, worst[0].name).act) + (worst.length > 1 ? ' Also look at ' + esc(join(worst.slice(1).map(function (d) { return d.name; }))) + '.' : '') + '</span></div>' : (F.dept !== 'all' && DR[F.dept].styles.status === 'Green' ? '<div class="take"><b class="ok">' + esc(DEPT[F.dept].name) + ' has the full range of leadership styles</b><span><i>→</i>Keep as is.</span></div>' : '');
+    var one = F.dept !== 'all';
+    return card('lead-dept', one ? 'Leadership gaps in ' + esc(DEPT[F.dept].name) : 'Where are the leadership gaps, department by department?', one ? '' : 'Tap a department to focus the page on it.', h + m, true);
+  }
+
+  /* ---------- PERSONALITY (everyone) ---------- */
+  function tabPersonality() {
+    var P = peopleOf(F.dept), Di = cDisagree(P), De = cDecide(P), In = cInfo(P), Th = cThemes(P);
+    var h = banner('How our people think and work', 'From everyone’s personality reports. Showing ' + esc(scopeLabel()) + ' · ' + P.length + ' people.');
+    function meter(title, a, b, R, segs, k) {
+      if (R.status === 'Not shown') return '<div class="meter"><div class="mt">' + title + '</div>' + takeOf(k, R) + '</div>';
+      return '<div class="meter"><div class="mt">' + title + '</div><div class="poles"><span>◀ ' + a + '</span><span>' + b + ' ▶</span></div>' + stackOf(segs, true) + takeOf(k, R) + '</div>';
+    }
+    var body = '<div class="meters">' +
+      meter('How do people deal with disagreement?', 'Say it straight', 'Keep the peace', Di, [[Di.truth, 'sw-ink'], [Di.unres, 'sw-ash'], [Di.harm, 'sw-y']], 'disagree') +
+      meter('How do teams approach decisions and change?', 'Settle early, follow a plan', 'Keep options open', De, [[De.settle, 'sw-ink'], [De.neither, 'sw-ash'], [De.open, 'sw-y']], 'decide') +
+      meter('How do people take in information?', 'Concrete detail first', 'Big-picture ideas first', In, [[In.a, 'sw-ink'], [In.u, 'sw-ash'], [In.b, 'sw-y']], 'info') + '</div>' + legend([['sw-ink', 'Leans to the left'], ['sw-ash', 'No clear lean'], ['sw-y', 'Leans to the right']]);
+    h += '<div class="cards">' + card('pers-meters', 'Three ways our people tend to work', 'Number of people on each side. Bars show ' + esc(scopeName()) + '.', body, true) + leanMap() +
+      card('pers-dev', 'What do people most want to develop?', 'The themes that come up most often in individual reports from ' + esc(scopeName()) + '.', themesBody(Th), true, Th) + '</div>';
+    return h;
+  }
+  function leanMap() {
+    var cols = [['disagree', 'Disagreement', 'How people differ'], ['decide', 'Decisions', 'How people plan'], ['info', 'Information', 'How people start']];
+    var heads = '<div class="hmr head" style="--cols:3"><div></div>' + cols.map(function (c) { return '<div class="h">' + c[1] + '<small>' + c[2] + '</small></div>'; }).join('') + '</div>';
+    var rows = VD().map(function (d) {
+      var sel = F.dept === d.id && F.dept === 'x', dim = false, P = peopleOf(d.id), cells = [cDisagree(P), cDecide(P), cInfo(P)];
+      return '<div class="hmr' + (sel ? ' sel' : '') + (dim ? ' dim' : '') + '" style="--cols:3"><button class="u" data-dept="' + d.id + '">' + esc(d.name) + '<small>' + P.length + ' people</small></button>' + cells.map(function (R, i) {
+        if (R.status === 'Not shown') return '<span class="hmc ns" title="Too few people to show"><span class="w">Too few</span></span>';
+        var lab, s;
+        if (i === 0) { lab = R.status === 'Green' ? 'Mixed' : (R.side === 'harmony' ? 'Keeps the peace' : 'Says it straight'); s = R.status === 'Green' ? 'Even' : (R.status === 'Amber' ? 'Info1' : 'Info2'); }
+        else if (i === 1) { lab = R.status === 'Green' ? 'Mixed' : (R.side === 'settle' ? 'Plans early' : 'Keeps options open'); s = R.status === 'Green' ? 'Even' : (R.status === 'Amber' ? 'Info1' : 'Info2'); }
+        else { lab = R.side === 'mixed' ? 'Mixed' : (R.side === 'detail' ? 'Detail first' : 'Big picture'); s = R.side === 'mixed' ? 'Even' : (R.share >= 0.75 ? 'Info2' : 'Info1'); }
+        return '<span class="hmc txt" data-s="' + s + '"><span class="w">' + lab + '</span></span>';
+      }).join('') + '</div>';
+    }).join('');
+    var lg = '<div class="legendrow"><span class="st" data-s="Not shown" style="background:var(--chip-neutral-bg)">Mixed</span><span class="st" style="background:var(--chip-active-bg);color:var(--chip-active-text)">Leans</span><span class="st" style="background:var(--p-400);color:#fff">Strong lean</span><span>Darker means more of the department leans the same way.</span></div>';
+    var one = F.dept !== 'all', tk = '';
+    if (one) { var P1 = peopleOf(F.dept), rs = [['disagree', cDisagree(P1)], ['decide', cDecide(P1)]].filter(function (x) { return x[1].status === 'Red' || x[1].status === 'Amber'; }); tk = rs.length ? '<div class="take"><b>' + esc(T(rs[0][0], rs[0][1]).head) + '</b><span><i>→</i>' + esc(T(rs[0][0], rs[0][1]).act) + '</span></div>' : (cDisagree(P1).status === 'Not shown' ? '' : '<div class="take"><b class="ok">No strong pattern in how ' + esc(DEPT[F.dept].name) + ' works</b><span><i>→</i>Keep as is.</span></div>'); }
+    return card('pers-map', one ? 'How does ' + esc(DEPT[F.dept].name) + ' tend to work?' : 'How do departments differ?', one ? 'Main lean on the three traits.' : 'Each department’s main lean on the three traits. Tap a department to focus the page on it.', '<div class="hm">' + heads + rows + '</div>' + lg + tk, true);
+  }
+  function themesBody(R) {
+    if (R.status === 'Not shown') return '<div class="take"><b>Too few people to show</b><span>Fewer than five people are in this view.</span></div>';
+    var max = R.top[0].n || 1;
+    return '<div class="th">' + R.top.map(function (t) { return '<div class="t"><span>' + esc(t.theme) + '</span><span class="bar"><div class="fill" style="width:' + (t.n / max * 100) + '%"></div></span><span class="n">' + cnt(t.n) + ' people</span></div>'; }).join('') + '</div>' +
+      '<div class="take"><b>' + esc(R.top[0].theme) + ' comes up most in ' + esc(scopeName()) + '</b><span><i>→</i>Offer a programme on ' + esc(lc(R.top[0].theme)) + ', as an opportunity rather than a requirement.</span></div>';
+  }
+
+  /* ---------- ALIGNMENT ---------- */
+  function mini(g, a, r) { return '<div class="stack">' + (g ? '<div style="flex:' + g + ' 1 0;background:var(--d-green)"></div>' : '') + (a ? '<div style="flex:' + a + ' 1 0;background:var(--d-amber)"></div>' : '') + (r ? '<div style="flex:' + r + ' 1 0;background:var(--d-red)"></div>' : '') + '</div>'; }
+  function factor(title, sts, unit, text) {
+    var tot = sts.length, g = sts.filter(function (s) { return s === 'Green'; }).length, a = sts.filter(function (s) { return s === 'Amber'; }).length, r = sts.filter(function (s) { return s === 'Red'; }).length;
+    var big;
+    if (!tot) big = 'Too few<small>Not enough people to show</small>';
+    else if (tot === 1) big = (g ? 'Aligned' : (a ? 'Partly aligned' : 'Not aligned')) + '<small>' + esc(scopeLabel()) + '</small>';
+    else big = g + ' of ' + tot + '<small>' + unit + ' aligned</small>';
+    return '<div class="fac"><span class="ft">' + title + '</span><div class="fb">' + big + '</div>' + (tot ? mini(g, a, r) : '') + '<p>' + text + '</p></div>';
+  }
+  function tabAlignment() {
+    var D = shownDepts(), h = banner('Where things line up, and where they do not', 'Compares leaders with their own teams, natural style with practice, and departments with each other.');
+    var fit = D.map(function (d) { return DR[d.id].fit.status; }).filter(function (s) { return s !== 'Not shown'; });
+    var str = D.map(function (d) { return DR[d.id].strain.status; }).filter(function (s) { return s !== 'Not shown'; });
+    var pr = PAIRS.filter(function (p) { return (F.dept === 'all' || p.up.id === F.dept || p.down.id === F.dept) && p.status !== 'Not shown'; }).map(function (p) { return p.status; });
+    var clash = D.filter(function (d) { var r = DR[d.id]; return (r.pressure.status === 'Red' || r.pressure.status === 'Amber') && r.disagree.side === 'harmony' && (r.disagree.status === 'Red' || r.disagree.status === 'Amber'); });
+    var clashSt = D.filter(function (d) { return DR[d.id].pressure.status !== 'Not shown' && DR[d.id].disagree.status !== 'Not shown'; }).map(function (d) { return clash.indexOf(d) >= 0 ? (DR[d.id].pressure.status === 'Red' || DR[d.id].disagree.status === 'Red' ? 'Red' : 'Amber') : 'Green'; });
+    h += '<div class="facs">' + factor('Leaders and their teams', fit, 'departments', 'Do leaders work the same way as the people they lead?') + factor('Natural style and practice', str, 'departments', 'Are leaders using the style that comes naturally?') +
+      factor('Handoffs between departments', pr, 'handoffs', 'Do departments that pass work to each other communicate alike?') + factor('Pressure and speaking up', clashSt, 'departments', 'Do leaders turn directive where people stay quiet?') + '</div>';
+    h += '<div class="cards blockgap">' + fitMatrix() + teamwork() + '</div>';
+    return h;
+  }
+  function fitMatrix() {
+    var heads = '<div class="hmr head fit" style="--cols:4"><div></div>' + TR.map(function (t) { return '<div class="h">' + t.name + '</div>'; }).join('') + '<div class="h">Overall</div></div>';
+    var rows = VD().map(function (d) {
+      var R = DR[d.id].fit, sel = false, dim = false;
+      var r = '<div class="hmr fit' + (sel ? ' sel' : '') + (dim ? ' dim' : '') + '" style="--cols:4"><button class="u" data-dept="' + d.id + '">' + esc(d.name) + '<small>' + R.nL + ' leaders · ' + R.nT + ' team' + (R.label === 'Indicative' ? ' · small group' : '') + '</small></button>';
+      if (R.status === 'Not shown') return r + '<span class="hmc ns" style="grid-column: 2 / 6" title="Too few people to show"><span class="w">Too few leaders or team members to show</span></span></div>';
+      R.traits.forEach(function (x) {
+        var nm = function (v) { return v === 'A' ? x.t.a : (v === 'B' ? x.t.b : 'Mixed'); };
+        if (x.rel === 'aligned') r += '<span class="hmc fitc" data-s="Green"><span class="row1"><span class="g">●</span><span class="w">Aligned</span></span><small>Both: ' + lc(nm(x.l)) + '</small></span>';
+        else if (x.rel === 'different') r += '<span class="hmc fitc" data-s="Amber"><span class="row1"><span class="g">◆</span><span class="w">Differ</span></span><small>Leaders: ' + lc(nm(x.l)) + ' · Team: ' + lc(nm(x.m)) + '</small></span>';
+        else r += '<span class="hmc fitc" data-s="Even"><span class="w">No clear pattern</span></span>';
+      });
+      return r + heatCell(d, 'fit').replace(/data-jump="[^"]*"/, 'data-dept="' + d.id + '"') + '</div>';
+    }).join('');
+    var diff = VD().filter(function (d) { return DR[d.id].fit.status === 'Amber' || DR[d.id].fit.status === 'Red'; });
+    var take = diff.length ? '<div class="take"><b>' + esc(join(diff.map(function (d) { return d.name; }))) + (diff.length === 1 ? ' has' : ' have') + ' a gap between leaders and their teams</b><span><i>→</i>Start with a short conversation between the leaders and their teams about how they prefer to work.</span></div>' : '<div class="take"><b class="ok">Leaders and teams work in step in every department.</b><span><i>→</i>Keep as is.</span></div>';
+    var one = F.dept !== 'all';
+    return card('align-fit', one ? 'Do ' + esc(DEPT[F.dept].name) + ' leaders and their team work the same way?' : 'Do leaders and their teams work the same way?', 'Leaders are compared with the rest of ' + (one ? 'the department' : 'their own department') + ' on three working traits.', '<div class="hm">' + heads + rows + '</div><div class="legendrow"><span class="st" data-s="Green"><span aria-hidden="true">●</span> Aligned</span><span class="st" data-s="Amber"><span aria-hidden="true">◆</span> Differ</span><span>Small groups are marked, and groups under 5 are not shown.</span></div>' + take, true);
+  }
+  function sideText(P, who) {
+    var m = { sn1: { A: 'concrete detail', B: 'big-picture ideas' }, sn5: { A: 'literal wording', B: 'images and analogies' } };
+    return P.facets.map(function (f) { return f[who] ? m[f.key][f[who]] : null; }).filter(Boolean).join(' and ') || 'no clear preference';
+  }
+  function teamwork() {
+    var pos = { leg: [55, 60], sal: [245, 60], ops: [435, 60], fin: [625, 60], tec: [245, 180], cc: [435, 180] };
+    var col = { Red: 'var(--d-red)', Amber: 'var(--d-amber)', Green: 'var(--d-green)', 'Not shown': 'var(--on-surface-dim)' };
+    var idx = { Red: 0, Amber: 1, Green: 2, 'Not shown': 3 };
+    function rel(p) { return F.dept === 'all' || p.up.id === F.dept || p.down.id === F.dept; }
+    var svg = '<svg viewBox="0 0 680 230" role="img" aria-label="Map of work passed between departments"><defs>';
+    ['Red', 'Amber', 'Green', 'Not shown'].forEach(function (k, i) { svg += '<marker id="ar' + i + '" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="' + col[k] + '"></path></marker>'; });
+    svg += '</defs>';
+    PAIRS.forEach(function (p) {
+      var a = pos[p.up.id], b = pos[p.down.id], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len;
+      var x1 = a[0] + ux * 41, y1 = a[1] + uy * 41, x2 = b[0] - ux * 47, y2 = b[1] - uy * 47, mx = (x1 + x2) / 2, my = (y1 + y2) / 2, o = rel(p) ? 1 : 0.22;
+      svg += '<g opacity="' + o + '"><line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col[p.status] + '" stroke-width="' + (p.status === 'Red' ? 5 : 3) + '"' + (p.status === 'Not shown' ? ' stroke-dasharray="5 5"' : '') + ' marker-end="url(#ar' + idx[p.status] + ')"></line>';
+      svg += '<rect x="' + (mx - 32) + '" y="' + (my - 11) + '" width="64" height="22" rx="11" fill="var(--surface-lowest)" stroke="' + col[p.status] + '" stroke-width="1.5"></rect><text x="' + mx + '" y="' + (my + 4) + '" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)" font-family="Inter, sans-serif">' + WORD[p.status] + '</text></g>';
+    });
+    DEPTS.forEach(function (u) {
+      var p = pos[u.id]; if (!p) return; var o = F.dept === 'all' || F.dept === u.id || PAIRS.some(function (q) { return rel(q) && (q.up.id === u.id || q.down.id === u.id); }) ? 1 : 0.3;
+      svg += '<g opacity="' + o + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="36" fill="var(--accent)"></circle><text x="' + p[0] + '" y="' + (p[1] + 4) + '" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)" font-family="Inter, sans-serif">' + (u.name === 'Customer Care' ? 'Customer' : u.name) + '</text>' + (u.name === 'Customer Care' ? '<text x="' + p[0] + '" y="' + (p[1] + 15) + '" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)" font-family="Inter, sans-serif">Care</text>' : '') + '</g>';
+    });
+    svg += '</svg>';
+    var worst = PAIRS.filter(function (p) { return rel(p) && (p.status === 'Red' || p.status === 'Amber'); }).sort(function (a, b) { return (a.status === 'Red' ? 0 : 1) - (b.status === 'Red' ? 0 : 1); });
+    var take = worst.length ? '<div class="take"><b>' + esc(worst[0].up.name + ' and ' + worst[0].down.name) + ' communicate differently</b><span><i>→</i>' + esc(worst[0].up.name) + ' tends toward ' + esc(sideText(worst[0], 'up')) + ', ' + esc(worst[0].down.name) + ' toward ' + esc(sideText(worst[0], 'down')) + '. Use a one-page handoff template.' + (worst.length > 1 ? ' Also look at ' + esc(join(worst.slice(1).map(function (p) { return p.up.name + ' → ' + p.down.name; }))) + '.' : '') + '</span></div>' : '<div class="take"><b class="ok">Handoffs ' + (F.dept === 'all' ? 'between departments' : 'involving ' + esc(scopeLabel())) + ' look healthy.</b><span><i>→</i>Keep as is.</span></div>';
+    return card('align-team', 'Where will teamwork between departments get stuck?', 'Arrows show work passed from one department to another. The label shows how differently the two communicate.', '<div class="map">' + svg + '</div>' + take, true);
+  }
+
+  /* ---------- page ---------- */
+  function foot() { return '<div class="foot"><span><b>Synthetic data.</b> Not real participants.</span><span><b>Pre-validation.</b> Use as prompts for conversation.</span><span><b>Groups, not people.</b> Only totals of five or more are shown.</span><span><b>Development use only.</b> Never for selection, promotion, performance rating or any employment decision.</span></div>'; }
+  function render() {
+    document.getElementById('toolbar').innerHTML = toolbar();
+    document.getElementById('heroMount').innerHTML = F.tab === 'overview' ? hero() : '';
+    var h = F.tab === 'overview' ? ovCentral() + ovHeat() : (F.tab === 'leadership' ? tabLeadership() : (F.tab === 'personality' ? tabPersonality() : tabAlignment()));
+    document.getElementById('main').innerHTML = h + foot();
+  }
+  document.addEventListener('change', function (e) { if (e.target && e.target.id === 'deptSel') { F.dept = e.target.value; render(); } });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('button') : null; if (!t) return;
+    if (t.dataset.tab) { F.tab = t.dataset.tab; render(); window.scrollTo({ top: 0 }); return; }
+    if (t.dataset.jump) { var q = t.dataset.jump.split('|'); F.tab = q[0]; F.dept = q[1]; render(); window.scrollTo({ top: 0 }); return; }
+    if (t.dataset.dept) { F.dept = F.dept === t.dataset.dept ? 'all' : t.dataset.dept; render(); return; }
+  });
+  window.__DASH = { F: F, DR: DR, central: central, render: render, KEYS: KEYS };
+  render();
+})();
+</script>
+<script>
+/* theme (system toggle) */
+(function(){
+  var root=document.documentElement, icon=document.getElementById('icon');
+  function paint(t){ root.setAttribute('data-theme',t); icon.textContent=t==='dark'?'◐':'☾'; }
+  paint(root.getAttribute('data-theme')||'light');
+  document.getElementById('toggle').addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='light'?'dark':'light'; paint(next);
+    try{localStorage.setItem('calybrate-theme',next);}catch(e){}
+  });
+})();
+</script>
